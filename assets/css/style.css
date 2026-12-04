@@ -2091,17 +2091,15 @@ select.form-control {
     margin-bottom: 32px;
 }
 
-.blogs-cards-grid {
+.blogs-mobile-swiper {
+    width: 100%;
+    overflow: visible;
+}
+
+.blogs-cards-grid.swiper-wrapper {
     display: grid;
     grid-template-columns: repeat(3, minmax(0, 1fr));
     gap: 60px;
-}
-
-.blogs-mobile-swiper {
-    display: none;
-    width: 100%;
-    overflow: hidden;
-    padding: 10px 0 24px;
 }
 
 .blog-performance-card {
@@ -2223,29 +2221,30 @@ select.form-control {
         margin-bottom: 24px;
     }
 
-    .blogs-cards-grid {
-        display: none;
-    }
-
     .blogs-mobile-swiper {
         display: block;
         order: 3;
+        overflow: hidden;
         margin-right: -20px;
         width: calc(100% + 20px);
         padding: 0 20px 0 0;
         margin-bottom: 28px;
     }
 
+    .blogs-cards-grid.swiper-wrapper {
+        display: flex;
+        gap: 0;
+    }
+
+    .blogs-cards-grid .blog-performance-card::after {
+        display: none;
+    }
+
     .blogs-mobile-swiper .swiper-slide {
-        width: 86%;
         height: auto;
     }
 
-    .blog-mobile-card {
-        height: 100%;
-    }
-
-    .blog-mobile-card .blog-performance-title {
+    .blogs-mobile-swiper .blog-performance-title {
         font-size: 20px;
     }
 

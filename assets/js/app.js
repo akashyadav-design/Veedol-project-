@@ -223,23 +223,29 @@ document.addEventListener("DOMContentLoaded", function () {
             }, true);
         }
 
-        // Blogs Mobile Swiper (Mobile Screen under 767px, no pagination dots)
-        if (document.querySelector(".blogs-mobile-swiper")) {
-            new Swiper(".blogs-mobile-swiper", {
-                slidesPerView: 1.1,
-                spaceBetween: 16,
-                grabCursor: true,
-                breakpoints: {
-                    480: {
+        // Blogs Mobile Swiper (Active only under 767px; desktop uses CSS grid)
+        var blogsSwiperEl = document.querySelector(".blogs-mobile-swiper");
+        if (blogsSwiperEl) {
+            var blogsMq = window.matchMedia("(max-width: 767px)");
+            var blogsSwiper = null;
+            function syncBlogsSwiper() {
+                if (blogsMq.matches && !blogsSwiper) {
+                    blogsSwiper = new Swiper(blogsSwiperEl, {
                         slidesPerView: 1.1,
-                        spaceBetween: 18
-                    },
-                    640: {
-                        slidesPerView: 1.45,
-                        spaceBetween: 20
-                    }
+                        spaceBetween: 16,
+                        grabCursor: true,
+                        breakpoints: {
+                            480: { slidesPerView: 1.1, spaceBetween: 18 },
+                            640: { slidesPerView: 1.45, spaceBetween: 20 }
+                        }
+                    });
+                } else if (!blogsMq.matches && blogsSwiper) {
+                    blogsSwiper.destroy(true, true);
+                    blogsSwiper = null;
                 }
-            });
+            }
+            syncBlogsSwiper();
+            blogsMq.addEventListener("change", syncBlogsSwiper);
         }
 
         // Testimonials Swiper (Desktop shows 3 slides + unlocks pagination if >3; Tablet 2 slides; Mobile 1 slide)
