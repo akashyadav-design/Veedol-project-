@@ -830,5 +830,55 @@ document.addEventListener("DOMContentLoaded", function () {
         window.requestAnimationFrame(tick);
     })();
 
+    // 12. About Stats Count-Up (0 to target when .about-showcase-grid enters view)
+    (function initAboutStatsCounter() {
+        var grid = document.querySelector(".about-showcase-grid");
+        if (!grid) return;
+
+        var statEls = Array.prototype.slice.call(grid.querySelectorAll(".stat-num"));
+        if (!statEls.length) return;
+
+        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        if (reduced) return;
+
+        var items = statEls.map(function (el) {
+            var match = el.textContent.trim().match(/^(\d+)(.*)$/);
+            if (!match) return null;
+            return { el: el, target: parseInt(match[1], 10), suffix: match[2] || "" };
+        }).filter(Boolean);
+
+        var started = false;
+        function runCount() {
+            if (started) return;
+            started = true;
+            var duration = 1400;
+            var startTime = null;
+
+            function step(now) {
+                if (!startTime) startTime = now;
+                var progress = Math.min(1, (now - startTime) / duration);
+                var eased = 1 - Math.pow(1 - progress, 3);
+                items.forEach(function (item) {
+                    item.el.textContent = Math.round(item.target * eased) + item.suffix;
+                });
+                if (progress < 1) requestAnimationFrame(step);
+            }
+
+            requestAnimationFrame(step);
+        }
+
+        if ("IntersectionObserver" in window) {
+            var observer = new IntersectionObserver(function (entries) {
+                if (entries[0].isIntersecting) {
+                    runCount();
+                    observer.disconnect();
+                }
+            }, { threshold: 0.25 });
+            observer.observe(grid);
+        } else {
+            runCount();
+        }
+    })();
+
     initCsrAccordion();
 });

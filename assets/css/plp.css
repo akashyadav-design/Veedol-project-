@@ -1,0 +1,215 @@
+/* ==========================================================================
+   PLP Page Styles (Light Header Override, Breadcrumb & Banner)
+   ========================================================================== */
+
+.plp-body {
+    background-color: var(--white-color);
+    padding-top: 121px;
+}
+
+.plp-body .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+}
+
+/* Light Header Variant (.header-section--light) */
+.header-section--light {
+    position: fixed;
+    top: 43px;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--white-color);
+    border-bottom: 1px solid #EBEBEB;
+}
+
+.header-section--light.scrolled {
+    position: fixed;
+    top: 43px;
+    background-color: var(--white-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    backdrop-filter: none;
+}
+
+.header-section--light .header-nav-link {
+    color: #333333;
+}
+
+.header-section--light .header-nav-link:hover,
+.header-section--light .header-nav-link.active {
+    color: #111111;
+}
+
+.header-section--light .header-nav-link.active::after {
+    background-color: #EC1C24;
+}
+
+.header-section--light .icon-box-btn {
+    border-color: #DCDCDC;
+    color: #333333;
+}
+
+.header-section--light .icon-box-btn svg path {
+    stroke: #333333;
+}
+
+.header-section--light .header-toggle {
+    border-color: #DCDCDC;
+}
+
+.header-section--light .header-toggle svg path {
+    stroke: #333333;
+}
+
+.header-section--light .veedol-btn {
+    border-color: #EC1C24;
+}
+
+.header-section--light .veedol-btn-text {
+    color: #EC1C24;
+}
+
+.header-section--light .veedol-btn-icon {
+    background-color: #EC1C24;
+}
+
+.header-section--light .veedol-btn-icon svg path {
+    stroke: var(--white-color);
+}
+
+.header-section--light .veedol-btn:hover {
+    background-color: rgba(236, 28, 36, 0.04);
+}
+
+@media (max-width: 991px) {
+    .plp-body {
+        padding-top: 107px;
+    }
+
+    .header-section--light,
+    .header-section--light.scrolled {
+        top: 43px;
+    }
+
+    .header-section--light .header-nav {
+        background-color: var(--white-color);
+        border-top: 1px solid #EBEBEB;
+    }
+
+    .header-section--light .header-nav-link {
+        border-bottom: 1px solid #EBEBEB;
+    }
+}
+
+@media (max-width: 767px) {
+    .plp-body {
+        padding-top: 106px;
+    }
+
+    .header-section--light,
+    .header-section--light.scrolled {
+        top: 42px;
+    }
+}
+
+/* Breadcrumb Bar */
+.plp-breadcrumb-bar {
+    background-color: #F5F5F7;
+    padding: 10px 0;
+}
+
+.plp-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    font-size: 12px;
+    line-height: 1.4;
+}
+
+.plp-breadcrumb-link {
+    color: #888888;
+}
+
+.plp-breadcrumb-link:hover {
+    color: #EC1C24;
+}
+
+.plp-breadcrumb-sep {
+    color: #AAAAAA;
+}
+
+.plp-breadcrumb-current {
+    color: #333333;
+    font-weight: 500;
+}
+
+/* PLP Banner Section (Max height 400px on desktop) */
+.plp-banner {
+    position: relative;
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+    background-color: #0D0D0D;
+}
+
+.plp-banner-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.plp-banner-img {
+    width: 100%;
+    height: 400px;
+    max-height: 400px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.plp-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.plp-banner-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.plp-banner-title {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--white-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .plp-banner {
+        max-height: 300px;
+    }
+
+    .plp-banner-img {
+        height: 280px;
+        max-height: 300px;
+    }
+
+    .plp-banner-title {
+        font-size: 28px;
+    }
+}
