@@ -1980,9 +1980,7 @@ select.form-control {
     background-color: var(--white-color);
 }
 
-.partnerships-header {
-    text-align: left;
-    max-width: 440px;
+.partnerships-header-row {
     margin-bottom: 36px;
 }
 
@@ -2268,10 +2266,8 @@ select.form-control {
     z-index: 2;
 }
 
-.testimonials-header {
-    text-align: left;
-    max-width: 360px;
-    margin: 0 0 36px;
+.testimonials-header-row {
+    margin-bottom: 36px;
 }
 
 .testimonials-swiper {
@@ -2525,7 +2521,7 @@ select.form-control {
 
 /* Small / Tablet Screen (768px - 1120px): Show 2 slides per view, 3rd slide reveals when sliding */
 @media (max-width: 1120px) and (min-width: 768px) {
-    .testimonials-header {
+    .testimonials-header-row {
         margin-bottom: 28px;
     }
 
@@ -2617,7 +2613,7 @@ select.form-control {
 
 /* Mobile Screen (<= 767px): 1.5 slides at 500-767px, 1 full-height slide under 500px */
 @media (max-width: 767px) {
-    .testimonials-header {
+    .testimonials-header-row {
         margin-bottom: 28px;
     }
 
