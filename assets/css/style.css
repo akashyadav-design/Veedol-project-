@@ -3832,3 +3832,232 @@ select.form-control {
 .footer-section {
     background-color: #272727;
 }
+
+
+/* ==========================================================================
+   0. Common Inner Page Components (Light Header, Breadcrumb, Inner Banner)
+   ========================================================================== */
+
+/* Light Header Page Offset & Fixed Top Bar */
+body:has(.header-section--light) {
+    background-color: var(--white-color);
+    padding-top: 121px;
+}
+
+body:has(.header-section--light) .top-bar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 1001;
+}
+
+/* Light Header Modifier (.header-section--light) */
+.header-section--light {
+    position: fixed;
+    top: 43px;
+    left: 0;
+    width: 100%;
+    z-index: 1000;
+    background-color: var(--white-color);
+    border-bottom: 1px solid #EBEBEB;
+}
+
+.header-section--light.scrolled {
+    position: fixed;
+    top: 43px;
+    background-color: var(--white-color);
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+    backdrop-filter: none;
+}
+
+.header-section--light .header-nav-link {
+    color: #333333;
+}
+
+.header-section--light .header-nav-link:hover,
+.header-section--light .header-nav-link.active {
+    color: #111111;
+}
+
+.header-section--light .header-nav-link.active::after {
+    background-color: #EC1C24;
+}
+
+.header-section--light .icon-box-btn {
+    border-color: #DCDCDC;
+    color: #333333;
+}
+
+.header-section--light .icon-box-btn svg path {
+    stroke: #333333;
+}
+
+.header-section--light .header-toggle {
+    border-color: #DCDCDC;
+}
+
+.header-section--light .header-toggle svg path {
+    stroke: #333333;
+}
+
+.header-section--light .hamburger-bar {
+    background-color: var(--text-color);
+}
+
+.header-section--light .veedol-btn {
+    border-color: #EC1C24;
+}
+
+.header-section--light .veedol-btn-text {
+    color: #EC1C24;
+}
+
+.header-section--light .veedol-btn-icon {
+    background-color: #EC1C24;
+}
+
+.header-section--light .veedol-btn-icon svg path {
+    stroke: var(--white-color);
+}
+
+.header-section--light .veedol-btn:hover {
+    background-color: rgba(236, 28, 36, 0.04);
+}
+
+@media (max-width: 991px) {
+    body:has(.header-section--light) {
+        padding-top: 107px;
+    }
+
+    .header-section--light,
+    .header-section--light.scrolled {
+        top: 43px;
+    }
+
+    .header-section--light .header-nav {
+        background-color: var(--white-color);
+        border-top: 1px solid #EBEBEB;
+    }
+
+    .header-section--light .header-nav-link {
+        border-bottom: 1px solid #EBEBEB;
+    }
+}
+
+@media (max-width: 767px) {
+    body:has(.header-section--light) {
+        padding-top: 106px;
+    }
+
+    .header-section--light,
+    .header-section--light.scrolled {
+        top: 42px;
+    }
+}
+
+/* Common Inner Breadcrumb Bar (.inner-breadcrumb-bar) */
+.inner-breadcrumb-bar {
+    background-color: var(--white-color);
+    border-bottom: 1px solid #EDEDED;
+    padding: 12px 0;
+}
+
+.inner-breadcrumb-list {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.inner-breadcrumb-link {
+    color: var(--light-text);
+    text-decoration: none;
+    transition: color 0.2s ease;
+}
+
+.inner-breadcrumb-link:hover {
+    color: var(--primary-color);
+}
+
+.inner-breadcrumb-sep {
+    color: var(--light-text);
+    user-select: none;
+}
+
+.inner-breadcrumb-current {
+    color: var(--text-color);
+    font-weight: 500;
+}
+
+/* Common Inner Banner Section (.inner-banner) */
+.inner-banner {
+    position: relative;
+    width: 100%;
+    max-height: 400px;
+    overflow: hidden;
+    background-color: #0D0D0D;
+}
+
+.inner-banner-picture {
+    display: block;
+    width: 100%;
+    height: 100%;
+}
+
+.inner-banner-img {
+    width: 100%;
+    height: 400px;
+    max-height: 400px;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+}
+
+.inner-banner-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.28);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.inner-banner-content {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+}
+
+.inner-banner-title {
+    font-size: 40px;
+    font-weight: 500;
+    line-height: 1.2;
+    color: var(--white-color);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin: 0;
+}
+
+@media (max-width: 767px) {
+    .inner-banner {
+        max-height: 300px;
+    }
+
+    .inner-banner-img {
+        height: 280px;
+        max-height: 300px;
+    }
+
+    .inner-banner-title {
+        font-size: 28px;
+    }
+}

@@ -40,7 +40,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // PLP Category Tabs
     var tabBtns = document.querySelectorAll(".plp-tab-btn");
-    var bannerTitle = document.querySelector(".plp-banner-title");
+    var bannerTitle = document.querySelector(".inner-banner-title");
     var breadcrumbCurrent = document.querySelector(".plp-breadcrumb-current");
     var categoryHeading = document.getElementById("plpCategoryHeading");
 
