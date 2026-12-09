@@ -1,0 +1,242 @@
+/* ==========================================================================
+   Veedol theme additions (not part of the delivered HTML design).
+   style.css stays as the designer delivered it; put new/overriding styles here.
+   ========================================================================== */
+
+/* Hidden text for screen readers (WordPress standard class) */
+.screen-reader-text {
+    position: absolute !important;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Header search panel – opens below the header, same look as the mobile nav
+   -------------------------------------------------------------------------- */
+.header-search {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    padding: 20px 0;
+    background-color: #0B0B0B;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.8);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(-10px);
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.3s ease, visibility 0.3s;
+    z-index: 998;
+}
+
+.header-search.active {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+}
+
+.header-search-form {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.header-search-input {
+    flex: 1;
+    min-width: 0;
+    height: 48px;
+    padding: 0 18px;
+    background: transparent;
+    border: 1px solid #FFFFFF33;
+    border-radius: 8px;
+    color: var(--white-color);
+    font-family: var(--font-primary);
+    font-size: 16px; /* 16px stops iOS from zooming in on focus */
+    transition: var(--transition);
+}
+
+.header-search-input::placeholder {
+    color: rgba(255, 255, 255, 0.5);
+}
+
+.header-search-input:focus {
+    outline: none;
+    border-color: var(--white-color);
+}
+
+/* hide the browser's own clear (x) – we have a close button */
+.header-search-input::-webkit-search-cancel-button {
+    -webkit-appearance: none;
+    appearance: none;
+}
+
+.header-search-submit,
+.header-search-close {
+    flex-shrink: 0;
+}
+
+/* Search icon button looks "pressed" while the panel is open */
+.icon-box-btn[aria-expanded="true"] {
+    border-color: var(--white-color);
+}
+
+@media (max-width: 767px) {
+    .header-search {
+        padding: 14px 0;
+    }
+
+    .header-search-form {
+        gap: 8px;
+    }
+
+    .header-search-input {
+        height: 40px;
+        padding: 0 14px;
+    }
+
+    /* icon-only submit on small screens */
+    .header-search-submit .veedol-btn-text {
+        display: none;
+    }
+
+    .header-search-submit .veedol-btn-icon {
+        width: 40px;
+        height: 40px;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   Customizer pencil icons (only exist in the Customizer preview).
+   WordPress puts them 30px left of the element; these two sit at the screen's
+   left edge, so the pencil would be off-screen.
+   -------------------------------------------------------------------------- */
+.top-bar > .customize-partial-edit-shortcut button,
+.header-logo-link > .customize-partial-edit-shortcut button {
+    left: 0;
+}
+
+/* --------------------------------------------------------------------------
+   Footer column title with a link (footer-menu.php): title = link,
+   the arrow button alone opens/closes the list on mobile.
+   -------------------------------------------------------------------------- */
+.footer-accordion-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+}
+
+.footer-accordion-title {
+    color: var(--white-color);
+    font-size: 18px;
+    font-weight: 500;
+    font-family: var(--font-primary);
+    line-height: normal; /* same height as the design's title button (buttons don't inherit body line-height), e.g. 23px, not 27px */
+    transition: var(--transition);
+}
+
+.footer-accordion-title:hover {
+    opacity: 0.8;
+}
+
+.footer-accordion-head .footer-accordion-btn {
+    width: auto;
+    margin-bottom: 0;
+}
+
+@media (max-width: 991px) {
+    .footer-accordion-head {
+        margin-bottom: 0;
+        padding: 18px 0;
+    }
+
+    .footer-accordion-title {
+        font-size: 14px;
+    }
+
+    .footer-accordion-head .footer-accordion-btn {
+        padding: 0;
+    }
+}
+
+/* --------------------------------------------------------------------------
+   404 page (404.php) – dark like the hero, since the header is transparent.
+   -------------------------------------------------------------------------- */
+.error-404-section {
+    display: flex;
+    align-items: center;
+    min-height: 100vh;
+    padding: 190px 0 110px; /* room for top bar + header */
+    background-color: #0B0B0B;
+    text-align: center;
+}
+
+.error-404-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.error-404-code {
+    font-family: var(--font-heading);
+    font-size: 180px;
+    font-weight: 500;
+    line-height: 1;
+    color: transparent;
+    -webkit-text-stroke: 2px #EC1C24;
+    margin-bottom: 24px;
+}
+
+.error-404-heading {
+    margin: 12px 0 16px;
+    font-family: var(--font-heading);
+    font-size: 44px;
+    font-weight: 500;
+    line-height: 1.2;
+    text-transform: uppercase;
+    color: var(--white-color);
+}
+
+.error-404-text {
+    max-width: 560px;
+    margin-bottom: 36px;
+    font-size: 16px;
+    line-height: 1.6;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.error-404-search {
+    width: 100%;
+    max-width: 620px;
+    margin-bottom: 28px;
+}
+
+@media (max-width: 767px) {
+    .error-404-section {
+        min-height: 0;
+        padding: 150px 0 80px;
+    }
+
+    .error-404-code {
+        font-size: 110px;
+        margin-bottom: 16px;
+    }
+
+    .error-404-heading {
+        font-size: 28px;
+    }
+
+    .error-404-text {
+        font-size: 14px;
+        margin-bottom: 28px;
+    }
+}

@@ -958,7 +958,7 @@ select.form-control {
 }
 
 .section-header-row:has(> .about-header-desc, > .section-header-desc) {
-    grid-template-columns: minmax(260px, 311px) minmax(300px, 414px) 1fr;
+    grid-template-columns: minmax(260px, 320px) minmax(300px, 414px) 1fr;
     align-items: center;
     margin-bottom: 44px;
 }
@@ -1368,37 +1368,37 @@ select.form-control {
     grid-template-rows: 222px 222px 222px;
     gap: 17px;
     grid-template-areas:
-        "bikes cars commercial"
-        "bikes tractors commercial"
-        "industrial gears vehicle-care";
+        "p1 p2 p4"
+        "p1 p3 p4"
+        "p5 p6 p7";
 }
 
-.bento-card--bikes {
-    grid-area: bikes;
+.bento-card--1 {
+    grid-area: p1;
 }
 
-.bento-card--cars {
-    grid-area: cars;
+.bento-card--2 {
+    grid-area: p2;
 }
 
-.bento-card--tractors {
-    grid-area: tractors;
+.bento-card--3 {
+    grid-area: p3;
 }
 
-.bento-card--commercial {
-    grid-area: commercial;
+.bento-card--4 {
+    grid-area: p4;
 }
 
-.bento-card--industrial {
-    grid-area: industrial;
+.bento-card--5 {
+    grid-area: p5;
 }
 
-.bento-card--gears {
-    grid-area: gears;
+.bento-card--6 {
+    grid-area: p6;
 }
 
-.bento-card--vehicle-care {
-    grid-area: vehicle-care;
+.bento-card--7 {
+    grid-area: p7;
 }
 
 .bento-card {
@@ -1576,7 +1576,7 @@ select.form-control {
         padding: 22px;
     }
 
-    .bento-card--bikes {
+    .bento-card--1 {
         grid-area: auto;
         grid-column: 1;
         grid-row: 1 / 3;
@@ -1584,7 +1584,7 @@ select.form-control {
         height: 420px;
     }
 
-    .bento-card--cars {
+    .bento-card--2 {
         grid-area: auto;
         grid-column: 2;
         grid-row: 1;
@@ -1592,7 +1592,7 @@ select.form-control {
         height: 202px;
     }
 
-    .bento-card--tractors {
+    .bento-card--3 {
         grid-area: auto;
         grid-column: 2;
         grid-row: 2;
@@ -1600,7 +1600,7 @@ select.form-control {
         height: 202px;
     }
 
-    .bento-card--commercial {
+    .bento-card--4 {
         grid-area: auto;
         grid-column: 3;
         grid-row: 1 / 3;
@@ -1608,7 +1608,7 @@ select.form-control {
         height: 420px;
     }
 
-    .bento-card--industrial {
+    .bento-card--5 {
         grid-area: auto;
         grid-column: 4;
         grid-row: 1;
@@ -1616,7 +1616,7 @@ select.form-control {
         height: 202px;
     }
 
-    .bento-card--gears {
+    .bento-card--6 {
         grid-area: auto;
         grid-column: 4;
         grid-row: 2;
@@ -1624,7 +1624,7 @@ select.form-control {
         height: 202px;
     }
 
-    .bento-card--vehicle-care {
+    .bento-card--7 {
         grid-area: auto;
         grid-column: 5;
         grid-row: 1 / 3;
@@ -1916,14 +1916,8 @@ select.form-control {
 }
 
 .finder-heading {
-    font-size: 38px;
-    line-height: 1.15;
-    font-weight: 700;
-    font-family: var(--font-heading);
     color: var(--white-color);
-    text-transform: uppercase;
     margin-bottom: 32px;
-    letter-spacing: -0.5px;
 }
 
 .finder-action-wrap {
@@ -1944,7 +1938,6 @@ select.form-control {
 
 @media (max-width: 991px) {
     .finder-heading {
-        font-size: 28px;
         margin-bottom: 22px;
     }
 }
@@ -1964,7 +1957,6 @@ select.form-control {
     }
 
     .finder-heading {
-        font-size: 28px;
         margin-bottom: 24px;
     }
 
@@ -1980,7 +1972,9 @@ select.form-control {
     background-color: var(--white-color);
 }
 
-.partnerships-header-row {
+.partnerships-header {
+    text-align: left;
+    max-width: 440px;
     margin-bottom: 36px;
 }
 
@@ -2266,8 +2260,10 @@ select.form-control {
     z-index: 2;
 }
 
-.testimonials-header-row {
-    margin-bottom: 36px;
+.testimonials-header {
+    text-align: left;
+    max-width: 360px;
+    margin: 0 0 36px;
 }
 
 .testimonials-swiper {
@@ -2521,7 +2517,7 @@ select.form-control {
 
 /* Small / Tablet Screen (768px - 1120px): Show 2 slides per view, 3rd slide reveals when sliding */
 @media (max-width: 1120px) and (min-width: 768px) {
-    .testimonials-header-row {
+    .testimonials-header {
         margin-bottom: 28px;
     }
 
@@ -2613,7 +2609,7 @@ select.form-control {
 
 /* Mobile Screen (<= 767px): 1.5 slides at 500-767px, 1 full-height slide under 500px */
 @media (max-width: 767px) {
-    .testimonials-header-row {
+    .testimonials-header {
         margin-bottom: 28px;
     }
 
@@ -2888,7 +2884,7 @@ select.form-control {
 
 .faq-number {
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 500;
     color: #1D1D1D;
     flex-shrink: 0;
 }
@@ -2896,7 +2892,7 @@ select.form-control {
 .faq-question-text {
     flex: 1;
     font-size: 15px;
-    font-weight: 600;
+    font-weight: 500;
     color: #1D1D1D;
     line-height: 1.35;
 }
@@ -3516,7 +3512,7 @@ select.form-control {
 .csr-strip-label {
     writing-mode: vertical-rl;
     transform: rotate(180deg);
-    font-size: 16px;
+    font-size: 20px;
     font-weight: 400;
     line-height: 1.35;
     color: #333333;
@@ -3568,6 +3564,8 @@ select.form-control {
     grid-area: icon;
     align-self: start;
     margin-bottom: 8px;
+    width: 63px;
+    height: 63px;
 }
 
 .csr-expanded-icon img {

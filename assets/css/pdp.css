@@ -1,0 +1,422 @@
+/* ==========================================================================
+   PDP Page Styles (Product Gallery, Pack Sizes & Actions)
+   ========================================================================== */
+
+.pdp-main {
+    padding: 36px 0 72px;
+}
+
+.pdp-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+    gap: 44px;
+    align-items: start;
+}
+
+/* Gallery */
+.pdp-gallery {
+    display: grid;
+    grid-template-columns: 84px minmax(0, 1fr);
+    gap: 16px;
+    align-items: start;
+}
+
+.pdp-thumbs {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.pdp-thumb-btn {
+    width: 84px;
+    height: 84px;
+    border-radius: 10px;
+    background-color: #F5F5F7;
+    border: 1px solid transparent;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.pdp-thumb-btn.is-active,
+.pdp-thumb-btn:hover {
+    border-color: #EC1C24;
+    background-color: var(--white-color);
+}
+
+.pdp-thumb-btn img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.pdp-main-media {
+    background-color: #F5F5F7;
+    border-radius: 16px;
+    aspect-ratio: 1 / 0.96;
+    padding: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.pdp-main-img {
+    width: 100%;
+    height: 100%;
+    max-height: 440px;
+    object-fit: contain;
+}
+
+/* Product Info */
+.pdp-title-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 14px;
+}
+
+.pdp-title {
+    font-size: 24px;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.25;
+    margin: 0;
+}
+
+.pdp-share-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    border: 1px solid #EBEBEB;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: border-color 0.2s ease;
+}
+
+.pdp-share-btn:hover {
+    border-color: #EC1C24;
+}
+
+.pdp-desc {
+    font-size: 14px;
+    line-height: 1.6;
+    color: #707070;
+    margin-bottom: 24px;
+}
+
+.pdp-divider {
+    height: 1px;
+    background-color: #EBEBEB;
+    margin: 24px 0;
+}
+
+.pdp-section-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: #222222;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+    margin-bottom: 14px;
+}
+
+.pdp-pack-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.pdp-pack-btn {
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    color: #555555;
+    background-color: #F5F5F7;
+    border: 1px solid transparent;
+    transition: all 0.2s ease;
+}
+
+.pdp-pack-btn.is-active {
+    background-color: var(--white-color);
+    border-color: #EC1C24;
+    color: #222222;
+}
+
+.pdp-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+    margin-top: 28px;
+}
+
+.pdp-btn {
+    height: 48px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.4px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    text-transform: uppercase;
+    transition: all 0.2s ease;
+}
+
+.pdp-btn-primary {
+    background-color: #EC1C24;
+    color: var(--white-color);
+    border: 1px solid #EC1C24;
+}
+
+.pdp-btn-primary:hover {
+    background-color: var(--primary-hover);
+    border-color: var(--primary-hover);
+}
+
+.pdp-btn-outline {
+    background-color: var(--white-color);
+    color: #EC1C24;
+    border: 1px solid #EC1C24;
+}
+
+.pdp-btn-outline:hover {
+    background-color: rgba(236, 28, 36, 0.05);
+}
+
+@media (max-width: 991px) {
+    .pdp-grid {
+        grid-template-columns: 1fr;
+        gap: 32px;
+    }
+}
+
+@media (max-width: 767px) {
+    .pdp-main {
+        padding: 24px 0 48px;
+    }
+
+    .pdp-gallery {
+        grid-template-columns: 1fr;
+    }
+
+    .pdp-thumbs {
+        order: 2;
+        flex-direction: row;
+        gap: 10px;
+    }
+
+    .pdp-thumb-btn {
+        width: 68px;
+        height: 68px;
+    }
+
+    .pdp-main-media {
+        order: 1;
+        padding: 24px;
+    }
+
+    .pdp-actions {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ==========================================================================
+   PDP Specifications Section
+   ========================================================================== */
+.pdp-specs-section {
+    background-color: var(--dark-bg-color);
+}
+
+.pdp-specs-heading {
+    font-size: 26px;
+    font-weight: 600;
+    color: #111111;
+    margin-bottom: 24px;
+}
+
+.pdp-specs-card {
+    background-color: var(--white-color);
+    border-radius: 20px;
+    padding: 44px;
+}
+
+.pdp-specs-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.pdp-spec-item {
+    padding: 28px 32px;
+    border-right: 1px solid #EBEBEB;
+    border-bottom: 1px solid #EBEBEB;
+}
+
+.pdp-spec-item:nth-child(3n) {
+    border-right: none;
+}
+
+.pdp-spec-item:nth-child(n + 4) {
+    border-bottom: none;
+}
+
+.pdp-spec-item:nth-child(3n + 1) {
+    padding-left: 0;
+}
+
+.pdp-spec-item:nth-child(3n) {
+    padding-right: 0;
+}
+
+.pdp-spec-item:nth-child(-n + 3) {
+    padding-top: 0;
+}
+
+.pdp-spec-item:nth-child(n + 4) {
+    padding-bottom: 0;
+}
+
+.pdp-spec-title {
+    font-size: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+    color: #111111;
+    margin: 0;
+}
+
+.pdp-spec-line {
+    display: block;
+    width: 36px;
+    height: 1px;
+    background-color: #EC1C24;
+    margin: 14px 0 16px;
+}
+
+.pdp-spec-desc {
+    font-size: 13px;
+    line-height: 1.6;
+    color: #666666;
+    margin: 0;
+}
+
+@media (max-width: 991px) {
+    .pdp-specs-card {
+        padding: 32px;
+    }
+
+    .pdp-specs-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .pdp-spec-item {
+        padding: 24px;
+        border-right: 1px solid #EBEBEB;
+        border-bottom: 1px solid #EBEBEB;
+    }
+
+    .pdp-spec-item:nth-child(3n) {
+        border-right: 1px solid #EBEBEB;
+        padding-right: 24px;
+    }
+
+    .pdp-spec-item:nth-child(3n + 1) {
+        padding-left: 24px;
+    }
+
+    .pdp-spec-item:nth-child(2n) {
+        border-right: none;
+        padding-right: 0;
+    }
+
+    .pdp-spec-item:nth-child(2n + 1) {
+        padding-left: 0;
+    }
+
+    .pdp-spec-item:nth-child(-n + 3) {
+        padding-top: 24px;
+    }
+
+    .pdp-spec-item:nth-child(-n + 2) {
+        padding-top: 0;
+    }
+
+    .pdp-spec-item:nth-child(n + 4) {
+        border-bottom: 1px solid #EBEBEB;
+        padding-bottom: 24px;
+    }
+
+    .pdp-spec-item:nth-child(n + 5) {
+        border-bottom: none;
+        padding-bottom: 0;
+    }
+}
+
+@media (max-width: 767px) {
+    .pdp-specs-card {
+        padding: 24px;
+        border-radius: 16px;
+    }
+
+    .pdp-specs-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .pdp-spec-item,
+    .pdp-spec-item:nth-child(n) {
+        padding: 20px 0;
+        border-right: none;
+        border-bottom: 1px solid #EBEBEB;
+    }
+
+    .pdp-spec-item:first-child {
+        padding-top: 0;
+    }
+
+    .pdp-spec-item:last-child {
+        padding-bottom: 0;
+        border-bottom: none;
+    }
+}
+
+/* ==========================================================================
+   PDP Overview / Technical Details Section
+   ========================================================================== */
+.pdp-overview-section {
+    background-color: var(--white-color);
+}
+
+.pdp-overview-list {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+}
+
+.pdp-overview-title {
+    font-size: 16px;
+    font-weight: 600;
+    color: #222222;
+    line-height: 1.4;
+    margin-bottom: 14px;
+}
+
+.pdp-overview-text {
+    font-size: 13.5px;
+    line-height: 1.7;
+    color: #666666;
+    margin: 0;
+}
+
+.pdp-overview-text + .pdp-overview-text {
+    margin-top: 6px;
+}
+
+@media (max-width: 767px) {
+    .pdp-overview-list {
+        gap: 28px;
+    }
+}

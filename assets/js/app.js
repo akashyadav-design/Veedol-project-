@@ -1,12 +1,25 @@
+/**
+ * Veedol theme JS – only the parts that are live, one block per section.
+ * Order: Header, Footer, then page sections (Banner...). Numbers = same as _local/veedol_html/assets/js/app.js.
+ * New section goes live → add a new ///// block at the end and copy its code from veedol_html.
+ * Live: header 1–3, our search panel 4, footer accordion 7, hero slider (part of 5) + hero video 10, our About counter, categories drag (part of 5),
+ *       partnerships marquee 11, blogs mobile slider (part of 5), CSR accordion 8, testimonials slider (part of 5), Connect With Us carousel 5b, FAQs 6.
+ */
 document.addEventListener("DOMContentLoaded", function () {
-    // 1. Elements
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////// HEADER (menu, sticky, search) ///////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // 1. Header elements used below.
     var header = document.getElementById("header");
     var headerToggle = document.getElementById("headerToggle");
     var headerNav = document.getElementById("headerNav");
     var navLinks = document.querySelectorAll(".header-nav-link");
     var searchBtn = document.getElementById("searchBtn");
 
-    // 2. Mobile Navigation Drawer Toggle
+    // 2. Mobile menu: hamburger opens/closes it.
+    //    e.g. tap ☰ → menu opens; tap outside or on a link → it closes.
     if (headerToggle && headerNav) {
         headerToggle.addEventListener("click", function (event) {
             event.stopPropagation();
@@ -15,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
             headerToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
 
-        // Close when clicking outside
+        // click outside the menu → close
         document.addEventListener("click", function (event) {
             if (headerNav.classList.contains("active")) {
                 if (!headerNav.contains(event.target) && !headerToggle.contains(event.target)) {
@@ -26,7 +39,7 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // Close on navigation link click
+        // click a menu link → mark it active, close the menu
         navLinks.forEach(function (link) {
             link.addEventListener("click", function () {
                 navLinks.forEach(function (l) { l.classList.remove("active"); });
@@ -39,7 +52,8 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // 3. Header Sticky & Blur on Scroll
+    // 3. Sticky header: adds "scrolled" after 40px of scroll (CSS gives it the dark/blur look).
+    //    e.g. scroll down → <header class="header-section scrolled">
     window.addEventListener("scroll", function () {
         if (!header) return;
         if (window.scrollY > 40) {
@@ -49,17 +63,105 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // 4. Search Button Interaction
-    if (searchBtn) {
-        searchBtn.addEventListener("click", function () {
-            var term = prompt("Search Veedol products, grades, or specifications:");
-            if (term && term.trim()) {
-                console.log("Searching for:", term.trim());
+    // 4. Search panel (ours – the HTML had a prompt()): search icon opens a box below the header.
+    //    e.g. click 🔍 → box opens, cursor in the input; (x), Esc or click outside → closes.
+    var searchPanel = document.getElementById("headerSearch");
+    if (searchBtn && searchPanel) {
+        var searchInput = searchPanel.querySelector(".header-search-input");
+        var searchClose = document.getElementById("headerSearchClose");
+
+        // setSearch(true) = open, setSearch(false) = close
+        var setSearch = function (open) {
+            searchPanel.classList.toggle("active", open);
+            searchPanel.setAttribute("aria-hidden", open ? "false" : "true");
+            searchBtn.setAttribute("aria-expanded", open ? "true" : "false");
+
+            if (open) {
+                // one panel at a time: close the mobile menu
+                if (headerNav && headerToggle) {
+                    headerNav.classList.remove("active");
+                    headerToggle.classList.remove("active");
+                    headerToggle.setAttribute("aria-expanded", "false");
+                }
+                if (searchInput) {
+                    setTimeout(function () { searchInput.focus(); }, 50);
+                }
+            }
+        };
+
+        // 🔍 click → open if closed, close if open
+        searchBtn.addEventListener("click", function (event) {
+            event.stopPropagation();
+            setSearch(!searchPanel.classList.contains("active"));
+        });
+
+        // (x) click → close
+        if (searchClose) {
+            searchClose.addEventListener("click", function () {
+                setSearch(false);
+                searchBtn.focus();
+            });
+        }
+
+        // opening the mobile menu closes the search
+        if (headerToggle) {
+            headerToggle.addEventListener("click", function () { setSearch(false); });
+        }
+
+        // Esc key → close
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape" && searchPanel.classList.contains("active")) {
+                setSearch(false);
+                searchBtn.focus();
             }
         });
+
+        // click outside the box → close
+        document.addEventListener("click", function (event) {
+            if (searchPanel.classList.contains("active") && !searchPanel.contains(event.target) && !searchBtn.contains(event.target)) {
+                setSearch(false);
+            }
+        });
+
+        // empty search is not submitted, e.g. "   " + Enter → stays on the page
+        var searchForm = searchPanel.querySelector("form");
+        if (searchForm && searchInput) {
+            searchForm.addEventListener("submit", function (event) {
+                if (!searchInput.value.trim()) {
+                    event.preventDefault();
+                    searchInput.focus();
+                }
+            });
+        }
     }
 
-    // 5. Initialize Swiper Sliders (Desktop & Mobile)
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////////////////// FOOTER //////////////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // 7. Footer columns on mobile (≤ 991px): tap the arrow to open/close a column's links.
+    //    e.g. tap "Products" ⌄ → its links slide open; tap again → close. Desktop: always open.
+    var footerAccordionBtns = document.querySelectorAll(".footer-accordion-btn");
+    footerAccordionBtns.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+            if (window.innerWidth <= 991) {
+                var parentItem = this.closest(".footer-accordion-item");
+                if (parentItem) {
+                    var isActive = parentItem.classList.toggle("active");
+                    this.setAttribute("aria-expanded", isActive ? "true" : "false");
+                }
+            }
+        });
+    });
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////// BANNER SECTION (hero slider + video) ///////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // 5. Hero slider (only the hero part of the design's section 5). Needs Swiper (functions.php).
+    //    Slides change every 5s; the shared text box (#heroContent) takes the new slide's data-subtitle,
+    //    data-heading ("A|B" → A<br>B), data-cta-text/href. e.g. slide 2 → "YOUR NEED. OUR SOLUTION."
+    //    Leaving slide 1 pauses its video; coming back resumes it if the visitor had pressed play.
     if (typeof Swiper !== "undefined") {
         // Hero Banner Slider (Slide 1: Video, Slides 2-4: Images; Separate Dynamic Content)
         if (document.querySelector(".hero-swiper")) {
@@ -184,45 +286,302 @@ document.addEventListener("DOMContentLoaded", function () {
 
             window.heroSwiperInstance = heroSwiper;
         }
+    }
 
-        // Our Categories Mobile Horizontal Drag-to-Scroll
-        var categoriesGrid = document.querySelector(".categories-bento-grid");
-        if (categoriesGrid) {
-            var isCatDown = false;
-            var catStartX = 0;
-            var catScrollStart = 0;
-            var catDragged = false;
+    // Ours: load the video only on the first ▶ click (page load skips the ~2.3 MB file).
+    //   e.g. page opens → just the poster image; first ▶ → <source> is added and the video loads, then
+    //   section 10 below plays it. Must stay ABOVE section 10, so the source exists when that click code runs.
+    (function loadHeroVideoOnPlay() {
+        var video = document.getElementById("heroSlideVideo");
+        var slide = video ? video.closest(".hero-slide--video") : null;
+        var playBtn = slide ? slide.querySelector(".hero-play-btn") : null;
+        if (!video || !playBtn || !video.getAttribute("data-src")) return;
 
-            categoriesGrid.addEventListener("mousedown", function (e) {
-                if (window.innerWidth > 767) return;
-                isCatDown = true;
-                catDragged = false;
-                catStartX = e.pageX;
-                catScrollStart = categoriesGrid.scrollLeft;
-                categoriesGrid.classList.add("is-dragging");
-            });
+        playBtn.addEventListener("click", function () {
+            if (video.querySelector("source")) return; // already loaded
+            var source = document.createElement("source");
+            source.src = video.getAttribute("data-src");
+            source.type = "video/mp4";
+            video.appendChild(source);
+            video.load();
+        });
+    })();
 
-            window.addEventListener("mousemove", function (e) {
-                if (!isCatDown) return;
-                var dx = e.pageX - catStartX;
-                if (Math.abs(dx) > 4) catDragged = true;
-                categoriesGrid.scrollLeft = catScrollStart - dx;
-            });
+    // 10. Hero video (slide 1): play/pause button + poster swap.
+    //     e.g. tap ▶ → video plays, button shows ❚❚; screen ≤ 767px → mobile poster (data-mobile-poster).
+    (function initHeroVideoControl() {
+        var heroVideo = document.getElementById("heroSlideVideo");
+        var videoSlide = heroVideo ? heroVideo.closest(".hero-slide--video") : null;
+        var heroPlayBtn = videoSlide ? videoSlide.querySelector(".hero-play-btn") : document.querySelector(".hero-play-btn");
 
-            window.addEventListener("mouseup", function () {
-                if (!isCatDown) return;
-                isCatDown = false;
-                categoriesGrid.classList.remove("is-dragging");
-            });
-
-            categoriesGrid.addEventListener("click", function (e) {
-                if (catDragged) {
-                    e.preventDefault();
-                    catDragged = false;
-                }
-            }, true);
+        function syncHeroVideoPoster() {
+            if (!heroVideo) return;
+            var desktopPoster = heroVideo.getAttribute("data-desktop-poster");
+            var mobilePoster = heroVideo.getAttribute("data-mobile-poster");
+            var desiredPoster = (window.innerWidth <= 767 && mobilePoster) ? mobilePoster : desktopPoster;
+            if (desiredPoster && heroVideo.getAttribute("poster") !== desiredPoster) {
+                heroVideo.setAttribute("poster", desiredPoster);
+            }
         }
 
+        function setPlayingState(playing) {
+            if (videoSlide) {
+                videoSlide.classList.toggle("is-playing", playing);
+                var hasStream = Boolean(heroVideo && (heroVideo.currentSrc || heroVideo.querySelector("source")));
+                videoSlide.classList.toggle("is-poster-playing", playing && !hasStream);
+            }
+            if (heroPlayBtn) {
+                heroPlayBtn.setAttribute("aria-pressed", playing ? "true" : "false");
+                heroPlayBtn.setAttribute("aria-label", playing ? "Pause Veedol video" : "Play Veedol video");
+            }
+        }
+
+        syncHeroVideoPoster();
+        window.addEventListener("resize", syncHeroVideoPoster);
+
+        if (heroPlayBtn) {
+            heroPlayBtn.addEventListener("click", function () {
+                var hasStream = Boolean(heroVideo && (heroVideo.currentSrc || heroVideo.querySelector("source")));
+                if (hasStream) {
+                    if (heroVideo.paused) {
+                        heroVideo.setAttribute("data-resume-video", "true");
+                        heroVideo.play().then(function () {
+                            setPlayingState(true);
+                        }).catch(function () {
+                            setPlayingState(true);
+                        });
+                    } else {
+                        heroVideo.setAttribute("data-resume-video", "false");
+                        heroVideo.pause();
+                        setPlayingState(false);
+                    }
+                } else {
+                    var nextPlaying = !(videoSlide && videoSlide.classList.contains("is-playing"));
+                    if (heroVideo) {
+                        heroVideo.setAttribute("data-resume-video", nextPlaying ? "true" : "false");
+                    }
+                    setPlayingState(nextPlaying);
+                }
+            });
+        }
+    })();
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////////// ABOUT SECTION (number counter) /////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // About stats count up from 0 when they scroll into view (ours – not in the design's JS; user's request 2026-12-08).
+    //   Only the digits count; letters/symbols stay, e.g. "50K" → 0K … 50K, "1,200" → 0 … 1,200. Runs once per number.
+    //   The page prints the final number, so without JS (or with "reduce motion" on) the real value just shows.
+    //   The number's width is held while counting, so the label next to it doesn't move.
+    var statNums = document.querySelectorAll(".about-section .stat-num");
+    var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (statNums.length && "IntersectionObserver" in window && !reduceMotion) {
+        var statDuration = 1500; // ms
+
+        // "50K" → { before: "", value: 50, decimals: 0, comma: false, after: "K" }
+        var parseStat = function (text) {
+            var m = text.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
+            if (!m) return null;
+            var digits = m[2].replace(/,/g, "");
+            return { before: m[1], value: parseFloat(digits), decimals: (digits.split(".")[1] || "").length, comma: m[2].indexOf(",") > -1, after: m[3] };
+        };
+
+        var formatStat = function (stat, n) {
+            var s = n.toFixed(stat.decimals);
+            if (stat.comma) s = Number(s).toLocaleString("en-US", { minimumFractionDigits: stat.decimals, maximumFractionDigits: stat.decimals });
+            return stat.before + s + stat.after;
+        };
+
+        var runCounter = function (el, stat) {
+            var start = null;
+            var step = function (now) {
+                if (start === null) start = now;
+                var t = Math.min(1, (now - start) / statDuration);
+                var eased = 1 - Math.pow(1 - t, 3); // fast start, slow finish
+                el.textContent = formatStat(stat, stat.value * eased);
+                if (t < 1) {
+                    window.requestAnimationFrame(step);
+                } else {
+                    el.textContent = el.dataset.final; // exact original text at the end
+                    el.style.minWidth = "";
+                    el.style.display = "";
+                }
+            };
+            window.requestAnimationFrame(step);
+        };
+
+        var statObserver = new IntersectionObserver(function (entries) {
+            entries.forEach(function (entry) {
+                if (!entry.isIntersecting) return;
+                statObserver.unobserve(entry.target);
+                runCounter(entry.target, entry.target._stat);
+            });
+        }, { threshold: 0.6 });
+
+        statNums.forEach(function (el) {
+            var stat = parseStat(el.textContent.trim());
+            if (!stat) return; // no number in it → leave as is
+            el.dataset.final = el.textContent.trim();
+            el._stat = stat;
+            el.style.display = "inline-block";
+            el.style.minWidth = el.getBoundingClientRect().width + "px"; // hold the final width
+            el.textContent = formatStat(stat, 0);
+            statObserver.observe(el);
+        });
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////// CATEGORIES SECTION (mobile drag-scroll) //////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // Categories cards on mobile (≤ 767px): drag with the mouse to scroll them sideways (touch scrolls by itself).
+    //   e.g. drag left → next cards come in; a drag doesn't count as a click on a card's link.
+    //   From the design's section 5 ("Our Categories Mobile Horizontal Drag-to-Scroll"); doesn't need Swiper.
+    var categoriesGrid = document.querySelector(".categories-bento-grid");
+    if (categoriesGrid) {
+        var isCatDown = false;
+        var catStartX = 0;
+        var catScrollStart = 0;
+        var catDragged = false;
+
+        categoriesGrid.addEventListener("mousedown", function (e) {
+            if (window.innerWidth > 767) return;
+            isCatDown = true;
+            catDragged = false;
+            catStartX = e.pageX;
+            catScrollStart = categoriesGrid.scrollLeft;
+            categoriesGrid.classList.add("is-dragging");
+        });
+
+        window.addEventListener("mousemove", function (e) {
+            if (!isCatDown) return;
+            var dx = e.pageX - catStartX;
+            if (Math.abs(dx) > 4) catDragged = true;
+            categoriesGrid.scrollLeft = catScrollStart - dx;
+        });
+
+        window.addEventListener("mouseup", function () {
+            if (!isCatDown) return;
+            isCatDown = false;
+            categoriesGrid.classList.remove("is-dragging");
+        });
+
+        categoriesGrid.addEventListener("click", function (e) {
+            if (catDragged) {
+                e.preventDefault();
+                catDragged = false;
+            }
+        }, true);
+    }
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////////// PARTNERSHIPS SECTION (logo marquee) /////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // Design's block 11, copied as is except ONE line (marked "ours"): the design read slides[5] = exactly 5 logos.
+    //   Logos come from admin now (any count); partnerships.php prints the list twice when there are 5+, so the 2nd copy starts at the middle.
+    //   e.g. 6 logos → 12 slides → 2nd copy starts at slides[6]; fewer than 5 logos → printed once, < 10 slides → no motion.
+    // 11. Partnerships Seamless rAF Marquee (0ms Hover Pause & Drag Support)
+    (function initPartnershipsMarquee() {
+        var marquee = document.getElementById("partnershipsMarquee");
+        var track = document.getElementById("partnershipsTrack");
+        if (!marquee || !track) return;
+
+        var slides = track.querySelectorAll(".partnerships-slide");
+        if (slides.length < 10) return;
+
+        var offset = 0;
+        var setWidth = 0;
+        var speedPxPerSec = 56;
+        var isHoverPaused = false;
+        var isDragging = false;
+        var dragLastX = 0;
+        var lastTime = 0;
+        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        function measureSetWidth() {
+            setWidth = slides[slides.length / 2].offsetLeft - slides[0].offsetLeft; // ours: was slides[5] (start of the 2nd copy)
+            if (setWidth <= 0) {
+                setWidth = track.scrollWidth / 2;
+            }
+            wrapOffset();
+        }
+
+        function wrapOffset() {
+            if (setWidth <= 0) return;
+            offset = ((offset % setWidth) + setWidth) % setWidth;
+        }
+
+        function applyTransform() {
+            track.style.transform = "translate3d(-" + offset.toFixed(2) + "px, 0, 0)";
+        }
+
+        function tick(now) {
+            if (!lastTime) lastTime = now;
+            var dt = Math.min(0.05, (now - lastTime) / 1000);
+            lastTime = now;
+
+            if (!isHoverPaused && !isDragging && !reducedMotion && setWidth > 0) {
+                offset += speedPxPerSec * dt;
+                wrapOffset();
+                applyTransform();
+            }
+            window.requestAnimationFrame(tick);
+        }
+
+        var hoverTarget = marquee.closest(".partnerships-box") || marquee;
+
+        hoverTarget.addEventListener("pointerenter", function (e) {
+            if (e.pointerType === "mouse") {
+                isHoverPaused = true;
+            }
+        });
+
+        hoverTarget.addEventListener("pointerleave", function (e) {
+            if (e.pointerType === "mouse") {
+                isHoverPaused = false;
+                isDragging = false;
+                marquee.classList.remove("is-dragging");
+            }
+        });
+
+        marquee.addEventListener("pointerdown", function (e) {
+            isDragging = true;
+            dragLastX = e.clientX;
+            marquee.classList.add("is-dragging");
+        });
+
+        window.addEventListener("pointermove", function (e) {
+            if (!isDragging) return;
+            var dx = e.clientX - dragLastX;
+            dragLastX = e.clientX;
+            offset -= dx;
+            wrapOffset();
+            applyTransform();
+        });
+
+        function endDrag() {
+            if (!isDragging) return;
+            isDragging = false;
+            marquee.classList.remove("is-dragging");
+        }
+
+        window.addEventListener("pointerup", endDrag);
+        window.addEventListener("pointercancel", endDrag);
+
+        measureSetWidth();
+        window.addEventListener("load", measureSetWidth);
+        window.addEventListener("resize", measureSetWidth);
+        window.requestAnimationFrame(tick);
+    })();
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    /////////////////////////////////// BLOGS SECTION (mobile slider) ///////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // Blogs mobile slider = blogs part of the design's section 5 (copied unchanged). Only ≤ 767px; desktop uses the CSS grid.
         // Blogs Mobile Swiper (Active only under 767px; desktop uses CSS grid)
         var blogsSwiperEl = document.querySelector(".blogs-mobile-swiper");
         if (blogsSwiperEl) {
@@ -247,6 +606,48 @@ document.addEventListener("DOMContentLoaded", function () {
             syncBlogsSwiper();
             blogsMq.addEventListener("change", syncBlogsSwiper);
         }
+
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ///////////////////////////////////// CSR SECTION (accordion) ///////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+
+    // 8. Responsibility in Action (CSR) 4-Panel Expanding Accordion
+    function initCsrAccordion() {
+        var container = document.getElementById("csrAccordion");
+        if (!container) return;
+
+        var panels = Array.prototype.slice.call(container.querySelectorAll(".csr-panel"));
+        if (!panels.length) return;
+
+        function activatePanel(targetPanel) {
+            panels.forEach(function (panel) {
+                var isTarget = panel === targetPanel;
+                panel.classList.toggle("is-active", isTarget);
+                var btn = panel.querySelector(".csr-panel-strip");
+                if (btn) {
+                    btn.setAttribute("aria-expanded", isTarget ? "true" : "false");
+                }
+            });
+        }
+
+        panels.forEach(function (panel) {
+            var stripBtn = panel.querySelector(".csr-panel-strip");
+            if (stripBtn) {
+                stripBtn.addEventListener("click", function () {
+                    activatePanel(panel);
+                });
+            }
+        });
+    }
+
+    initCsrAccordion();
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    //////////////////////////////// TESTIMONIALS SECTION (Swiper) //////////////////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
 
         // Testimonials Swiper (Desktop shows 3 slides + unlocks pagination if >3; Tablet 2 slides; Mobile 1 slide)
         if (document.querySelector(".testimonials-swiper")) {
@@ -286,7 +687,11 @@ document.addEventListener("DOMContentLoaded", function () {
             });
             window.testimonialsSwiperInstance = testimonialsSwiper;
         }
-    }
+
+
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
+    ////////////////////////// CONNECT WITH US SECTION (stepped video carousel) /////////////////////////
+    ////////////////////////////////////////////////////////////////////////////////////////////////////
 
     // 5b. Knowledge Behind Performance Stepped Carousel (Exact Figma Proportions)
     (function initKnowledgeCarousel() {
@@ -610,6 +1015,7 @@ document.addEventListener("DOMContentLoaded", function () {
         window.addEventListener("resize", function () { render(false); });
     })();
 
+
     // 6. FAQs Accordion Interaction
     var faqQuestionBtns = document.querySelectorAll(".faq-question-btn");
     faqQuestionBtns.forEach(function (btn) {
@@ -635,250 +1041,4 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
-    // 7. Footer Mobile Accordion Toggle
-    var footerAccordionBtns = document.querySelectorAll(".footer-accordion-btn");
-    footerAccordionBtns.forEach(function (btn) {
-        btn.addEventListener("click", function () {
-            if (window.innerWidth <= 991) {
-                var parentItem = this.closest(".footer-accordion-item");
-                if (parentItem) {
-                    var isActive = parentItem.classList.toggle("active");
-                    this.setAttribute("aria-expanded", isActive ? "true" : "false");
-                }
-            }
-        });
-    });
-
-    // 8. Responsibility in Action (CSR) 4-Panel Expanding Accordion
-    function initCsrAccordion() {
-        var container = document.getElementById("csrAccordion");
-        if (!container) return;
-
-        var panels = Array.prototype.slice.call(container.querySelectorAll(".csr-panel"));
-        if (!panels.length) return;
-
-        function activatePanel(targetPanel) {
-            panels.forEach(function (panel) {
-                var isTarget = panel === targetPanel;
-                panel.classList.toggle("is-active", isTarget);
-                var btn = panel.querySelector(".csr-panel-strip");
-                if (btn) {
-                    btn.setAttribute("aria-expanded", isTarget ? "true" : "false");
-                }
-            });
-        }
-
-        panels.forEach(function (panel) {
-            var stripBtn = panel.querySelector(".csr-panel-strip");
-            if (stripBtn) {
-                stripBtn.addEventListener("click", function () {
-                    activatePanel(panel);
-                });
-            }
-        });
-    }
-
-    // 10. Hero Video Slide Poster Responsive Sync & Inline Play/Pause Control
-    (function initHeroVideoControl() {
-        var heroVideo = document.getElementById("heroSlideVideo");
-        var videoSlide = heroVideo ? heroVideo.closest(".hero-slide--video") : null;
-        var heroPlayBtn = videoSlide ? videoSlide.querySelector(".hero-play-btn") : document.querySelector(".hero-play-btn");
-
-        function syncHeroVideoPoster() {
-            if (!heroVideo) return;
-            var desktopPoster = heroVideo.getAttribute("data-desktop-poster");
-            var mobilePoster = heroVideo.getAttribute("data-mobile-poster");
-            var desiredPoster = (window.innerWidth <= 767 && mobilePoster) ? mobilePoster : desktopPoster;
-            if (desiredPoster && heroVideo.getAttribute("poster") !== desiredPoster) {
-                heroVideo.setAttribute("poster", desiredPoster);
-            }
-        }
-
-        function setPlayingState(playing) {
-            if (videoSlide) {
-                videoSlide.classList.toggle("is-playing", playing);
-                var hasStream = Boolean(heroVideo && (heroVideo.currentSrc || heroVideo.querySelector("source")));
-                videoSlide.classList.toggle("is-poster-playing", playing && !hasStream);
-            }
-            if (heroPlayBtn) {
-                heroPlayBtn.setAttribute("aria-pressed", playing ? "true" : "false");
-                heroPlayBtn.setAttribute("aria-label", playing ? "Pause Veedol video" : "Play Veedol video");
-            }
-        }
-
-        syncHeroVideoPoster();
-        window.addEventListener("resize", syncHeroVideoPoster);
-
-        if (heroPlayBtn) {
-            heroPlayBtn.addEventListener("click", function () {
-                var hasStream = Boolean(heroVideo && (heroVideo.currentSrc || heroVideo.querySelector("source")));
-                if (hasStream) {
-                    if (heroVideo.paused) {
-                        heroVideo.setAttribute("data-resume-video", "true");
-                        heroVideo.play().then(function () {
-                            setPlayingState(true);
-                        }).catch(function () {
-                            setPlayingState(true);
-                        });
-                    } else {
-                        heroVideo.setAttribute("data-resume-video", "false");
-                        heroVideo.pause();
-                        setPlayingState(false);
-                    }
-                } else {
-                    var nextPlaying = !(videoSlide && videoSlide.classList.contains("is-playing"));
-                    if (heroVideo) {
-                        heroVideo.setAttribute("data-resume-video", nextPlaying ? "true" : "false");
-                    }
-                    setPlayingState(nextPlaying);
-                }
-            });
-        }
-    })();
-
-    // 11. Partnerships Seamless rAF Marquee (0ms Hover Pause & Drag Support)
-    (function initPartnershipsMarquee() {
-        var marquee = document.getElementById("partnershipsMarquee");
-        var track = document.getElementById("partnershipsTrack");
-        if (!marquee || !track) return;
-
-        var slides = track.querySelectorAll(".partnerships-slide");
-        if (slides.length < 10) return;
-
-        var offset = 0;
-        var setWidth = 0;
-        var speedPxPerSec = 56;
-        var isHoverPaused = false;
-        var isDragging = false;
-        var dragLastX = 0;
-        var lastTime = 0;
-        var reducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-        function measureSetWidth() {
-            setWidth = slides[5].offsetLeft - slides[0].offsetLeft;
-            if (setWidth <= 0) {
-                setWidth = track.scrollWidth / 2;
-            }
-            wrapOffset();
-        }
-
-        function wrapOffset() {
-            if (setWidth <= 0) return;
-            offset = ((offset % setWidth) + setWidth) % setWidth;
-        }
-
-        function applyTransform() {
-            track.style.transform = "translate3d(-" + offset.toFixed(2) + "px, 0, 0)";
-        }
-
-        function tick(now) {
-            if (!lastTime) lastTime = now;
-            var dt = Math.min(0.05, (now - lastTime) / 1000);
-            lastTime = now;
-
-            if (!isHoverPaused && !isDragging && !reducedMotion && setWidth > 0) {
-                offset += speedPxPerSec * dt;
-                wrapOffset();
-                applyTransform();
-            }
-            window.requestAnimationFrame(tick);
-        }
-
-        var hoverTarget = marquee.closest(".partnerships-box") || marquee;
-
-        hoverTarget.addEventListener("pointerenter", function (e) {
-            if (e.pointerType === "mouse") {
-                isHoverPaused = true;
-            }
-        });
-
-        hoverTarget.addEventListener("pointerleave", function (e) {
-            if (e.pointerType === "mouse") {
-                isHoverPaused = false;
-                isDragging = false;
-                marquee.classList.remove("is-dragging");
-            }
-        });
-
-        marquee.addEventListener("pointerdown", function (e) {
-            isDragging = true;
-            dragLastX = e.clientX;
-            marquee.classList.add("is-dragging");
-        });
-
-        window.addEventListener("pointermove", function (e) {
-            if (!isDragging) return;
-            var dx = e.clientX - dragLastX;
-            dragLastX = e.clientX;
-            offset -= dx;
-            wrapOffset();
-            applyTransform();
-        });
-
-        function endDrag() {
-            if (!isDragging) return;
-            isDragging = false;
-            marquee.classList.remove("is-dragging");
-        }
-
-        window.addEventListener("pointerup", endDrag);
-        window.addEventListener("pointercancel", endDrag);
-
-        measureSetWidth();
-        window.addEventListener("load", measureSetWidth);
-        window.addEventListener("resize", measureSetWidth);
-        window.requestAnimationFrame(tick);
-    })();
-
-    // 12. About Stats Count-Up (0 to target when .about-showcase-grid enters view)
-    (function initAboutStatsCounter() {
-        var grid = document.querySelector(".about-showcase-grid");
-        if (!grid) return;
-
-        var statEls = Array.prototype.slice.call(grid.querySelectorAll(".stat-num"));
-        if (!statEls.length) return;
-
-        var reduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        if (reduced) return;
-
-        var items = statEls.map(function (el) {
-            var match = el.textContent.trim().match(/^(\d+)(.*)$/);
-            if (!match) return null;
-            return { el: el, target: parseInt(match[1], 10), suffix: match[2] || "" };
-        }).filter(Boolean);
-
-        var started = false;
-        function runCount() {
-            if (started) return;
-            started = true;
-            var duration = 1400;
-            var startTime = null;
-
-            function step(now) {
-                if (!startTime) startTime = now;
-                var progress = Math.min(1, (now - startTime) / duration);
-                var eased = 1 - Math.pow(1 - progress, 3);
-                items.forEach(function (item) {
-                    item.el.textContent = Math.round(item.target * eased) + item.suffix;
-                });
-                if (progress < 1) requestAnimationFrame(step);
-            }
-
-            requestAnimationFrame(step);
-        }
-
-        if ("IntersectionObserver" in window) {
-            var observer = new IntersectionObserver(function (entries) {
-                if (entries[0].isIntersecting) {
-                    runCount();
-                    observer.disconnect();
-                }
-            }, { threshold: 0.25 });
-            observer.observe(grid);
-        } else {
-            runCount();
-        }
-    })();
-
-    initCsrAccordion();
 });

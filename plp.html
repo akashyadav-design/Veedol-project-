@@ -119,7 +119,200 @@
         </picture>
         <div class="plp-banner-overlay" aria-hidden="true"></div>
         <div class="container plp-banner-content">
-            <h1 class="plp-banner-title">BIKE &amp; SCOOTER OILS</h1>
+            <h1 class="section-heading plp-banner-title">BIKE &amp; SCOOTER OILS</h1>
+        </div>
+    </section>
+
+    <!-- 5. PLP Category Tabs & Product Listing -->
+    <section class="plp-catalog">
+        <div class="plp-tabs-bar">
+            <div class="container">
+                <ul class="plp-tabs-list" role="tablist" aria-label="Product Categories">
+                    <li><button type="button" class="plp-tab-btn is-active" data-category="bike-scooter" role="tab" aria-selected="true">Bike &amp; Scooter Oils</button></li>
+                    <li><button type="button" class="plp-tab-btn" data-category="car" role="tab" aria-selected="false">Car Oils</button></li>
+                    <li><button type="button" class="plp-tab-btn" data-category="tractor" role="tab" aria-selected="false">Tractor Oils</button></li>
+                    <li><button type="button" class="plp-tab-btn" data-category="cvo" role="tab" aria-selected="false">CVO</button></li>
+                    <li><button type="button" class="plp-tab-btn" data-category="industrial" role="tab" aria-selected="false">Industrial Oils</button></li>
+                    <li><button type="button" class="plp-tab-btn" data-category="gear" role="tab" aria-selected="false">Gear &amp; Transmission Oils</button></li>
+                    <li><button type="button" class="plp-tab-btn" data-category="misc" role="tab" aria-selected="false">Miscellaneous</button></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="container plp-layout">
+            <!-- Left Filter Sidebar -->
+            <aside class="plp-sidebar" aria-label="Product Filters">
+                <div class="plp-filter-box">
+                    <div class="plp-filter-header">
+                        <span class="plp-filter-heading">Filters</span>
+                        <button type="button" class="plp-clear-btn" id="plpClearFilters">Clear All</button>
+                    </div>
+
+                    <div class="plp-filter-groups">
+                        <div class="plp-filter-group is-open">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="true">
+                                <span>Bike &amp; Scooter Oils</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="motorcycle" checked>
+                                    <span>Motorcycle Oils</span>
+                                </label>
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="scooter">
+                                    <span>Scooter Oils</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="plp-filter-group">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="false">
+                                <span>Car Oils</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="passenger-car">
+                                    <span>Passenger Car Oils</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="plp-filter-group">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="false">
+                                <span>Tractor Oils</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="tractor">
+                                    <span>Tractor Engine Oils</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="plp-filter-group">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="false">
+                                <span>CVO</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="cvo">
+                                    <span>Commercial Vehicle Oils</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="plp-filter-group">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="false">
+                                <span>Industrial Oils</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="industrial">
+                                    <span>Hydraulic &amp; Turbine Oils</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="plp-filter-group">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="false">
+                                <span>Gear &amp; Transmission Oils</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="gear">
+                                    <span>Gear &amp; Axle Oils</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <div class="plp-filter-group">
+                            <button type="button" class="plp-filter-toggle" aria-expanded="false">
+                                <span>Miscellaneous</span>
+                                <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            </button>
+                            <div class="plp-filter-options">
+                                <label class="plp-checkbox-label">
+                                    <input type="checkbox" class="plp-filter-checkbox" value="misc">
+                                    <span>Coolants &amp; Brake Fluids</span>
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Right Product Grid -->
+            <div class="plp-main">
+                <div class="plp-meta-bar">
+                    <span class="plp-results-count" id="plpResultsCount">48 Results</span>
+                    <div class="plp-sort-wrap">
+                        <label for="plpSortSelect" class="plp-sort-label">Sort By:</label>
+                        <select id="plpSortSelect" class="plp-sort-select">
+                            <option value="featured" selected>Featured</option>
+                            <option value="name-asc">Name: A to Z</option>
+                            <option value="name-desc">Name: Z to A</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="plp-category-intro">
+                    <h2 class="plp-category-heading" id="plpCategoryHeading">Motorcycle Oils</h2>
+                    <p class="plp-category-desc" id="plpCategoryDesc">Veedol's motorcycle engine oil range is engineered for every kind of ride—from everyday commutes to aspirational journeys. With trusted brands across our portfolio, the Fully Synthetic SWIFTPOWER range delivers on its promise of EPR Engine Power Retention™, while the TAKE-OFF range helps keep engines clean for consistent pick-ups and smoother runs.</p>
+                </div>
+
+                <div class="plp-products-grid" id="plpProductsGrid">
+                    <article class="plp-product-card" data-category="bike-scooter" data-sub="motorcycle" data-name="SWIFTPOWER 7α 10W-50 SP/MA2">
+                        <a href="#product-1" class="plp-product-media">
+                            <img src="assets/images/solution-img1.webp" alt="SWIFTPOWER 7α 10W-50 SP/MA2" class="plp-product-img" width="425" height="441" loading="lazy">
+                        </a>
+                        <div class="plp-product-footer">
+                            <div class="plp-product-info">
+                                <h3 class="plp-product-title"><a href="#product-1">SWIFTPOWER 7α 10W-50 SP/MA2</a></h3>
+                                <p class="plp-product-sub">Fully Synthetic Engine Oil</p>
+                            </div>
+                            <a href="#product-1" class="plp-product-arrow" aria-label="View SWIFTPOWER 7α 10W-50 SP/MA2">
+                                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="plp-product-card" data-category="bike-scooter" data-sub="motorcycle" data-name="SWIFTPOWER 7β 15W-50 SP/MA2">
+                        <a href="#product-2" class="plp-product-media">
+                            <img src="assets/images/solution-img1.webp" alt="SWIFTPOWER 7β 15W-50 SP/MA2" class="plp-product-img" width="425" height="441" loading="lazy">
+                        </a>
+                        <div class="plp-product-footer">
+                            <div class="plp-product-info">
+                                <h3 class="plp-product-title"><a href="#product-2">SWIFTPOWER 7β 15W-50 SP/MA2</a></h3>
+                                <p class="plp-product-sub">Fully Synthetic Engine Oil</p>
+                            </div>
+                            <a href="#product-2" class="plp-product-arrow" aria-label="View SWIFTPOWER 7β 15W-50 SP/MA2">
+                                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            </a>
+                        </div>
+                    </article>
+
+                    <article class="plp-product-card" data-category="bike-scooter" data-sub="scooter" data-name="TAKE-OFF 4T 10W-30 SN/MB">
+                        <a href="#product-3" class="plp-product-media">
+                            <img src="assets/images/solution-img1.webp" alt="TAKE-OFF 4T 10W-30 SN/MB" class="plp-product-img" width="425" height="441" loading="lazy">
+                        </a>
+                        <div class="plp-product-footer">
+                            <div class="plp-product-info">
+                                <h3 class="plp-product-title"><a href="#product-3">TAKE-OFF 4T 10W-30 SN/MB</a></h3>
+                                <p class="plp-product-sub">Semi-Synthetic Scooter Oil</p>
+                            </div>
+                            <a href="#product-3" class="plp-product-arrow" aria-label="View TAKE-OFF 4T 10W-30 SN/MB">
+                                <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            </a>
+                        </div>
+                    </article>
+                </div>
+            </div>
         </div>
     </section>
 
