@@ -4,9 +4,27 @@
    ========================================================================== */
 @font-face {
     font-family: 'DINOT';
-    src: url('../font/DINOT-Regular.woff2') format('woff2'),
-         url('../font/DINOT-Regular.woff') format('woff');
-    font-weight: 400 700;
+    src: url('DINOT-Medium.woff2') format('woff2'),
+        url('DINOT-Medium.woff') format('woff');
+    font-weight: 500;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DINOT';
+    src: url('DINOT-Bold.woff2') format('woff2'),
+        url('DINOT-Bold.woff') format('woff');
+    font-weight: bold;
+    font-style: normal;
+    font-display: swap;
+}
+
+@font-face {
+    font-family: 'DIN';
+    src: url('DIN-Black.woff2') format('woff2'),
+        url('DIN-Black.woff') format('woff');
+    font-weight: 900;
     font-style: normal;
     font-display: swap;
 }
@@ -958,7 +976,7 @@ select.form-control {
 }
 
 .section-header-row:has(> .about-header-desc, > .section-header-desc) {
-    grid-template-columns: minmax(260px, 320px) minmax(300px, 414px) 1fr;
+    grid-template-columns: minmax(260px, 311px) minmax(300px, 414px) 1fr;
     align-items: center;
     margin-bottom: 44px;
 }
