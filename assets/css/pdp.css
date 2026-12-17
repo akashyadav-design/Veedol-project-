@@ -1,62 +1,74 @@
+﻿
+
 /* ==========================================================================
    PDP Page Styles (Product Gallery, Pack Sizes & Actions)
    ========================================================================== */
 
-.pdp-main {
-    padding: 36px 0 72px;
+
+.pdp-title {
+    margin: 0 0 32px;
+}
+.pdp-main{
+    padding-top: 30px;
+
 }
 
 .pdp-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
-    gap: 44px;
+    grid-template-columns: 200px minmax(0, 1fr);
+    gap: 36px;
     align-items: start;
 }
 
-/* Gallery */
-.pdp-gallery {
+.pdp-content-panel {
+    display: none;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr) minmax(0, 1.15fr);
+    gap: 36px;
+    align-items: start;
+}
+
+.pdp-content-panel.active {
     display: grid;
-    grid-template-columns: 84px minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
 }
 
-.pdp-thumbs {
+/* Col 1: Available Grades */
+.pdp-grade-list {
     display: flex;
     flex-direction: column;
-    gap: 14px;
+    gap: 10px;
+    max-height: 260px;
+    overflow-y: auto;
+    padding-right: 6px;
 }
 
-.pdp-thumb-btn {
-    width: 84px;
-    height: 84px;
-    border-radius: 10px;
-    background-color: #F5F5F7;
-    border: 1px solid transparent;
-    padding: 8px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    transition: border-color 0.2s ease, background-color 0.2s ease;
-}
-
-.pdp-thumb-btn.is-active,
-.pdp-thumb-btn:hover {
-    border-color: #EC1C24;
-    background-color: var(--white-color);
-}
-
-.pdp-thumb-btn img {
+.pdp-grade-btn {
     width: 100%;
-    height: 100%;
-    object-fit: contain;
+    padding: 12px 14px;
+    border-radius: 6px;
+    border: 1px solid #DFDFDF;
+    background-color: var(--white-color);
+    color: #666666;
+    font-size: 13px;
+    font-weight: 500;
+    text-align: center;
+    cursor: pointer;
+    transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
+.pdp-grade-btn:hover {
+    border-color: var(--primary-red);
+    color: var(--white-color);
+    background-color: var(--primary-red);
+}
+
+.pdp-grade-btn.active {
+    background-color: var(--primary-red);
+    border-color: var(--primary-red);
+    color: var(--white-color);
+}
+
+/* Col 2: Product Image */
 .pdp-main-media {
-    background-color: #F5F5F7;
-    border-radius: 16px;
-    aspect-ratio: 1 / 0.96;
-    padding: 36px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -64,88 +76,190 @@
 
 .pdp-main-img {
     width: 100%;
-    height: 100%;
-    max-height: 440px;
+    max-width: 341px;
+    height: auto;
     object-fit: contain;
+    display: none;
 }
 
-/* Product Info */
-.pdp-title-row {
+.pdp-main-img.active {
+    display: block;
+}
+
+/* Col 4: Applications + Download PDS */
+.pdp-apps-toggle {
+    width: 100%;
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 16px;
-    margin-bottom: 14px;
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
 }
 
-.pdp-title {
-    font-size: 24px;
-    font-weight: 600;
-    color: #222222;
-    line-height: 1.25;
-    margin: 0;
+.pdp-apps-toggle .pdp-section-label {
+    margin-bottom: 0;
 }
 
-.pdp-share-btn {
-    width: 34px;
-    height: 34px;
-    border-radius: 50%;
-    border: 1px solid #EBEBEB;
-    display: inline-flex;
+.pdp-apps-chevron {
+    transition: transform 0.25s ease;
+}
+
+.pdp-applications:not(.is-open) .pdp-apps-chevron {
+    transform: rotate(180deg);
+}
+
+.pdp-apps-list {
+    margin: 16px 0 0;
+    padding-left: 20px;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-muted);
+    display: flex;
+    list-style: disc;
+    flex-direction: column;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.pdp-applications:not(.is-open) .pdp-apps-list {
+    display: none;
+    max-height: 200px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+
+.pdp-pds-btn {
+    display: flex;
     align-items: center;
     justify-content: center;
-    flex-shrink: 0;
-    transition: border-color 0.2s ease;
+    width: 100%;
+    padding: 14px 36px;
+    border-radius: 8px;
+    background-color: var(--primary-red);
+    color: var(--white-color);
+    font-size: 16px;
+    border: 1px solid var(--primary-red);
+    font-weight: 500;
+    text-decoration: none;
+    transition: all 0.4s ease;
 }
 
-.pdp-share-btn:hover {
-    border-color: #EC1C24;
+.pdp-pds-btn:hover {
+    background-color: var(--white-color);
+    color: var(--primary-red);
+   
+}
+
+@media (max-width: 1199px) {
+    .pdp-grid {
+        grid-template-columns: 175px minmax(0, 1fr);
+        gap: 28px;
+    }
+
+    .pdp-content-panel {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+        gap: 28px;
+    }
+
+    .pdp-apps-col {
+        grid-column: 1 / -1;
+    }
+}
+
+@media (max-width: 991px) {
+    .pdp-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+
+    .pdp-content-panel {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 28px;
+    }
+
+    .pdp-apps-col {
+        grid-column: 1 / -1;
+    }
+
+    .pdp-grade-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        max-height: 260px;
+    overflow-y: auto;
+    padding-right: 6px;
+}
+}
+
+@media (max-width: 767px) {
+
+    .pdp-title {
+        margin-bottom: 24px;
+    }
+
+    .pdp-content-panel {
+        grid-template-columns: 1fr;
+        gap: 24px;
+    }
+
+    .pdp-main-media {
+        order: -1;
+    }
 }
 
 .pdp-desc {
-    font-size: 14px;
+    font-size: 16px;
     line-height: 1.6;
-    color: #707070;
-    margin-bottom: 24px;
+    font-weight: 400;
+    color: var(--text-muted);
+    margin-bottom: 30px;
+    max-height: 130px;
+    overflow-y: auto;
+    padding-right: 6px;
 }
 
 .pdp-divider {
     height: 1px;
-    background-color: #EBEBEB;
+    background-color: var(--border-light);
     margin: 24px 0;
 }
 
 .pdp-section-label {
     display: block;
-    font-size: 13px;
-    font-weight: 600;
-    color: #222222;
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--text-secondary);
+    line-height: 1.3;
     text-transform: uppercase;
     letter-spacing: 0.4px;
-    margin-bottom: 14px;
+    margin-bottom: 11px;
 }
 
 .pdp-pack-list {
     display: flex;
     flex-wrap: wrap;
-    gap: 10px;
+    gap: 12px;
 }
 
 .pdp-pack-btn {
-    padding: 10px 18px;
+    padding: 14px 36px;
     border-radius: 8px;
-    font-size: 13px;
-    font-weight: 500;
-    color: #555555;
-    background-color: #F5F5F7;
-    border: 1px solid transparent;
+    font-size: 16px;
+    font-weight: 400;
+    color: var(--text-muted);
+    background-color: var(--white-color);
+    border: 1px solid #E7E7E7;
     transition: all 0.2s ease;
 }
 
-.pdp-pack-btn.is-active {
-    background-color: var(--white-color);
-    border-color: #EC1C24;
-    color: #222222;
+.pdp-pack-btn.active {
+    border-color: var(--primary-red);
+}
+.pdp-pack-btn:hover {
+    border-color: var(--primary-red);
 }
 
 .pdp-actions {
@@ -169,9 +283,9 @@
 }
 
 .pdp-btn-primary {
-    background-color: #EC1C24;
+    background-color: var(--primary-red);
     color: var(--white-color);
-    border: 1px solid #EC1C24;
+    border: 1px solid var(--primary-red);
 }
 
 .pdp-btn-primary:hover {
@@ -181,8 +295,8 @@
 
 .pdp-btn-outline {
     background-color: var(--white-color);
-    color: #EC1C24;
-    border: 1px solid #EC1C24;
+    color: var(--primary-red);
+    border: 1px solid var(--primary-red);
 }
 
 .pdp-btn-outline:hover {
@@ -194,36 +308,16 @@
         grid-template-columns: 1fr;
         gap: 32px;
     }
+    .pdp-section-label{
+        font-size: 20px;
+    }
 }
 
 @media (max-width: 767px) {
-    .pdp-main {
-        padding: 24px 0 48px;
-    }
-
     .pdp-gallery {
         grid-template-columns: 1fr;
     }
 
-    .pdp-thumbs {
-        order: 2;
-        flex-direction: row;
-        gap: 10px;
-    }
-
-    .pdp-thumb-btn {
-        width: 68px;
-        height: 68px;
-    }
-
-    .pdp-main-media {
-        order: 1;
-        padding: 24px;
-    }
-
-    .pdp-actions {
-        grid-template-columns: 1fr;
-    }
 }
 
 /* ==========================================================================
@@ -234,10 +328,7 @@
 }
 
 .pdp-specs-heading {
-    font-size: 26px;
-    font-weight: 600;
-    color: #111111;
-    margin-bottom: 24px;
+    margin-bottom: 37px;
 }
 
 .pdp-specs-card {
@@ -252,9 +343,10 @@
 }
 
 .pdp-spec-item {
+    position: relative;
     padding: 28px 32px;
-    border-right: 1px solid #EBEBEB;
-    border-bottom: 1px solid #EBEBEB;
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
 }
 
 .pdp-spec-item:nth-child(3n) {
@@ -281,32 +373,90 @@
     padding-bottom: 0;
 }
 
+@media (min-width: 992px) {
+    .pdp-specs-grid {
+        position: relative;
+        grid-auto-rows: 1fr;
+    }
+
+    .pdp-spec-item {
+        border-right: none;
+        border-bottom: 1.5px solid var(--border-muted);
+    }
+
+    .pdp-spec-item:nth-last-child(-n + 3) {
+        border-bottom: none;
+    }
+
+    .pdp-spec-item:not(:nth-child(3n))::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 1.5px;
+        background: var(--border-muted);
+        pointer-events: none;
+    }
+
+    .pdp-spec-item:nth-child(-n + 3):not(:nth-child(3n))::before {
+        background: linear-gradient(180deg, transparent 0%, var(--border-muted) 100%);
+    }
+
+    .pdp-spec-item:nth-last-child(-n + 3):not(:nth-child(3n))::before {
+        background: linear-gradient(180deg, var(--border-muted) 0%, transparent 100%);
+    }
+
+    .pdp-spec-item:not(:nth-child(3n)):not(:nth-last-child(-n + 3))::after {
+        content: "";
+        position: absolute;
+        right: -7px;
+        bottom: -8px;
+        width: 14px;
+        height: 14px;
+        background:
+            linear-gradient(90deg, rgba(236, 28, 36, 0) 0%, var(--primary-red) 50%, rgba(236, 28, 36, 0) 100%) center / 100% 1.5px no-repeat,
+            linear-gradient(180deg, rgba(236, 28, 36, 0) 0%, var(--primary-red) 50%, rgba(236, 28, 36, 0) 100%) center / 1.5px 100% no-repeat;
+        pointer-events: none;
+        z-index: 2;
+    }
+}
 .pdp-spec-title {
-    font-size: 18px;
-    font-weight: 600;
+    font-size: 24px;
+    font-weight: 500;
     line-height: 1.3;
-    color: #111111;
+    color: #000000;
     margin: 0;
 }
 
 .pdp-spec-line {
     display: block;
-    width: 36px;
-    height: 1px;
-    background-color: #EC1C24;
-    margin: 14px 0 16px;
+    width: 45px;
+    height: 1.5px;
+    background-color: var(--primary-red);
+    margin: 25px 0 22px;
 }
 
 .pdp-spec-desc {
-    font-size: 13px;
-    line-height: 1.6;
-    color: #666666;
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #000000B2;
     margin: 0;
 }
 
 @media (max-width: 991px) {
     .pdp-specs-card {
         padding: 32px;
+    }
+    .pdp-spec-desc{
+        font-size: 14px;
+    }
+    .pdp-spec-title{
+        font-size: 20px;
+    }
+    .pdp-spec-line{
+        margin: 15px 0;
     }
 
     .pdp-specs-grid {
@@ -315,12 +465,12 @@
 
     .pdp-spec-item {
         padding: 24px;
-        border-right: 1px solid #EBEBEB;
-        border-bottom: 1px solid #EBEBEB;
+        border-right: 1px solid var(--border-light);
+        border-bottom: 1px solid var(--border-light);
     }
 
     .pdp-spec-item:nth-child(3n) {
-        border-right: 1px solid #EBEBEB;
+        border-right: 1px solid var(--border-light);
         padding-right: 24px;
     }
 
@@ -346,7 +496,7 @@
     }
 
     .pdp-spec-item:nth-child(n + 4) {
-        border-bottom: 1px solid #EBEBEB;
+        border-bottom: 1px solid var(--border-light);
         padding-bottom: 24px;
     }
 
@@ -368,9 +518,10 @@
 
     .pdp-spec-item,
     .pdp-spec-item:nth-child(n) {
-        padding: 20px 0;
+        padding:  0;
+        padding-right: 24px;
         border-right: none;
-        border-bottom: 1px solid #EBEBEB;
+        border-right: 1px solid var(--border-light);
     }
 
     .pdp-spec-item:first-child {
@@ -393,30 +544,190 @@
 .pdp-overview-list {
     display: flex;
     flex-direction: column;
-    gap: 40px;
+    gap: 24px;
 }
 
 .pdp-overview-title {
-    font-size: 16px;
-    font-weight: 600;
-    color: #222222;
+    font-size: 20px;
+    font-weight: 500;
+    color: #000000;
     line-height: 1.4;
-    margin-bottom: 14px;
+    margin-bottom: 16px;
 }
 
 .pdp-overview-text {
-    font-size: 13.5px;
-    line-height: 1.7;
-    color: #666666;
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #000000;
+    letter-spacing: 0.5px;
     margin: 0;
-}
-
-.pdp-overview-text + .pdp-overview-text {
-    margin-top: 6px;
 }
 
 @media (max-width: 767px) {
     .pdp-overview-list {
-        gap: 28px;
+        gap: 20px;
+    }
+    .pdp-overview-text{
+        font-size: 16px;
+    }
+}
+
+/* Custom Thin Scrollbar for PDP Scrollable Lists (visible on scroll/hover) */
+.pdp-desc,
+.pdp-apps-list,
+.pdp-grade-list {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+.pdp-desc.is-scrolling,
+.pdp-apps-list.is-scrolling,
+.pdp-grade-list.is-scrolling,
+.pdp-desc:hover,
+.pdp-apps-list:hover,
+.pdp-grade-list:hover {
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.pdp-desc::-webkit-scrollbar,
+.pdp-apps-list::-webkit-scrollbar,
+.pdp-grade-list::-webkit-scrollbar {
+    width: 4px;
+}
+
+.pdp-desc::-webkit-scrollbar-track,
+.pdp-apps-list::-webkit-scrollbar-track,
+.pdp-grade-list::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.pdp-desc::-webkit-scrollbar-thumb,
+.pdp-apps-list::-webkit-scrollbar-thumb,
+.pdp-grade-list::-webkit-scrollbar-thumb {
+    background-color: transparent;
+    border-radius: 999px;
+}
+
+.pdp-desc.is-scrolling::-webkit-scrollbar-thumb,
+.pdp-apps-list.is-scrolling::-webkit-scrollbar-thumb,
+.pdp-grade-list.is-scrolling::-webkit-scrollbar-thumb,
+.pdp-desc:hover::-webkit-scrollbar-thumb,
+.pdp-apps-list:hover::-webkit-scrollbar-thumb,
+.pdp-grade-list:hover::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+}
+
+/* Breadcrumb 1-line clamp */
+.inner-breadcrumb-list {
+    flex-wrap: nowrap;
+    overflow: hidden;
+}
+
+.inner-breadcrumb-item,
+.inner-breadcrumb-sep {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+.inner-breadcrumb-current {
+    flex-shrink: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+/* Mobile Grade Dropdown */
+.pdp-grade-dropdown-btn {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .pdp-grades {
+        position: relative;
+    }
+    .pdp-desc{
+        font-size: 18px;
+        font-weight: 500;
+        max-height: max-content;
+    }
+
+    .pdp-grade-dropdown-btn {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        padding: 18px 14px;
+        border: 1px solid var(--primary-red);
+        border-radius: 8px;
+        background-color: var(--white-color);
+        color: var(--primary-red);
+        font-size: 16px;
+        font-weight: 500;
+        cursor: pointer;
+    }
+
+    .pdp-grade-chevron {
+        transition: transform 0.25s ease;
+    }
+
+    .pdp-grade-dropdown-btn.is-open .pdp-grade-chevron {
+        transform: rotate(180deg);
+    }
+
+    .pdp-grade-list {
+        display: none !important;
+        position: absolute;
+        top: calc(100% + 0px);
+        left: 0;
+        right: 0;
+        z-index: 50;
+        flex-direction: column !important;
+        background-color: var(--white-color);
+        border: 1px solid var(--border-light);
+        border-radius: 6px;
+        padding: 8px;
+    }
+
+    .pdp-grade-list.is-open {
+        display: flex !important;
+    }
+
+    .pdp-grade-btn {
+        width: 100% !important;
+        text-align: left;
+    }
+}
+
+@media (max-width: 767px) {
+    .pdp-specs-card {
+        padding: 24px 20px;
+    }
+
+    .pdp-specs-grid {
+        display: flex;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+    }
+
+    .pdp-specs-grid::-webkit-scrollbar {
+        display: none;
+    }
+
+    .pdp-spec-item {
+        flex: 0 0 290px;
+        padding: 0 24px 0 0;
+        margin-right: 24px;
+        border-right: 1px solid var(--border-light);
+        border-bottom: none;
+    }
+
+    .pdp-spec-item:last-child {
+        border: none;
+        padding-right: 0;
+        margin-right: 0;
     }
 }

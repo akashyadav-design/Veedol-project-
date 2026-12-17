@@ -1,65 +1,83 @@
 document.addEventListener("DOMContentLoaded", function () {
-    var header = document.getElementById("header");
-    var headerToggle = document.getElementById("headerToggle");
-    var headerNav = document.getElementById("headerNav");
-    var navLinks = document.querySelectorAll(".header-nav-link");
+    // Grade tabs + Mobile Grade Dropdown -> show matching .pdp-content-panel[data-content]
+    var gradeDropdownBtn = document.getElementById("pdpGradeDropdownBtn");
+    var gradeDropdownLabel = gradeDropdownBtn ? gradeDropdownBtn.querySelector("span") : null;
+    var gradeList = document.getElementById("pdpGradeList");
+    var gradeBtns = document.querySelectorAll(".pdp-grade-btn");
+    var contentPanels = document.querySelectorAll(".pdp-content-panel");
 
-    // Mobile Navigation Drawer Toggle
-    if (headerToggle && headerNav) {
-        headerToggle.addEventListener("click", function (event) {
-            event.stopPropagation();
-            var isOpen = headerNav.classList.toggle("active");
-            headerToggle.classList.toggle("active", isOpen);
-            headerToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
-        });
-
-        document.addEventListener("click", function (event) {
-            if (headerNav.classList.contains("active")) {
-                if (!headerNav.contains(event.target) && !headerToggle.contains(event.target)) {
-                    headerNav.classList.remove("active");
-                    headerToggle.classList.remove("active");
-                    headerToggle.setAttribute("aria-expanded", "false");
-                }
-            }
-        });
-
-        navLinks.forEach(function (link) {
-            link.addEventListener("click", function () {
-                headerNav.classList.remove("active");
-                headerToggle.classList.remove("active");
-                headerToggle.setAttribute("aria-expanded", "false");
-            });
+    if (gradeDropdownBtn && gradeList) {
+        gradeDropdownBtn.addEventListener("click", function () {
+            var isOpen = gradeList.classList.toggle("is-open");
+            gradeDropdownBtn.classList.toggle("is-open", isOpen);
+            gradeDropdownBtn.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
     }
 
-    // Sticky Header on Scroll
-    window.addEventListener("scroll", function () {
-        if (!header) return;
-        header.classList.toggle("scrolled", window.scrollY > 40);
-    });
-
-    // Product Gallery Thumbnails
-    var mainImg = document.getElementById("pdpMainImg");
-    var thumbBtns = document.querySelectorAll(".pdp-thumb-btn");
-    thumbBtns.forEach(function (btn) {
+    gradeBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-            thumbBtns.forEach(function (b) { b.classList.remove("is-active"); });
-            btn.classList.add("is-active");
-            var src = btn.getAttribute("data-img");
-            if (mainImg && src) mainImg.setAttribute("src", src);
+            var rel = btn.getAttribute("data-rel");
+            gradeBtns.forEach(function (b) {
+                b.classList.remove("active");
+                b.setAttribute("aria-checked", "false");
+            });
+            btn.classList.add("active");
+            btn.setAttribute("aria-checked", "true");
+
+            if (gradeDropdownLabel) {
+                gradeDropdownLabel.textContent = btn.textContent.trim();
+            }
+            if (gradeList && gradeDropdownBtn) {
+                gradeList.classList.remove("is-open");
+                gradeDropdownBtn.classList.remove("is-open");
+                gradeDropdownBtn.setAttribute("aria-expanded", "false");
+            }
+
+            contentPanels.forEach(function (panel) {
+                panel.classList.toggle("active", panel.getAttribute("data-content") === rel);
+            });
         });
     });
 
-    // Pack Size Selector
+    // Pack size buttons -> show matching .pdp-main-img[data-content] inside the same panel
     var packBtns = document.querySelectorAll(".pdp-pack-btn");
     packBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
-            packBtns.forEach(function (b) {
-                b.classList.remove("is-active");
+            var panel = btn.closest(".pdp-content-panel") || document;
+            var rel = btn.getAttribute("data-rel");
+
+            panel.querySelectorAll(".pdp-pack-btn").forEach(function (b) {
+                b.classList.remove("active");
                 b.setAttribute("aria-checked", "false");
             });
-            btn.classList.add("is-active");
+            btn.classList.add("active");
             btn.setAttribute("aria-checked", "true");
+
+            panel.querySelectorAll(".pdp-main-img").forEach(function (img) {
+                img.classList.toggle("active", img.getAttribute("data-content") === rel);
+            });
+        });
+    });
+
+    // Applications accordion toggle
+    document.querySelectorAll(".pdp-apps-toggle").forEach(function (toggle) {
+        toggle.addEventListener("click", function () {
+            var box = toggle.closest(".pdp-applications");
+            if (!box) return;
+            var isOpen = box.classList.toggle("is-open");
+            toggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+    });
+
+    // Show scrollbar only while scrolling
+    document.querySelectorAll(".pdp-desc, .pdp-apps-list, .pdp-grade-list").forEach(function (el) {
+        var timer;
+        el.addEventListener("scroll", function () {
+            el.classList.add("is-scrolling");
+            clearTimeout(timer);
+            timer = setTimeout(function () {
+                el.classList.remove("is-scrolling");
+            }, 600);
         });
     });
 });

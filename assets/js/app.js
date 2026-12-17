@@ -1,8 +1,8 @@
-/**
- * Veedol theme JS – only the parts that are live, one block per section.
+﻿/**
+ * Veedol theme JS â€“ only the parts that are live, one block per section.
  * Order: Header, Footer, then page sections (Banner...). Numbers = same as _local/veedol_html/assets/js/app.js.
- * New section goes live → add a new ///// block at the end and copy its code from veedol_html.
- * Live: header 1–3, our search panel 4, footer accordion 7, hero slider (part of 5) + hero video 10, our About counter, categories drag (part of 5),
+ * New section goes live â†’ add a new ///// block at the end and copy its code from veedol_html.
+ * Live: header 1â€“3, our search panel 4, footer accordion 7, hero slider (part of 5) + hero video 10, our About counter, categories drag (part of 5),
  *       partnerships marquee 11, blogs mobile slider (part of 5), CSR accordion 8, testimonials slider (part of 5), Connect With Us carousel 5b, FAQs 6.
  */
 document.addEventListener("DOMContentLoaded", function () {
@@ -16,10 +16,10 @@ document.addEventListener("DOMContentLoaded", function () {
     var headerToggle = document.getElementById("headerToggle");
     var headerNav = document.getElementById("headerNav");
     var navLinks = document.querySelectorAll(".header-nav-link");
-    var searchBtn = document.getElementById("searchBtn");
+    var searchBtn = document.getElementById("searchBtn") || document.getElementById("headerSearchBtn");
 
     // 2. Mobile menu: hamburger opens/closes it.
-    //    e.g. tap ☰ → menu opens; tap outside or on a link → it closes.
+    //    e.g. tap â˜° â†’ menu opens; tap outside or on a link â†’ it closes.
     if (headerToggle && headerNav) {
         headerToggle.addEventListener("click", function (event) {
             event.stopPropagation();
@@ -28,7 +28,7 @@ document.addEventListener("DOMContentLoaded", function () {
             headerToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
         });
 
-        // click outside the menu → close
+        // click outside the menu â†’ close
         document.addEventListener("click", function (event) {
             if (headerNav.classList.contains("active")) {
                 if (!headerNav.contains(event.target) && !headerToggle.contains(event.target)) {
@@ -39,9 +39,8 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // click a menu link → mark it active, close the menu
-        navLinks.forEach(function (link) {
-            link.addEventListener("click", function () {
+        // click a menu link â†’ mark it active, close the menu
+        navLinks.forEach(function (link) { link.addEventListener("click", function () { var item = link.closest(".header-nav-item"); if (item && item.querySelector(".header-megamenu")) return;
                 navLinks.forEach(function (l) { l.classList.remove("active"); });
                 this.classList.add("active");
 
@@ -53,7 +52,7 @@ document.addEventListener("DOMContentLoaded", function () {
     }
 
     // 3. Sticky header: adds "scrolled" after 40px of scroll (CSS gives it the dark/blur look).
-    //    e.g. scroll down → <header class="header-section scrolled">
+    //    e.g. scroll down â†’ <header class="header-section scrolled">
     window.addEventListener("scroll", function () {
         if (!header) return;
         if (window.scrollY > 40) {
@@ -63,8 +62,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     });
 
-    // 4. Search panel (ours – the HTML had a prompt()): search icon opens a box below the header.
-    //    e.g. click 🔍 → box opens, cursor in the input; (x), Esc or click outside → closes.
+    // 4. Search panel (ours â€“ the HTML had a prompt()): search icon opens a box below the header.
+    //    e.g. click ðŸ” â†’ box opens, cursor in the input; (x), Esc or click outside â†’ closes.
     var searchPanel = document.getElementById("headerSearch");
     if (searchBtn && searchPanel) {
         var searchInput = searchPanel.querySelector(".header-search-input");
@@ -89,13 +88,13 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         };
 
-        // 🔍 click → open if closed, close if open
+        // ðŸ” click â†’ open if closed, close if open
         searchBtn.addEventListener("click", function (event) {
             event.stopPropagation();
             setSearch(!searchPanel.classList.contains("active"));
         });
 
-        // (x) click → close
+        // (x) click â†’ close
         if (searchClose) {
             searchClose.addEventListener("click", function () {
                 setSearch(false);
@@ -108,7 +107,7 @@ document.addEventListener("DOMContentLoaded", function () {
             headerToggle.addEventListener("click", function () { setSearch(false); });
         }
 
-        // Esc key → close
+        // Esc key â†’ close
         document.addEventListener("keydown", function (event) {
             if (event.key === "Escape" && searchPanel.classList.contains("active")) {
                 setSearch(false);
@@ -116,14 +115,14 @@ document.addEventListener("DOMContentLoaded", function () {
             }
         });
 
-        // click outside the box → close
+        // click outside the box â†’ close
         document.addEventListener("click", function (event) {
             if (searchPanel.classList.contains("active") && !searchPanel.contains(event.target) && !searchBtn.contains(event.target)) {
                 setSearch(false);
             }
         });
 
-        // empty search is not submitted, e.g. "   " + Enter → stays on the page
+        // empty search is not submitted, e.g. "   " + Enter â†’ stays on the page
         var searchForm = searchPanel.querySelector("form");
         if (searchForm && searchInput) {
             searchForm.addEventListener("submit", function (event) {
@@ -139,8 +138,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ////////////////////////////////////////////// FOOTER //////////////////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // 7. Footer columns on mobile (≤ 991px): tap the arrow to open/close a column's links.
-    //    e.g. tap "Products" ⌄ → its links slide open; tap again → close. Desktop: always open.
+    // 7. Footer columns on mobile (â‰¤ 991px): tap the arrow to open/close a column's links.
+    //    e.g. tap "Products" âŒ„ â†’ its links slide open; tap again â†’ close. Desktop: always open.
     var footerAccordionBtns = document.querySelectorAll(".footer-accordion-btn");
     footerAccordionBtns.forEach(function (btn) {
         btn.addEventListener("click", function () {
@@ -160,7 +159,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // 5. Hero slider (only the hero part of the design's section 5). Needs Swiper (functions.php).
     //    Slides change every 5s; the shared text box (#heroContent) takes the new slide's data-subtitle,
-    //    data-heading ("A|B" → A<br>B), data-cta-text/href. e.g. slide 2 → "YOUR NEED. OUR SOLUTION."
+    //    data-heading ("A|B" â†’ A<br>B), data-cta-text/href. e.g. slide 2 â†’ "YOUR NEED. OUR SOLUTION."
     //    Leaving slide 1 pauses its video; coming back resumes it if the visitor had pressed play.
     if (typeof Swiper !== "undefined") {
         // Hero Banner Slider (Slide 1: Video, Slides 2-4: Images; Separate Dynamic Content)
@@ -288,8 +287,8 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Ours: load the video only on the first ▶ click (page load skips the ~2.3 MB file).
-    //   e.g. page opens → just the poster image; first ▶ → <source> is added and the video loads, then
+    // Ours: load the video only on the first â–¶ click (page load skips the ~2.3 MB file).
+    //   e.g. page opens â†’ just the poster image; first â–¶ â†’ <source> is added and the video loads, then
     //   section 10 below plays it. Must stay ABOVE section 10, so the source exists when that click code runs.
     (function loadHeroVideoOnPlay() {
         var video = document.getElementById("heroSlideVideo");
@@ -308,7 +307,7 @@ document.addEventListener("DOMContentLoaded", function () {
     })();
 
     // 10. Hero video (slide 1): play/pause button + poster swap.
-    //     e.g. tap ▶ → video plays, button shows ❚❚; screen ≤ 767px → mobile poster (data-mobile-poster).
+    //     e.g. tap â–¶ â†’ video plays, button shows âšâš; screen â‰¤ 767px â†’ mobile poster (data-mobile-poster).
     (function initHeroVideoControl() {
         var heroVideo = document.getElementById("heroSlideVideo");
         var videoSlide = heroVideo ? heroVideo.closest(".hero-slide--video") : null;
@@ -370,8 +369,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ////////////////////////////////// ABOUT SECTION (number counter) /////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // About stats count up from 0 when they scroll into view (ours – not in the design's JS; user's request 2026-12-08).
-    //   Only the digits count; letters/symbols stay, e.g. "50K" → 0K … 50K, "1,200" → 0 … 1,200. Runs once per number.
+    // About stats count up from 0 when they scroll into view (ours â€“ not in the design's JS; user's request 2026-12-08).
+    //   Only the digits count; letters/symbols stay, e.g. "50K" â†’ 0K â€¦ 50K, "1,200" â†’ 0 â€¦ 1,200. Runs once per number.
     //   The page prints the final number, so without JS (or with "reduce motion" on) the real value just shows.
     //   The number's width is held while counting, so the label next to it doesn't move.
     var statNums = document.querySelectorAll(".about-section .stat-num");
@@ -380,7 +379,7 @@ document.addEventListener("DOMContentLoaded", function () {
     if (statNums.length && "IntersectionObserver" in window && !reduceMotion) {
         var statDuration = 1500; // ms
 
-        // "50K" → { before: "", value: 50, decimals: 0, comma: false, after: "K" }
+        // "50K" â†’ { before: "", value: 50, decimals: 0, comma: false, after: "K" }
         var parseStat = function (text) {
             var m = text.match(/^(\D*?)(\d[\d,]*(?:\.\d+)?)(.*)$/);
             if (!m) return null;
@@ -422,7 +421,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
         statNums.forEach(function (el) {
             var stat = parseStat(el.textContent.trim());
-            if (!stat) return; // no number in it → leave as is
+            if (!stat) return; // no number in it â†’ leave as is
             el.dataset.final = el.textContent.trim();
             el._stat = stat;
             el.style.display = "inline-block";
@@ -436,8 +435,8 @@ document.addEventListener("DOMContentLoaded", function () {
     ///////////////////////////// CATEGORIES SECTION (mobile drag-scroll) //////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // Categories cards on mobile (≤ 767px): drag with the mouse to scroll them sideways (touch scrolls by itself).
-    //   e.g. drag left → next cards come in; a drag doesn't count as a click on a card's link.
+    // Categories cards on mobile (â‰¤ 767px): drag with the mouse to scroll them sideways (touch scrolls by itself).
+    //   e.g. drag left â†’ next cards come in; a drag doesn't count as a click on a card's link.
     //   From the design's section 5 ("Our Categories Mobile Horizontal Drag-to-Scroll"); doesn't need Swiper.
     var categoriesGrid = document.querySelector(".categories-bento-grid");
     if (categoriesGrid) {
@@ -482,7 +481,7 @@ document.addEventListener("DOMContentLoaded", function () {
 
     // Design's block 11, copied as is except ONE line (marked "ours"): the design read slides[5] = exactly 5 logos.
     //   Logos come from admin now (any count); partnerships.php prints the list twice when there are 5+, so the 2nd copy starts at the middle.
-    //   e.g. 6 logos → 12 slides → 2nd copy starts at slides[6]; fewer than 5 logos → printed once, < 10 slides → no motion.
+    //   e.g. 6 logos â†’ 12 slides â†’ 2nd copy starts at slides[6]; fewer than 5 logos â†’ printed once, < 10 slides â†’ no motion.
     // 11. Partnerships Seamless rAF Marquee (0ms Hover Pause & Drag Support)
     (function initPartnershipsMarquee() {
         var marquee = document.getElementById("partnershipsMarquee");
@@ -581,7 +580,7 @@ document.addEventListener("DOMContentLoaded", function () {
     /////////////////////////////////// BLOGS SECTION (mobile slider) ///////////////////////////////////
     ////////////////////////////////////////////////////////////////////////////////////////////////////
 
-    // Blogs mobile slider = blogs part of the design's section 5 (copied unchanged). Only ≤ 767px; desktop uses the CSS grid.
+    // Blogs mobile slider = blogs part of the design's section 5 (copied unchanged). Only â‰¤ 767px; desktop uses the CSS grid.
         // Blogs Mobile Swiper (Active only under 767px; desktop uses CSS grid)
         var blogsSwiperEl = document.querySelector(".blogs-mobile-swiper");
         if (blogsSwiperEl) {
@@ -1041,4 +1040,120 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     });
 
+});
+document.addEventListener("DOMContentLoaded", function () {
+    var modal = document.getElementById("testimonialVideoModal");
+    var backdrop = document.getElementById("testimonialVideoBackdrop");
+    var closeBtn = document.getElementById("testimonialVideoClose");
+    var player = document.getElementById("testimonialVideoPlayer");
+
+    function openVideoModal(src) {
+        if (!modal || !player) return;
+        if (src) {
+            player.src = src;
+        }
+        modal.classList.add("active");
+        modal.setAttribute("aria-hidden", "false");
+        document.documentElement.style.overflow = "hidden";
+        document.body.style.overflow = "hidden";
+        player.play().catch(function () {});
+    }
+
+    function closeVideoModal() {
+        if (!modal || !player) return;
+        player.pause();
+        modal.classList.remove("active");
+        modal.setAttribute("aria-hidden", "true");
+        document.documentElement.style.overflow = "";
+        document.body.style.overflow = "";
+    }
+
+    document.querySelectorAll(".testimonial-media").forEach(function (media) {
+        media.addEventListener("click", function () {
+            openVideoModal(media.getAttribute("data-video"));
+        });
+    });
+
+    if (closeBtn) closeBtn.addEventListener("click", closeVideoModal);
+    if (backdrop) backdrop.addEventListener("click", closeVideoModal);
+    document.addEventListener("keydown", function (e) {
+        if (e.key === "Escape" && modal && modal.classList.contains("active")) {
+            closeVideoModal();
+        }
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".megamenu-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var item = btn.closest(".header-nav-item");
+            if (!item) return;
+            var isOpen = item.classList.toggle("is-open");
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+    });
+
+    document.querySelectorAll(".megamenu-sub-toggle").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var parent = btn.closest(".megamenu-has-sub");
+            if (!parent) return;
+            var isOpen = parent.classList.toggle("is-open");
+            btn.textContent = isOpen ? "-" : "+";
+            btn.setAttribute("aria-expanded", isOpen ? "true" : "false");
+        });
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    document.querySelectorAll(".header-nav-item").forEach(function (item) {
+        item.addEventListener("mouseenter", function () {
+            if (window.innerWidth >= 992) item.classList.add("is-open");
+        });
+        item.addEventListener("mouseleave", function () {
+            if (window.innerWidth >= 992) item.classList.remove("is-open");
+        });
+    });
+});
+
+document.addEventListener("DOMContentLoaded", function () {
+    var mobileNavClose = document.getElementById("mobileNavClose");
+    var headerNavEl = document.getElementById("headerNav");
+    var headerToggleEl = document.getElementById("headerToggle");
+
+    if (mobileNavClose && headerNavEl && headerToggleEl) {
+        mobileNavClose.addEventListener("click", function () {
+            headerNavEl.classList.remove("active");
+            headerToggleEl.classList.remove("active");
+            headerToggleEl.setAttribute("aria-expanded", "false");
+            document.querySelectorAll(".header-nav-item.is-open").forEach(function (el) {
+                el.classList.remove("is-open");
+            });
+        });
+    }
+
+    document.querySelectorAll(".header-nav-item .header-nav-link").forEach(function (link) {
+        link.addEventListener("click", function (e) {
+            if (window.innerWidth <= 991) {
+                var item = link.closest(".header-nav-item");
+                if (item && item.querySelector(".header-megamenu")) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    item.classList.add("is-open");
+                }
+            }
+        });
+    });
+
+    document.querySelectorAll(".megamenu-mobile-back").forEach(function (btn) {
+        btn.addEventListener("click", function (e) {
+            e.preventDefault();
+            e.stopPropagation();
+            var item = btn.closest(".header-nav-item");
+            if (item) item.classList.remove("is-open");
+        });
+    });
 });

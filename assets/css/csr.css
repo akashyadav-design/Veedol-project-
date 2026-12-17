@@ -1,0 +1,851 @@
+/* ==========================================================================
+   CSR Skill Development & Livelihood Generation Section
+   ========================================================================== */
+.csr-skill-section {
+    background-color: var(--white-color);
+}
+
+.csr-skill-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 0.95fr) minmax(0, 1fr) minmax(0, 1.05fr);
+    gap: 44px;
+    align-items: stretch;
+}
+
+.csr-skill-intro {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 32px;
+}
+
+.csr-skill-desc {
+    font-size: 16px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin: 0 0 14px;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 6;
+    line-clamp: 6;
+    overflow: hidden;
+}
+
+.csr-skill-desc.is-expanded {
+    display: block;
+    -webkit-line-clamp: unset;
+    line-clamp: unset;
+    overflow: visible;
+}
+
+.csr-skill-readmore {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 400;
+    color: var(--primary-red);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+}
+
+/* Middle Accordion */
+.csr-skill-accordion {
+    display: flex;
+    flex-direction: column;
+}
+
+.csr-skill-item {
+    position: relative;
+    border-top: 1px solid var(--border-light);
+    padding: 22px 0;
+}
+
+.csr-skill-item::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 45px;
+    height: 1.5px;
+    background-color: transparent;
+    transition: background-color 0.25s ease;
+}
+
+.csr-skill-item.active::before {
+    background-color: var(--primary-red);
+}
+
+.csr-skill-trigger {
+    width: 100%;
+    text-align: left;
+    font-size: 18px;
+    font-weight: 400;
+    color: var(--text-dark);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+    padding: 0;
+    background: none;
+    border: none;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.csr-skill-item.active .csr-skill-trigger,
+.csr-skill-trigger:hover {
+    color: var(--primary-red);
+}
+.csr-skill-item.active .csr-skill-trigger{
+    font-size: 24px;
+    font-weight: 500;
+}
+
+.csr-skill-panel {
+    display: none;
+}
+
+.csr-skill-item.active .csr-skill-panel {
+    display: block;
+    margin-top: 21px;
+}
+
+.csr-skill-panel p {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+/* Right Image */
+.csr-skill-media {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 100%;
+}
+
+.csr-skill-picture {
+    display: none;
+    width: 100%;
+    height: 100%;
+}
+
+.csr-skill-picture.active {
+    display: block;
+}
+
+.csr-skill-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.csr-skill-mobile-media {
+    display: none;
+}
+
+@media (max-width: 991px) {
+    .csr-skill-grid {
+        grid-template-columns: 1fr;
+        gap: 28px;
+    }
+    .csr-skill-panel {
+    margin-top: 16px;
+}
+    .csr-skill-desc {
+        font-size: 14px;
+        color: var(--text-muted);
+    }
+    .csr-skill-intro{
+        gap: 20px;
+    }
+
+    .csr-skill-media {
+        display: none;
+    }
+
+    .csr-skill-mobile-media {
+        display: block;
+        margin-top: 16px;
+        border-radius: 16px;
+        aspect-ratio: 16/9;
+        overflow: hidden;
+    }
+
+    .csr-skill-trigger {
+        font-size: 16px;
+    }
+}
+@media (max-width: 749px) {
+      .csr-skill-mobile-media {
+        aspect-ratio: 1/1;
+      }
+    
+}
+/* ==========================================================================
+   CSR Rural / Community Development Section
+   ========================================================================== */
+.csr-community-section {
+    background-color: var(--dark-bg);
+    color: var(--white-color);
+}
+
+.csr-community-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: stretch;
+}
+
+.csr-community-media {
+    position: relative;
+}
+
+.csr-community-picture,
+.csr-community-img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.csr-community-content {
+    padding: 45px 29px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.csr-community-header {
+    margin-bottom: 32px;
+}
+
+.csr-community-heading {
+    color: var(--white-color);
+}
+
+.csr-community-cards {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.csr-community-card {
+    position: relative;
+    padding: 25px 11px 28px 17px;
+    cursor: pointer;
+    opacity: 0.6;
+    transition: background-color 0.25s ease;
+}
+
+.csr-community-card.active {
+    background-color: #FFFFFF0D;
+    opacity: 1;
+}
+
+.csr-community-num {
+    display: block;
+    font-size: 14px;
+    font-weight: 400;
+    color: #FFFFFF66;
+    margin-bottom: 18px;
+}
+
+
+.csr-community-text {
+    font-size: 14px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: #FFFFFF;
+    margin: 0;
+    transition: color 0.25s ease;
+}
+
+
+@media (min-width: 992px) {
+    .csr-community-cards {
+        grid-auto-rows: 1fr;
+    }
+
+    .csr-community-card {
+        border-bottom: 1px solid;
+        border-image-source: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(153, 153, 153, 0.35) 50%, rgba(255, 255, 255, 0) 100%);
+        border-image-slice: 1;
+    }
+
+    .csr-community-card:nth-last-child(-n + 2) {
+        border-bottom: none;
+    }
+
+    .csr-community-card:nth-child(odd)::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        right: 0;
+        width: 1px;
+        background: rgba(255, 255, 255, 0.14);
+        pointer-events: none;
+    }
+
+    .csr-community-card:nth-child(1)::before {
+        background: linear-gradient(180deg, transparent 0%, rgba(255, 255, 255, 0.14) 100%);
+    }
+
+    .csr-community-card:nth-child(odd):nth-last-child(-n + 2)::before {
+        background: linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, transparent 100%);
+    }
+
+    .csr-community-card:nth-child(odd):not(:nth-last-child(-n + 2))::after {
+        content: "";
+        position: absolute;
+        right: -4px;
+        bottom: -5px;
+        width: 9px;
+        height: 9px;
+        background:
+            linear-gradient(var(--primary-red), var(--primary-red)) center / 100% 1px no-repeat,
+            linear-gradient(var(--primary-red), var(--primary-red)) center / 1px 100% no-repeat;
+        pointer-events: none;
+        z-index: 2;
+    }
+}
+
+
+@media (max-width: 991px) {
+    .csr-community-grid {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .csr-community-content {
+        order: -1;
+        padding: 40px 20px 32px;
+        min-width: 0;
+        width: 100%;
+    }
+
+    .csr-community-cards {
+        display: flex;
+        flex-wrap: nowrap;
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        gap: 0;
+        scrollbar-width: none;
+    }
+
+    .csr-community-cards::-webkit-scrollbar {
+        display: none;
+    }
+
+    .csr-community-card {
+        flex: 0 0 250px;
+        padding: 20px 20px 20px 0;
+        border-right: 1px solid rgba(255, 255, 255, 0.12);
+        margin-right: 20px;
+    }
+
+    .csr-community-card:last-child {
+        border-right: none;
+        margin-right: 0;
+    }
+
+    .csr-community-card.active {
+        background-color: transparent;
+    }
+}
+
+/* ==========================================================================
+   CSR Environmental Sustainability Section
+   ========================================================================== */
+.csr-sustain-section {
+    background-color: var(--white-color);
+}
+
+.csr-sustain-header {
+    display: flex;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
+    gap: 36px;
+    align-items: start;
+    margin-bottom: 36px;
+}
+
+.csr-sustain-intro-p {
+    font-size: 14px;
+    line-height: 1.5;
+    font-weight: 400;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.csr-sustain-card {
+    position: relative;
+    border-radius: 16px;
+    overflow: hidden;
+    padding: 77px 20px 60px 44px ; 
+    background-color: var(--dark-bg);
+}
+
+.csr-sustain-bg {
+    display: none;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    pointer-events: none;
+}
+
+.csr-sustain-bg.active {
+    display: block;
+}
+
+.csr-sustain-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: minmax(0, 0.9fr) 372px minmax(0, 1.15fr);
+    gap: 27px;
+    align-items: center;
+}
+
+/* Left Tabs */
+.csr-sustain-tabs {
+    display: flex;
+    flex-direction: column;
+}
+
+.csr-sustain-tab {
+    position: relative;
+    width: 100%;
+    text-align: left;
+    padding: 26px 0;
+    background: none;
+    border: none;
+    border-top: 1px solid #E0E0E01A;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: #FFFFFF66;
+    cursor: pointer;
+    transition: color 0.2s ease;
+}
+
+.csr-sustain-tab.active::before {
+    content: "";
+    position: absolute;
+    top: -1px;
+    left: 0;
+    width: 70px;
+    height: 1px;
+    background-color: #F9F7F5;
+}
+.csr-sustain-tab.active::after {
+    content: "";
+    position: absolute;
+    bottom: -1px;
+    left: 0;
+    width: 70px;
+    height: 1px;
+    background-color: #F9F7F5;
+}
+
+.csr-sustain-tab.active,
+.csr-sustain-tab:hover {
+    color: var(--white-color);
+}
+
+/* Center Image */
+.csr-sustain-media {
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.csr-sustain-img {
+    display: none;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.csr-sustain-img.active {
+    display: block;
+}
+
+/* Right Content */
+.csr-sustain-panel {
+    display: none;
+}
+
+.csr-sustain-panel.active {
+    display: block;
+}
+
+.csr-sustain-desc {
+    font-size: 14px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: var(--white-color);
+    margin: 0 0 28px;
+}
+
+.csr-sustain-benefit-title {
+    font-size: 16px;
+    font-weight: 500;
+    color: var(--white-color);
+    margin: 0 0 16px;
+}
+
+.csr-sustain-benefits {
+    border: 1px solid #FFFFFF33;
+}
+
+.csr-sustain-benefit-box {
+    position: relative;
+    padding: 20px;
+    border-bottom: 1px solid #99999966;
+}
+
+.csr-sustain-benefit-box:last-child {
+    border-bottom: none;
+}
+
+.csr-sustain-benefit-box p {
+    font-size: 14px;
+    line-height: 1.55;
+    color: var(--white-color);
+    margin: 0;
+    font-weight: 400;
+    padding-right: 15px;
+}
+
+.csr-sustain-benefit-num {
+    position: absolute;
+    right: 14px;
+    bottom: 10px;
+    font-weight: 400;
+    font-size: 14px;
+    color: #FFFFFF66;
+}
+
+.csr-sustain-tab-mobile,
+.csr-sustain-mobile-media {
+    display: none;
+}
+
+@media (max-width: 1199px) {
+    .csr-sustain-grid {
+        grid-template-columns: minmax(0, 0.85fr) 300px minmax(0, 1.15fr);
+        gap: 28px;
+    }
+
+    .csr-sustain-media {
+        height: 380px;
+    }
+}
+
+@media (max-width: 991px) {
+    .csr-sustain-header {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0px;
+        margin-bottom: 28px;
+    }
+    .csr-sustain-title-wrap{
+        margin-bottom: 16px;
+    }
+    
+.csr-sustain-intro-p {
+    font-size: 16px;
+    color: var(--text-muted);
+}
+
+
+    .csr-sustain-card {
+        background-color: transparent;
+        border-radius: 0;
+        padding: 0;
+    }
+
+    .csr-sustain-bg,
+    .csr-sustain-bg.active,
+    .csr-sustain-media,
+    .csr-sustain-panels {
+        display: none;
+    }
+
+    .csr-sustain-tab.active + .csr-sustain-tab-mobile {
+        display: block;
+        padding-bottom: 24px;
+    }
+
+    .csr-sustain-mobile-media {
+        display: block;
+        margin-top: 20px;
+        border-radius: 16px;
+        aspect-ratio: 1/1;
+        overflow: hidden;
+    }
+
+    .csr-sustain-mobile-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+    }
+
+    .csr-sustain-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .csr-sustain-tab {
+        color: var(--text-dark);
+        
+        border-top: 1px solid var(--border-light);
+        padding: 30px 0;
+    }
+
+    .csr-sustain-tab.active,
+    .csr-sustain-tab:hover {
+        color: var(--primary-red);
+    }
+        .csr-sustain-tab.active{
+            font-size: 24px;
+        font-weight: 500;
+        padding-bottom: 15px;
+
+        }
+
+    .csr-sustain-tab.active::before {
+        background-color: var(--primary-red);
+    }
+
+    .csr-sustain-desc {
+        color: var(--text-secondary);
+        font-weight: 400;
+        margin-bottom: 20px;
+    }
+
+    .csr-sustain-benefit-title {
+        color: var(--text-secondary);
+    }
+
+    .csr-sustain-benefits {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        border-color: var(--border-light);
+    }
+
+    .csr-sustain-benefit-box {
+        border-bottom: none;
+        border-right: 1px solid var(--border-light);
+        padding: 20px;
+    }
+
+    .csr-sustain-benefit-box:last-child {
+        border-right: none;
+    }
+
+    .csr-sustain-benefit-box p {
+        color: var(--text-secondary);
+        padding-right: 0;
+    }
+
+    .csr-sustain-benefit-num {
+        display: none;
+    }
+
+    .csr-sustain-media {
+        order: 3;
+        height: 260px;
+    }
+}
+
+
+/* csr health section css starts here */
+/* 
+.csr-health-section {
+    background-color: var(--dark-bg-color);
+    overflow: hidden;
+}
+
+.csr-health-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 48px;
+}
+
+.csr-health-info {
+    max-width: 420px;
+    padding-top: 24px;
+}
+
+.csr-health-info .section-heading {
+    margin-bottom: 24px;
+}
+
+.csr-health-desc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+}
+
+.csr-health-desc:last-child {
+    margin-bottom: 0;
+}
+
+.csr-health-slider-wrap {
+    min-width: 0;
+}
+
+.csr-health-swiper {
+    max-width: 380px;
+    margin: 0;
+    overflow: visible;
+    clip-path: inset(-20px -100vw -20px 0);
+}
+
+.csr-health-slide {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 440px;
+}
+
+.csr-health-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+
+.csr-health-slide {
+    opacity: 0.2;
+    transition: opacity 0.3s ease;
+}
+
+.csr-health-slide.swiper-slide-active {
+    opacity: 1;
+}
+
+.csr-health-slide.swiper-slide-next {
+    opacity: 0.45;
+}
+
+.csr-health-slide.swiper-slide-prev {
+    opacity: 0;
+    pointer-events: none;
+} 
+
+@media (max-width: 991px) {
+    .csr-health-grid {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .csr-health-info,
+    .csr-health-slider-wrap {
+        max-width: 100%;
+    }
+
+    .csr-health-swiper {
+        max-width: none;
+    }
+
+    .csr-health-slide,
+    .csr-health-slide.swiper-slide-next,
+    .csr-health-slide.swiper-slide-prev {
+        height: 360px;
+        opacity: 1;
+        pointer-events: auto;
+    }
+}
+/* csr health section responsive css ends here */
+
+/* csr health section css starts here */
+.csr-health-section {
+    background-color: var(--dark-bg-color);
+    overflow: hidden;
+}
+
+.csr-health-grid {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 48px;
+}
+
+.csr-health-info {
+    max-width: 420px;
+    padding-top: 24px;
+}
+
+.csr-health-info .section-heading {
+    margin-bottom: 24px;
+}
+
+.csr-health-desc {
+    font-size: 16px;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--text-secondary);
+    margin: 0 0 16px;
+}
+
+.csr-health-desc:last-child {
+    margin-bottom: 0;
+}
+
+.csr-health-slider-wrap {
+    flex: 0 0 380px;
+    width: 380px;
+    min-width: 0;
+}
+
+.csr-health-swiper {
+    width: 100%;
+    margin: 0;
+    overflow: visible;
+    /* left side clip, right side peek/stack visible */
+    clip-path: inset(-20px -100vw -20px 0);
+}
+
+.csr-health-slide {
+    border-radius: 16px;
+    overflow: hidden;
+    height: 440px;
+}
+
+.csr-health-slide img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+/* csr health section css ends here */
+
+/* csr health section responsive css starts here */
+@media (max-width: 991px) {
+    .csr-health-grid {
+        flex-direction: column;
+        gap: 28px;
+    }
+
+    .csr-health-info {
+        max-width: 100%;
+    }
+
+    .csr-health-slider-wrap {
+        flex: 0 0 auto;
+        width: 100%;
+        max-width: 100%;
+    }
+
+    .csr-health-slide {
+        height: 360px;
+    }
+}
+/* csr health section responsive css ends here */

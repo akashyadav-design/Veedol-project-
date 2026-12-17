@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Veedol theme additions (not part of the delivered HTML design).
    style.css stays as the designer delivered it; put new/overriding styles here.
    ========================================================================== */
@@ -17,7 +17,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   Header search panel – opens below the header, same look as the mobile nav
+   Header search panel â€“ opens below the header, same look as the mobile nav
    -------------------------------------------------------------------------- */
 .header-search {
     position: absolute;
@@ -72,7 +72,7 @@
     border-color: var(--white-color);
 }
 
-/* hide the browser's own clear (x) – we have a close button */
+/* hide the browser's own clear (x) â€“ we have a close button */
 .header-search-input::-webkit-search-cancel-button {
     -webkit-appearance: none;
     appearance: none;
@@ -169,7 +169,7 @@
 }
 
 /* --------------------------------------------------------------------------
-   404 page (404.php) – dark like the hero, since the header is transparent.
+   404 page (404.php) â€“ dark like the hero, since the header is transparent.
    -------------------------------------------------------------------------- */
 .error-404-section {
     display: flex;
@@ -192,7 +192,7 @@
     font-weight: 500;
     line-height: 1;
     color: transparent;
-    -webkit-text-stroke: 2px #EC1C24;
+    -webkit-text-stroke: 2px var(--primary-red);
     margin-bottom: 24px;
 }
 

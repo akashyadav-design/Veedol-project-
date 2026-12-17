@@ -1,0 +1,615 @@
+<!DOCTYPE html>
+<html lang="en" class="veedol-html">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Veedol - A legacy built on performance since 1913.">
+    <title>Veedol - CSR</title>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+
+    <!-- Common & About Us Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel='stylesheet' id='veedol-custom-css' href='assets/css/custom.css' media='all' />
+    <link rel="stylesheet" href="assets/css/csr.css">
+</head>
+
+<body class="veedol-body inner-page-body">
+
+    <!-- 1. Top Red Utility Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <ul class="top-bar-list">
+                <li class="top-bar-item">
+                    <a href="index.html#find-lubricant" class="top-bar-link">
+                        <img src="assets/images/header-top-icon1.svg" alt="Find Lubricant" class="top-bar-icon"
+                            width="16" height="19" loading="lazy">
+                        <span>Find Lubricant</span>
+                    </a>
+                </li>
+                <li class="top-bar-item">
+                    <a href="index.html#dealer-locator" class="top-bar-link">
+                        <img src="assets/images/header-top-icon2.svg" alt="Dealer Locator" class="top-bar-icon"
+                            width="14" height="16" loading="lazy">
+                        <span>Dealer Locator</span>
+                    </a>
+                </li>
+                <li class="top-bar-item">
+                    <a href="index.html#pcr" class="top-bar-link">
+                        <img src="assets/images/header-top-icon3.svg" alt="PCR" class="top-bar-icon" width="15"
+                            height="16" loading="lazy">
+                        <span>PCR</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. Main Header Section (Common Light Variant) -->
+    <header class="header-section header-section--light" id="header">
+        <div class="container header-container">
+            <button type="button" class="header-toggle" id="headerToggle" aria-label="Toggle navigation menu"
+                aria-expanded="false" aria-controls="headerNav">
+                <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.75 0.75H12.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="white" />
+                    <path d="M0.75 6.75H18.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="white" />
+                    <path d="M0.75 12.75H12.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="white" />
+                </svg>
+            </button>
+
+            <a href="index.html" class="header-logo-link" aria-label="Veedol Homepage">
+                <img src="assets/images/logo.svg" alt="Veedol" class="header-logo" width="124" height="32">
+            </a>
+
+            <nav class="header-nav" id="headerNav" aria-label="Primary Navigation">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item"><a href="index.html" class="header-nav-link">Home</a></li>
+                    <li class="header-nav-item"><a href="plp.html" class="header-nav-link">Products</a></li>
+                    <li class="header-nav-item"><a href="about-us.html" class="header-nav-link active">About Us</a></li>
+                    <li class="header-nav-item"><a href="index.html#heritage" class="header-nav-link">Brand Heritage</a>
+                    </li>
+                    <li class="header-nav-item"><a href="index.html#global" class="header-nav-link">Global Presence</a>
+                    </li>
+                    <li class="header-nav-item"><a href="index.html#investor" class="header-nav-link">Investor</a></li>
+                </ul>
+                <div class="header-nav-mobile-action">
+                    <a href="index.html#contact" class="veedol-btn">
+                        <span class="veedol-btn-text">Contact Us</span>
+                        <span class="veedol-btn-icon">
+                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round"
+                                    stroke-linejoin="round" stroke="#EC1C24" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-box-btn" id="headerSearchBtn" aria-label="Search"
+                    aria-expanded="false">
+                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16.5 8.5C16.5 12.9183 12.9183 16.5 8.5 16.5C4.08172 16.5 0.5 12.9183 0.5 8.5C0.5 4.08172 4.08172 0.5 8.5 0.5C12.9183 0.5 16.5 4.08172 16.5 8.5Z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke="white" />
+                        <path d="M18.0002 18L14.5 14.5002" stroke-linecap="round" stroke-linejoin="round"
+                            stroke="white" />
+                    </svg>
+                </button>
+
+                <a href="index.html#contact" class="veedol-btn header-desktop-btn">
+                    <span class="veedol-btn-text">Contact Us</span>
+                    <span class="veedol-btn-icon">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="#EC1C24" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Search panel: opens below the header (app.js, section 4) -->
+        <div class="header-search" id="headerSearch" aria-hidden="true">
+            <div class="container">
+                <form role="search" method="get" class="header-search-form" action="/">
+                    <label for="headerSearchInput" class="screen-reader-text">Search</label>
+                    <input type="search" id="headerSearchInput" class="header-search-input" name="s" value=""
+                        placeholder="Search products, grades or specifications..." autocomplete="off">
+                    <button type="submit" class="veedol-btn header-search-submit">
+                        <span class="veedol-btn-text">Search</span>
+                        <span class="veedol-btn-icon">
+                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round"
+                                    stroke-linejoin="round" stroke="#EC1C24" />
+                            </svg>
+                        </span>
+                    </button>
+                    <button type="button" class="icon-box-btn header-search-close" id="headerSearchClose"
+                        aria-label="Close search">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L13 13M13 1L1 13" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Common Breadcrumb Bar -->
+    <nav class="inner-breadcrumb-bar" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="inner-breadcrumb-list">
+                <li class="inner-breadcrumb-item"><a href="index.html" class="inner-breadcrumb-link">Home</a></li>
+                <li class="inner-breadcrumb-sep" aria-hidden="true">/</li>
+                <li class="inner-breadcrumb-item inner-breadcrumb-current" aria-current="page">Corporate Social Responsibility</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main>
+
+        <!-- 4. Common Inner Banner Section -->
+        <section class="inner-banner">
+            <picture class="inner-banner-picture">
+                <source media="(max-width: 767px)" srcset="assets/images/about/about-banner-m.jpg">
+                <img src="assets/images/plp/plp-banner.jpg" alt="About Us" class="inner-banner-img">
+            </picture>
+            <!-- <div class="inner-banner-overlay" aria-hidden="true"></div> -->
+            <div class="container inner-banner-content">
+                <h1 class="section-heading inner-banner-title">Corporate Social Responsibility </h1>
+            </div>
+        </section>
+
+    <!-- 5. Skill Development & Livelihood Generation Section -->
+    <section class="section-padding csr-skill-section">
+        <div class="container">
+            <div class="csr-skill-grid">
+                <!-- Left Column: Intro -->
+                <div class="csr-skill-intro">
+                    <div class="csr-skill-header">
+                        <span class="section-subtitle">EMPOWERING PEOPLE</span>
+                        <h2 class="section-heading">SKILL DEVELOPMENT &amp; LIVELIHOOD GENERATION</h2>
+                    </div>
+                    <div class="csr-skill-summary">
+                        <p class="csr-skill-desc">
+                            Construction of Veedol Delaware refinery producing 14,000 barrels per day in Delaware City USA, 50,000 in Mina Saud and 40,000 in Gaeta Italy. Construction of Veedol Delaware refinery producing 14,000 barrels per day in Delaware City USA, 50,000 in Mina Saud and...
+                        </p>
+                        <a href="#skill-details" class="csr-skill-readmore">READ MORE</a>
+                    </div>
+                </div>
+
+                <!-- Middle Column: Interactive Accordion -->
+                <div class="csr-skill-accordion" id="csrSkillAccordion">
+                    <div class="csr-skill-item active" data-rel="skill-1">
+                        <button type="button" class="csr-skill-trigger">RASDC GUIDELINES</button>
+                        <div class="csr-skill-panel">
+                            <p>The course curriculumn has been developed following the Automotive Skills Development Council (ASDC) guidelines for the occupational standards of performing vehicle servicing and maintenance.</p>
+                            <div class="csr-skill-mobile-media">
+                                <img src="assets/images/csr/generation-img-m.jpg" alt="RASDC Guidelines" class="csr-skill-img" width="490" height="320" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="csr-skill-item" data-rel="skill-2">
+                        <button type="button" class="csr-skill-trigger">NSDC CERTIFICATE</button>
+                        <div class="csr-skill-panel">
+                            <p>Participants receive nationally recognized NSDC certification upon successful completion of the automotive servicing and maintenance training program.</p>
+                            <div class="csr-skill-mobile-media">
+                                <img src="assets/images/csr/generation-img-m.jpg" alt="NSDC Certificate" class="csr-skill-img" width="490" height="320" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="csr-skill-item" data-rel="skill-3">
+                        <button type="button" class="csr-skill-trigger">AUDIO VISUAL AID</button>
+                        <div class="csr-skill-panel">
+                            <p>Interactive audio-visual training modules help trainees grasp complex engine lubrication and vehicle maintenance concepts effectively.</p>
+                            <div class="csr-skill-mobile-media">
+                                <img src="assets/images/csr/generation-img-m.jpg" alt="Audio Visual Aid" class="csr-skill-img" width="490" height="320" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="csr-skill-item" data-rel="skill-4">
+                        <button type="button" class="csr-skill-trigger">AUTOMOTIVE SERVICES</button>
+                        <div class="csr-skill-panel">
+                            <p>Hands-on practical workshops equip technicians with real-world skills for modern two-wheeler, passenger car, and commercial vehicle servicing.</p>
+                            <div class="csr-skill-mobile-media">
+                                <img src="assets/images/csr/generation-img-m.jpg" alt="Automotive Services" class="csr-skill-img" width="490" height="320" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Picture Elements -->
+                <div class="csr-skill-media">
+                    <picture class="csr-skill-picture active" data-content="skill-1">
+                        <source media="(max-width: 991px)" srcset="assets/images/csr/generation-img-m.jpg">
+                        <img src="assets/images/csr/generation-img.jpg" alt="RASDC Guidelines" class="csr-skill-img" width="490" height="540" loading="lazy">
+                    </picture>
+                    <picture class="csr-skill-picture" data-content="skill-2">
+                        <source media="(max-width: 991px)" srcset="assets/images/csr/generation-img-m.jpg">
+                        <img src="assets/images/csr/generation-img.jpg" alt="NSDC Certificate" class="csr-skill-img" width="490" height="540" loading="lazy">
+                    </picture>
+                    <picture class="csr-skill-picture" data-content="skill-3">
+                        <source media="(max-width: 991px)" srcset="assets/images/csr/generation-img-m.jpg">
+                        <img src="assets/images/csr/generation-img.jpg" alt="Audio Visual Aid" class="csr-skill-img" width="490" height="540" loading="lazy">
+                    </picture>
+                    <picture class="csr-skill-picture" data-content="skill-4">
+                        <source media="(max-width: 991px)" srcset="assets/images/csr/generation-img-m.jpg">
+                        <img src="assets/images/csr/generation-img.jpg" alt="Automotive Services" class="csr-skill-img" width="490" height="540" loading="lazy">
+                    </picture>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- 6. Rural / Community Development Section -->
+    <section class="csr-community-section">
+        <div class="csr-community-grid">
+            <!-- Left: Full-bleed Image -->
+            <div class="csr-community-media">
+                <picture class="csr-community-picture">
+                    <source media="(max-width: 991px)" srcset="assets/images/csr/community-img-m.jpg">
+                    <img src="assets/images/csr/community-img.jpg" alt="Rural and Community Development" class="csr-community-img" width="720" height="640" loading="lazy">
+                </picture>
+            </div>
+
+            <!-- Right: Dark Content + 2x2 Cards -->
+            <div class="csr-community-content">
+                <div class="csr-community-header">
+                    <span class="section-subtitle">STRENGTHENING COMMUNITIES</span>
+                    <h2 class="section-heading csr-community-heading">RURAL/COMMUNITY DEVELOPMENT</h2>
+                </div>
+
+                <div class="csr-community-cards">
+                    <div class="csr-community-card active">
+                        <span class="csr-community-num">01</span>
+                        <p class="csr-community-text">
+                            Installation of deep tube wells to provide pure drinking water in the Sundarbans area. We have installed 14 such tube wells with the help of Sri Ramkrishna Ashram-Nimpith to make clean drinking water available there.
+                        </p>
+                    </div>
+
+                    <div class="csr-community-card">
+                        <span class="csr-community-num">02</span>
+                        <p class="csr-community-text">
+                            We have also supported Vivekananda Mission Ashram - Haldia in setting up quarters for their medical staff. This will allow higher availability of key medical staff.
+                        </p>
+                    </div>
+
+                    <div class="csr-community-card">
+                        <span class="csr-community-num">03</span>
+                        <p class="csr-community-text">
+                            With the help of Ramkrishna Vivekananda Mission - Barrackpore, we have supported the construction of training centres for capacity building of local women &amp; youth.
+                        </p>
+                    </div>
+
+                    <div class="csr-community-card">
+                        <span class="csr-community-num">04</span>
+                        <p class="csr-community-text">
+                            We have also developed the infrastructure of Parijnanashram Vidyalaya, an educational institute in Karla, Maharashtra.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. Environmental Sustainability Section -->
+    <section class="section-padding csr-sustain-section">
+        <div class="container">
+            <span class="section-subtitle">PROTECTING OUR PLANET</span>
+            <div class="csr-sustain-header">
+                <div class="csr-sustain-title-wrap">
+                    
+                    <h2 class="section-heading">ENVIRONMENTAL SUSTAINABILITY</h2>
+                </div>
+                <p class="csr-sustain-intro-p">
+                    Reduction of the Ecological Footprint and Promotion of Renewable Energy is a cause that Veedol Corporation Limited works for. We support different research institutes and innovation centres
+                </p>
+                <p class="csr-sustain-intro-p">
+                    to carry out their research for this cause and we also create awareness amongst the community and set up public infrastructure that promotes usage of green energy. A few of our initiatives are mentioned below
+                </p>
+            </div>
+
+            <div class="csr-sustain-card">
+                <img src="assets/images/csr/sustain-img-bg.jpg" alt="" class="csr-sustain-bg active" data-content="sustain-1" width="1320" height="580" loading="lazy" aria-hidden="true">
+                <img src="assets/images/csr/sustain-img-bg.jpg" alt="" class="csr-sustain-bg" data-content="sustain-2" width="1320" height="580" loading="lazy" aria-hidden="true">
+                <img src="assets/images/csr/sustain-img-bg.jpg" alt="" class="csr-sustain-bg" data-content="sustain-3" width="1320" height="580" loading="lazy" aria-hidden="true">
+
+                <div class="csr-sustain-grid">
+                    <!-- Left: Tabs -->
+                    <div class="csr-sustain-tabs">
+                        <button type="button" class="csr-sustain-tab active" data-rel="sustain-1">Wind Energy</button>
+                        <div class="csr-sustain-tab-mobile">
+                            <p class="csr-sustain-desc">Veedol Corporation Limited Has Installed Two Wind Turbine Generators (WTG) Of 1.5 MW Each In Radhapuram Taluk, Tirunelveli District, Tamil Nadu, India. Both The Wind Turbine Generators Were Commissioned On 17th March, 2010. The Technology Is Environmentally Safe And Does Not Lead To Any Greenhouse Gas Emissions.</p>
+                            <h3 class="csr-sustain-benefit-title">Benefit Of The Promotion Of Green Energy</h3>
+                            <div class="csr-sustain-benefits">
+                                <div class="csr-sustain-benefit-box"><p>The project activity has generated additional employment opportunities, direct and indirect, for the local community during the installation and operation of the WTGs.</p></div>
+                                <div class="csr-sustain-benefit-box"><p>It is helping industrial growth by catering to the energy needs arising out of the supply demand gap of electricity prevalent in the Southern Grid.</p></div>
+                            </div>
+                            <div class="csr-sustain-mobile-media"><img src="assets/images/csr/sustain-img.jpg" alt="Wind Energy" width="360" height="260" loading="lazy"></div>
+                        </div>
+
+                        <button type="button" class="csr-sustain-tab" data-rel="sustain-2">Solar Photovoltaic Electricity Generation</button>
+                        <div class="csr-sustain-tab-mobile">
+                            <p class="csr-sustain-desc">Veedol supports solar photovoltaic electricity generation initiatives across community and industrial facilities to reduce dependency on conventional fossil-fuel power grids.</p>
+                            <h3 class="csr-sustain-benefit-title">Benefit Of The Promotion Of Green Energy</h3>
+                            <div class="csr-sustain-benefits">
+                                <div class="csr-sustain-benefit-box"><p>Reduces carbon emissions and lowers long-term energy costs for local institutions and community centres.</p></div>
+                                <div class="csr-sustain-benefit-box"><p>Promotes clean, decentralized renewable power generation in underserved areas.</p></div>
+                            </div>
+                            <div class="csr-sustain-mobile-media"><img src="assets/images/csr/sustain-img.jpg" alt="Solar Photovoltaic Electricity Generation" width="360" height="260" loading="lazy"></div>
+                        </div>
+
+                        <button type="button" class="csr-sustain-tab" data-rel="sustain-3">Utilization of Agricultural Stubble Waste' in structural material</button>
+                        <div class="csr-sustain-tab-mobile">
+                            <p class="csr-sustain-desc">Supporting research into utilizing agricultural stubble waste in structural materials helps prevent seasonal crop burning while creating sustainable building alternatives.</p>
+                            <h3 class="csr-sustain-benefit-title">Benefit Of The Promotion Of Green Energy</h3>
+                            <div class="csr-sustain-benefits">
+                                <div class="csr-sustain-benefit-box"><p>Helps curb air pollution caused by agricultural stubble burning.</p></div>
+                                <div class="csr-sustain-benefit-box"><p>Creates additional value and income streams for farming communities.</p></div>
+                            </div>
+                            <div class="csr-sustain-mobile-media"><img src="assets/images/csr/sustain-img.jpg" alt="Utilization of Agricultural Stubble Waste" width="360" height="260" loading="lazy"></div>
+                        </div>
+                    </div>
+
+                    <!-- Center: Active Image -->
+                    <div class="csr-sustain-media">
+                        <img src="assets/images/csr/sustain-img.jpg" alt="Wind Energy" class="csr-sustain-img active" data-content="sustain-1" width="360" height="440" loading="lazy">
+                        <img src="assets/images/csr/sustain-img.jpg" alt="Solar Photovoltaic Electricity Generation" class="csr-sustain-img" data-content="sustain-2" width="360" height="440" loading="lazy">
+                        <img src="assets/images/csr/sustain-img.jpg" alt="Utilization of Agricultural Stubble Waste" class="csr-sustain-img" data-content="sustain-3" width="360" height="440" loading="lazy">
+                    </div>
+
+                    <!-- Right: Active Content -->
+                    <div class="csr-sustain-panels">
+                        <div class="csr-sustain-panel active" data-content="sustain-1">
+                            <p class="csr-sustain-desc">
+                                Veedol Corporation Limited Has Installed Two Wind Turbine Generators (WTG) Of 1.5 MW Each In Radhapuram Taluk, Tirunelveli District, Tamil Nadu, India. Both The Wind Turbine Generators Were Commissioned On 17th March, 2010. The Technology Is Environmentally Safe And Does Not Lead To Any Greenhouse Gas Emissions.
+                            </p>
+                            <h3 class="csr-sustain-benefit-title">Benefit Of The Promotion Of Green Energy</h3>
+                            <div class="csr-sustain-benefits">
+                                <div class="csr-sustain-benefit-box">
+                                    <p>The project activity has generated additional employment opportunities, direct and indirect, for the local community during the installation and operation of the WTGs.</p>
+                                    <span class="csr-sustain-benefit-num">01</span>
+                                </div>
+                                <div class="csr-sustain-benefit-box">
+                                    <p>It is helping industrial growth by catering to the energy needs arising out of the supply demand gap of electricity prevalent in the Southern Grid.</p>
+                                    <span class="csr-sustain-benefit-num">02</span>
+                                </div>
+                            </div>
+                            <div class="csr-sustain-mobile-media">
+                                <img src="assets/images/csr/sustain-img.jpg" alt="Wind Energy" width="360" height="260" loading="lazy">
+                            </div>
+                        </div>
+
+                        <div class="csr-sustain-panel" data-content="sustain-2">
+                            <p class="csr-sustain-desc">
+                                Veedol supports solar photovoltaic electricity generation initiatives across community and industrial facilities to reduce dependency on conventional fossil-fuel power grids.
+                            </p>
+                            <h3 class="csr-sustain-benefit-title">Benefit Of The Promotion Of Green Energy</h3>
+                            <div class="csr-sustain-benefits">
+                                <div class="csr-sustain-benefit-box">
+                                    <p>Reduces carbon emissions and lowers long-term energy costs for local institutions and community centres.</p>
+                                    <span class="csr-sustain-benefit-num">01</span>
+                                </div>
+                                <div class="csr-sustain-benefit-box">
+                                    <p>Promotes clean, decentralized renewable power generation in underserved areas.</p>
+                                    <span class="csr-sustain-benefit-num">02</span>
+                                </div>
+                            </div>
+                            <div class="csr-sustain-mobile-media">
+                                <img src="assets/images/csr/sustain-img.jpg" alt="Solar Photovoltaic Electricity Generation" width="360" height="260" loading="lazy">
+                            </div>
+                        </div>
+
+                        <div class="csr-sustain-panel" data-content="sustain-3">
+                            <p class="csr-sustain-desc">
+                                Supporting research into utilizing agricultural stubble waste in structural materials helps prevent seasonal crop burning while creating sustainable building alternatives.
+                            </p>
+                            <h3 class="csr-sustain-benefit-title">Benefit Of The Promotion Of Green Energy</h3>
+                            <div class="csr-sustain-benefits">
+                                <div class="csr-sustain-benefit-box">
+                                    <p>Helps curb air pollution caused by agricultural stubble burning.</p>
+                                    <span class="csr-sustain-benefit-num">01</span>
+                                </div>
+                                <div class="csr-sustain-benefit-box">
+                                    <p>Creates additional value and income streams for farming communities.</p>
+                                    <span class="csr-sustain-benefit-num">02</span>
+                                </div>
+                            </div>
+                            <div class="csr-sustain-mobile-media">
+                                <img src="assets/images/csr/sustain-img.jpg" alt="Utilization of Agricultural Stubble Waste" width="360" height="260" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 8. Health and Safety Section -->
+    <section class="section-padding csr-health-section">
+        <div class="container">
+            <div class="csr-health-grid">
+                <div class="csr-health-info">
+                    <span class="section-subtitle">PRIORITISING WELL-BEING</span>
+                    <h2 class="section-heading">HEALTH AND SAFETY</h2>
+                    <p class="csr-health-desc">
+                        The pandemic has brought personal hygiene &amp; sanitization to the forefront of public consciousness. Masks and sanitizers have become part and parcel of everyday life for all.
+                    </p>
+                    <p class="csr-health-desc">
+                        To increase awareness in this area, Veedol Corporation Limited has been distributing masks and sanitizers among channel partners and consumers across the country.
+                    </p>
+                </div>
+
+                <div class="csr-health-slider-wrap">
+                    <div class="swiper csr-health-swiper">
+                        <div class="swiper-wrapper">
+                            <div class="swiper-slide csr-health-slide">
+                                <img src="assets/images/csr/generation-img.jpg" alt="Health and Safety Mask Distribution" width="380" height="440" loading="lazy">
+                            </div>
+                            <div class="swiper-slide csr-health-slide">
+                                <img src="assets/images/csr/community-img.jpg" alt="Health and Safety Sanitization" width="380" height="440" loading="lazy">
+                            </div>
+                            <div class="swiper-slide csr-health-slide">
+                                <img src="assets/images/csr/sustain-img.jpg" alt="Health and Safety Awareness" width="380" height="440" loading="lazy">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- 13. Footer Section -->
+
+    <footer class="footer-section">
+        <div class="container footer-container">
+            <div class="footer-top-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-link" aria-label="Veedol Homepage">
+                        <img src="assets/images/footer-logo.svg" alt="Veedol" class="footer-logo" width="163"
+                            height="41" loading="lazy">
+                    </a>
+                    <div class="footer-social-list">
+                        <a href="#facebook" class="footer-social-link" aria-label="Facebook">
+                            <img src="assets/images/footer-icon1.svg" alt="Facebook" width="40" height="40"
+                                loading="lazy">
+                        </a>
+                        <a href="#x" class="footer-social-link" aria-label="X (Twitter)">
+                            <img src="assets/images/footer-icon2.svg" alt="X" width="40" height="40" loading="lazy">
+                        </a>
+                        <a href="#youtube" class="footer-social-link" aria-label="YouTube">
+                            <img src="assets/images/footer-icon3.svg" alt="YouTube" width="40" height="40"
+                                loading="lazy">
+                        </a>
+                        <a href="#instagram" class="footer-social-link" aria-label="Instagram">
+                            <img src="assets/images/footer-icon4.svg" alt="Instagram" width="40" height="40"
+                                loading="lazy">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-accordion-wrapper">
+                    <!-- Products Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>Products</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#automotive" class="footer-nav-link">Automotive Lubricants</a></li>
+                                <li><a href="#industrial" class="footer-nav-link">Industrial Lubricants</a></li>
+                                <li><a href="#vehicle-care" class="footer-nav-link">Vehicle Care</a></li>
+                                <li><a href="#oem-oils" class="footer-nav-link">OEM Oils</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- About Us Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>About Us</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#company-profile" class="footer-nav-link">Company Profile</a></li>
+                                <li><a href="#technology" class="footer-nav-link">Technology</a></li>
+                                <li><a href="#csr" class="footer-nav-link">CSR</a></li>
+                                <li><a href="#snippets" class="footer-nav-link">Snippets</a></li>
+                                <li><a href="#video-gallery" class="footer-nav-link">Video Gallery</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Investor Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>Investor</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#financial" class="footer-nav-link">Financial And Filings</a></li>
+                                <li><a href="#shareholders" class="footer-nav-link">Shareholders Information</a></li>
+                                <li><a href="#policies" class="footer-nav-link">Policies</a></li>
+                                <li><a href="#disclosures" class="footer-nav-link">Disclosures Under Regulation 46 Of
+                                        The LODR</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Help Center Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>Help Center</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#contact-us" class="footer-nav-link">Contact Us</a></li>
+                                <li><a href="#careers" class="footer-nav-link">Careers</a></li>
+                                <li><a href="#payments" class="footer-nav-link">Payments</a></li>
+                                <li><a href="#faqs" class="footer-nav-link">FAQs</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Legal Links -->
+            <div class="footer-bottom-bar">
+                <p class="footer-copy">&copy; Veedol Corporation Limited All Rights Reserved.</p>
+                <div class="footer-legal-links">
+                    <a href="#privacy-policy" class="footer-legal-link">Privacy Policy</a>
+                    <a href="#disclaimer" class="footer-legal-link">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/csr.js"></script>
+</body>
+
+</html>

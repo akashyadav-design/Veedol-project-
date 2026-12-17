@@ -38,6 +38,16 @@ document.addEventListener("DOMContentLoaded", function () {
         header.classList.toggle("scrolled", window.scrollY > 40);
     });
 
+    // Who We Are: Read More / Read Less (mobile) – shows the hidden paragraphs right below
+    var legacyReadMore = document.getElementById("aboutLegacyReadMore");
+    if (legacyReadMore) {
+        legacyReadMore.addEventListener("click", function () {
+            var expanded = legacyReadMore.closest(".about-legacy-top").classList.toggle("is-expanded");
+            legacyReadMore.setAttribute("aria-expanded", String(expanded));
+            legacyReadMore.textContent = expanded ? "Read Less" : "Read More";
+        });
+    }
+
     // About Us Stats Count-Up
     var legacyStats = document.querySelector(".about-legacy-stats");
     if (legacyStats && !(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) {
@@ -72,48 +82,156 @@ document.addEventListener("DOMContentLoaded", function () {
         }
     }
 
-    // Video Gallery Swiper
-    if (typeof Swiper !== "undefined" && document.querySelector(".about-video-swiper")) {
-        var galleryVideo = document.getElementById("aboutGalleryVideo");
-        var galleryVideoSlide = galleryVideo ? galleryVideo.closest(".about-video-slide--video") : null;
-        var galleryPlayBtn = galleryVideoSlide ? galleryVideoSlide.querySelector(".about-video-play-btn") : null;
+    // Video Gallery (Videos / Snippets tabs, one slider per tab). Autoplay runs only on the open tab
+    // and stops while the video popup is open. videoSwiper = slider of the open tab.
+    var videoSwiper = null;
+    var videoTabs = Array.prototype.slice.call(document.querySelectorAll(".about-video-tab"));
+    if (typeof Swiper !== "undefined" && videoTabs.length) {
+        var videoSwipers = {};
 
-        function syncGalleryPlayUI() {
-            var playing = Boolean(galleryVideo && !galleryVideo.paused);
-            if (galleryVideoSlide) galleryVideoSlide.classList.toggle("is-playing", playing);
-            if (galleryPlayBtn) {
-                galleryPlayBtn.setAttribute("aria-pressed", String(playing));
-                galleryPlayBtn.setAttribute("aria-label", playing ? "Pause video" : "Play video");
+        function getVideoSwiper(panel) {
+            if (!videoSwipers[panel.id] && panel.getAttribute("data-slider") === "snippets") {
+                // Snippets: image + text cards, left aligned (no centered slide). Desktop: 3 cards + a bit of the 4th
+                // first card lines up with the page container; cards still slide edge to edge (like the videos slider)
+                var snippetOffset = function () {
+                    var box = document.querySelector(".about-video-header-row").parentNode;
+                    return box.getBoundingClientRect().left + parseFloat(getComputedStyle(box).paddingLeft);
+                };
+                videoSwipers[panel.id] = new Swiper(panel.querySelector(".about-snippet-swiper"), {
+                    rewind: true,
+                    slidesPerView: "auto",
+                    spaceBetween: 12,
+                    slidesOffsetBefore: snippetOffset(),
+                    slidesOffsetAfter: snippetOffset(),
+                    grabCursor: true,
+                    breakpoints: {
+                        768: { spaceBetween: 16 },
+                        1200: { spaceBetween: 24 }
+                    },
+                    on: {
+                        beforeResize: function () {
+                            this.params.slidesOffsetBefore = snippetOffset();
+                            this.params.slidesOffsetAfter = snippetOffset();
+                        }
+                    },
+                    autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }
+                });
+            } else if (!videoSwipers[panel.id]) {
+                videoSwipers[panel.id] = new Swiper(panel.querySelector(".about-video-swiper"), {
+                    initialSlide: 1,
+                    centeredSlides: true,
+                    loop: true,
+                    slidesPerView: "auto",
+                    spaceBetween: 20,
+                    grabCursor: true,
+                    slideToClickedSlide: true,
+                    breakpoints: {
+                        0: { centeredSlides: false, spaceBetween: 12, slidesOffsetBefore: 20, slidesOffsetAfter: 20 },
+                        768: { centeredSlides: true, spaceBetween: 20, slidesOffsetBefore: 0, slidesOffsetAfter: 0 }
+                    },
+                    autoplay: { delay: 3000, disableOnInteraction: false, pauseOnMouseEnter: true }
+                });
+            } else {
+                videoSwipers[panel.id].update();
             }
+            return videoSwipers[panel.id];
         }
 
-        if (galleryVideo && galleryPlayBtn) {
-            galleryVideo.addEventListener("play", syncGalleryPlayUI);
-            galleryVideo.addEventListener("pause", syncGalleryPlayUI);
-            galleryPlayBtn.addEventListener("click", function () {
-                if (galleryVideo.paused) {
-                    galleryVideo.play().catch(function () {});
-                } else {
-                    galleryVideo.pause();
-                }
+        function showVideoTab(tab) {
+            videoTabs.forEach(function (t) {
+                var active = t === tab;
+                var p = document.getElementById(t.getAttribute("aria-controls"));
+                t.classList.toggle("is-active", active);
+                t.setAttribute("aria-selected", String(active));
+                t.setAttribute("tabindex", active ? "0" : "-1");
+                if (p) p.hidden = !active;
+                if (!active && p && videoSwipers[p.id]) videoSwipers[p.id].autoplay.stop();
             });
+            videoSwiper = getVideoSwiper(document.getElementById(tab.getAttribute("aria-controls")));
+            videoSwiper.autoplay.start();
         }
 
-        new Swiper(".about-video-swiper", {
-            initialSlide: 1,
-            centeredSlides: true,
-            loop: true,
-            slidesPerView: "auto",
-            spaceBetween: 20,
-            grabCursor: true,
-            slideToClickedSlide: true,
-            on: {
-                slideChange: function () {
-                    if (galleryVideo && !galleryVideo.paused) {
-                        galleryVideo.pause();
-                    }
-                }
+        videoTabs.forEach(function (tab, i) {
+            tab.addEventListener("click", function () { showVideoTab(tab); });
+            tab.addEventListener("keydown", function (event) {
+                var next = event.key === "ArrowRight" ? i + 1 : event.key === "ArrowLeft" ? i - 1 : null;
+                if (next === null) return;
+                var target = videoTabs[(next + videoTabs.length) % videoTabs.length];
+                showVideoTab(target);
+                target.focus();
+            });
+        });
+
+        showVideoTab(videoTabs[0]);
+    }
+
+    // Video Popup: any [data-video-popup="LINK"] opens it. Link comes from the HTML:
+    // .mp4/.webm/.ogg → <video>, anything else (YouTube / Vimeo embed) → <iframe>. data-video-type="iframe|video" forces one.
+    var videoPopup = document.getElementById("videoPopup");
+    var videoPopupBody = document.getElementById("videoPopupBody");
+    if (videoPopup && videoPopupBody) {
+        var lastTrigger = null;
+
+        function buildVideo(url, type, title) {
+            var yt = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([\w-]{11})/);
+            if (yt) { url = "https://www.youtube.com/embed/" + yt[1]; type = "iframe"; }
+            var vm = url.match(/vimeo\.com\/(?:video\/)?(\d+)/);
+            if (vm) { url = "https://player.vimeo.com/video/" + vm[1]; type = "iframe"; }
+            if (!type) type = /\.(mp4|webm|ogg)(\?.*)?$/i.test(url) ? "video" : "iframe";
+
+            if (type === "video") {
+                var v = document.createElement("video");
+                v.src = url;
+                v.controls = true;
+                v.autoplay = true;
+                v.setAttribute("playsinline", "");
+                return v;
             }
+            var f = document.createElement("iframe");
+            f.src = url + (url.indexOf("?") > -1 ? "&" : "?") + "autoplay=1&rel=0";
+            f.title = title || "Video";
+            f.allow = "autoplay; fullscreen; picture-in-picture; encrypted-media";
+            f.setAttribute("allowfullscreen", "");
+            return f;
+        }
+
+        function openVideoPopup(trigger) {
+            var url = trigger.getAttribute("data-video-popup");
+            if (!url) return;
+            lastTrigger = trigger;
+            videoPopupBody.innerHTML = "";
+            videoPopupBody.appendChild(buildVideo(url, trigger.getAttribute("data-video-type"), trigger.getAttribute("data-video-title")));
+            if (videoSwiper && videoSwiper.autoplay) videoSwiper.autoplay.stop();
+            videoPopup.classList.add("active");
+            videoPopup.setAttribute("aria-hidden", "false");
+            document.body.classList.add("video-popup-open");
+            var closeBtn = videoPopup.querySelector(".video-popup-close");
+            if (closeBtn) closeBtn.focus();
+        }
+
+        function closeVideoPopup() {
+            if (!videoPopup.classList.contains("active")) return;
+            videoPopup.classList.remove("active");
+            videoPopup.setAttribute("aria-hidden", "true");
+            document.body.classList.remove("video-popup-open");
+            if (videoSwiper && videoSwiper.autoplay) videoSwiper.autoplay.start();
+            videoPopupBody.innerHTML = ""; // removes the iframe/video → playback stops
+            if (lastTrigger) lastTrigger.focus();
+        }
+
+        document.addEventListener("click", function (event) {
+            var closeEl = event.target.closest("[data-video-close]");
+            if (closeEl) { closeVideoPopup(); return; }
+            var trigger = event.target.closest("[data-video-popup]");
+            if (trigger) {
+                event.preventDefault();
+                event.stopPropagation();
+                openVideoPopup(trigger);
+            }
+        }, true);
+
+        document.addEventListener("keydown", function (event) {
+            if (event.key === "Escape") closeVideoPopup();
         });
     }
 
@@ -180,41 +298,82 @@ document.addEventListener("DOMContentLoaded", function () {
         });
     }
 
-    // Our History & Legacy Scroll Timeline
-    var historySection = document.getElementById("aboutHistorySection");
-    var historyTrack = document.getElementById("aboutHistoryTrack");
-    var historyIndicator = document.getElementById("aboutHistoryIndicator");
-    var historyYear = document.getElementById("aboutHistoryYear");
-    if (historySection && historyTrack) {
-        var historyCards = Array.prototype.slice.call(historyTrack.querySelectorAll(".about-history-card"));
+    // Our History & Legacy: desktop shows 4 cards and slides 4 at a time, tablet shows 2, mobile slides 1 centered card at a time.
+    // The year nav is built from the cards: first \u2013 last data-year of every 4 cards. It is a slider too:
+    // the nav starts at the left and ends at the right, the active range is bigger, and it moves to the next range after every 4 cards.
+    var historyEl = document.getElementById("aboutHistorySwiper");
+    var historyNav = document.getElementById("aboutHistoryNav");
+    var historyNavEl = document.getElementById("aboutHistoryNavSwiper");
+    if (historyEl && historyNav && historyNavEl && typeof Swiper !== "undefined") {
+        var HISTORY_GROUP = 4;
+        var historyYears = Array.prototype.map.call(historyEl.querySelectorAll(".about-history-slide"), function (el) {
+            return el.getAttribute("data-year");
+        });
+        var historyGroups = Math.ceil(historyYears.length / HISTORY_GROUP);
+        var historyNavItems = [];
 
-        function updateHistoryScroll() {
-            if (window.innerWidth <= 991) {
-                historyTrack.style.transform = "";
-                return;
-            }
-            var rect = historySection.getBoundingClientRect();
-            var vh = window.innerHeight || document.documentElement.clientHeight;
-            var totalScroll = Math.max(1, historySection.offsetHeight - vh);
-            var progress = Math.max(0, Math.min(1, -rect.top / totalScroll));
-
-            var viewportH = historyTrack.parentElement ? historyTrack.parentElement.clientHeight : vh;
-            var startY = viewportH * 0.55;
-            var endY = -(historyTrack.scrollHeight - 40);
-            var currentY = startY + progress * (endY - startY);
-            historyTrack.style.transform = "translate3d(0, " + currentY.toFixed(1) + "px, 0)";
-
-            if (historyIndicator) {
-                historyIndicator.style.transform = "translateY(" + (progress * 190).toFixed(1) + "px)";
-            }
-            if (historyYear && historyCards.length) {
-                var idx = Math.min(historyCards.length - 1, Math.floor(progress * historyCards.length));
-                historyYear.textContent = historyCards[idx].getAttribute("data-year") || "1913";
-            }
+        for (var g = 0; g < historyGroups; g++) {
+            (function (group) {
+                var first = historyYears[group * HISTORY_GROUP];
+                var last = historyYears[Math.min(historyYears.length - 1, group * HISTORY_GROUP + HISTORY_GROUP - 1)];
+                var btn = document.createElement("button");
+                btn.type = "button";
+                btn.className = "swiper-slide about-history-nav-item";
+                var label = document.createElement("span");
+                label.className = "about-history-nav-label";
+                label.textContent = first + "\u2013" + last;
+                btn.appendChild(label);
+                btn.addEventListener("click", function () {
+                    historySwiper.slideTo(group * HISTORY_GROUP);
+                });
+                historyNav.appendChild(btn);
+                historyNavItems.push(btn);
+            })(g);
         }
 
-        updateHistoryScroll();
-        window.addEventListener("scroll", updateHistoryScroll, { passive: true });
-        window.addEventListener("resize", updateHistoryScroll);
+        var historyNavSwiper = new Swiper(historyNavEl, {
+            slidesPerView: "auto",
+            centeredSlides: true,
+            centeredSlidesBounds: true,
+            grabCursor: true,
+            speed: 500
+        });
+
+        // center the nav only when there is clear free space on both sides; when it would touch left and right it starts from the left
+        function layoutHistoryNav() {
+            var needed = 0;
+            historyNavItems.forEach(function (item) { needed += item.offsetWidth; });
+            var available = historyNavEl.clientWidth - 28;
+            historyNavEl.classList.toggle("is-centered", needed + 160 <= available);
+        }
+        window.addEventListener("load", layoutHistoryNav);
+        if (window.ResizeObserver) new ResizeObserver(layoutHistoryNav).observe(historyNavEl);
+        window.addEventListener("resize", layoutHistoryNav);
+
+        function syncHistoryNav() {
+            var group = Math.min(historyGroups - 1, Math.floor(historySwiper.activeIndex / HISTORY_GROUP));
+            historyNavItems.forEach(function (item, i) {
+                item.classList.toggle("is-active", i === group);
+            });
+            historyNavSwiper.slideTo(group);
+        }
+
+        var historyReduced = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var historySwiper = new Swiper(historyEl, {
+            slidesPerView: 1.2,
+            centeredSlides: true,
+            slidesPerGroup: 1,
+            spaceBetween: 16,
+            rewind: true,
+            grabCursor: true,
+            breakpoints: {
+                768: { slidesPerView: 2, centeredSlides: false, slidesPerGroup: 2, spaceBetween: 16, slidesOffsetBefore: 40, slidesOffsetAfter: 40 },
+                992: { slidesPerView: 4, centeredSlides: false, slidesPerGroup: HISTORY_GROUP, spaceBetween: 24 }
+            },
+            autoplay: historyReduced ? false : { delay: 4500, disableOnInteraction: false, pauseOnMouseEnter: true },
+            on: { slideChange: function () { syncHistoryNav(); } }
+        });
+        layoutHistoryNav();
+        syncHistoryNav();
     }
 });

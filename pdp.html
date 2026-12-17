@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="assets/css/style.css">
     <link rel="stylesheet" href="assets/css/plp.css">
     <link rel="stylesheet" href="assets/css/pdp.css">
+    <link rel='stylesheet' id='veedol-custom-css' href='assets/css/custom.css' media='all' />
 </head>
 <body class="veedol-body plp-body pdp-body">
 
@@ -79,7 +80,7 @@
             </nav>
 
             <div class="header-actions">
-                <button type="button" class="icon-box-btn" id="searchBtn" aria-label="Search">
+                <button type="button" class="icon-box-btn" id="headerSearchBtn" aria-label="Search" aria-expanded="false">
                     <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                         <path d="M16.5 8.5C16.5 12.9183 12.9183 16.5 8.5 16.5C4.08172 16.5 0.5 12.9183 0.5 8.5C0.5 4.08172 4.08172 0.5 8.5 0.5C12.9183 0.5 16.5 4.08172 16.5 8.5Z" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
                         <path d="M18.0002 18L14.5 14.5002" stroke-linecap="round" stroke-linejoin="round" stroke="white"/>
@@ -96,87 +97,164 @@
                 </a>
             </div>
         </div>
+
+        <!-- Search panel: opens below the header (app.js, section 4) -->
+        <div class="header-search" id="headerSearch" aria-hidden="true">
+            <div class="container">
+                <form role="search" method="get" class="header-search-form" action="/">
+                    <label for="headerSearchInput" class="screen-reader-text">Search</label>
+                    <input type="search" id="headerSearchInput" class="header-search-input" name="s" value="" placeholder="Search products, grades or specifications..." autocomplete="off">
+                    <button type="submit" class="veedol-btn header-search-submit">
+                        <span class="veedol-btn-text">Search</span>
+                        <span class="veedol-btn-icon">
+                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/>
+                            </svg>
+                        </span>
+                    </button>
+                    <button type="button" class="icon-box-btn header-search-close" id="headerSearchClose" aria-label="Close search">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L13 13M13 1L1 13" stroke="white" stroke-width="1.5" stroke-linecap="round"/>
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
     </header>
 
     <!-- 3. Breadcrumb Bar -->
-    <nav class="plp-breadcrumb-bar" aria-label="Breadcrumb">
+    <nav class="inner-breadcrumb-bar" aria-label="Breadcrumb">
         <div class="container">
-            <ol class="plp-breadcrumb-list">
-                <li class="plp-breadcrumb-item"><a href="index.html" class="plp-breadcrumb-link">Home</a></li>
-                <li class="plp-breadcrumb-sep" aria-hidden="true">/</li>
-                <li class="plp-breadcrumb-item"><a href="plp.html" class="plp-breadcrumb-link">Products</a></li>
-                <li class="plp-breadcrumb-sep" aria-hidden="true">/</li>
-                <li class="plp-breadcrumb-item"><a href="plp.html" class="plp-breadcrumb-link">Automotive Lubricants</a></li>
-                <li class="plp-breadcrumb-sep" aria-hidden="true">/</li>
-                <li class="plp-breadcrumb-item"><a href="plp.html" class="plp-breadcrumb-link">Two Wheeler Oils</a></li>
-                <li class="plp-breadcrumb-sep" aria-hidden="true">/</li>
-                <li class="plp-breadcrumb-item plp-breadcrumb-current" aria-current="page">SWIFTPOWER 7&beta; 15W-50 SP/MA2</li>
+            <ol class="inner-breadcrumb-list">
+                <li class="inner-breadcrumb-item"><a href="index.html" class="inner-breadcrumb-link">Home</a></li>
+                <li class="inner-breadcrumb-sep" aria-hidden="true">/</li>
+                <li class="inner-breadcrumb-item"><a href="plp.html" class="inner-breadcrumb-link">Products</a></li>
+                <li class="inner-breadcrumb-sep" aria-hidden="true">/</li>
+                <li class="inner-breadcrumb-item"><a href="plp.html" class="inner-breadcrumb-link">Automotive Lubricants</a></li>
+                <li class="inner-breadcrumb-sep" aria-hidden="true">/</li>
+                <li class="inner-breadcrumb-item"><a href="plp.html" class="inner-breadcrumb-link">Two Wheeler Oils</a></li>
+                <li class="inner-breadcrumb-sep" aria-hidden="true">/</li>
+                <li class="inner-breadcrumb-item inner-breadcrumb-current" aria-current="page">SWIFTPOWER 7&beta; 15W-50 SP/MA2</li>
             </ol>
         </div>
     </nav>
 
     <!-- 4. PDP Main Product Section -->
-    <section class="pdp-main">
-        <div class="container pdp-grid">
-            <!-- Left: Vertical Thumbnails + Main Product Image -->
-            <div class="pdp-gallery">
-                <div class="pdp-thumbs" role="tablist" aria-label="Product Images">
-                    <button type="button" class="pdp-thumb-btn is-active" data-img="assets/images/pdp/pdp-product-img.png" aria-label="Product view 1">
-                        <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 view 1">
-                    </button>
-                    <button type="button" class="pdp-thumb-btn" data-img="assets/images/pdp/pdp-product-img.png" aria-label="Product view 2">
-                        <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 view 2">
-                    </button>
-                    <button type="button" class="pdp-thumb-btn" data-img="assets/images/pdp/pdp-product-img.png" aria-label="Product view 3">
-                        <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 view 3">
-                    </button>
-                    <button type="button" class="pdp-thumb-btn" data-img="assets/images/pdp/pdp-product-img.png" aria-label="Product view 4">
-                        <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 view 4">
-                    </button>
-                </div>
+    <section class="section-padding pdp-main">
+        <div class="container">
+            <h1 class=" section-heading pdp-title">SWIFTPOWER 7B 15W-50 SP/MA2</h1>
 
-                <div class="pdp-main-media">
-                    <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2" class="pdp-main-img" id="pdpMainImg">
-                </div>
-            </div>
-
-            <!-- Right: Product Info, Pack Sizes, Actions & Applications -->
-            <div class="pdp-info">
-                <div class="pdp-title-row">
-                    <h1 class="pdp-title">SWIFTPOWER 7B 15W-50 SP/MA2</h1>
-                    <button type="button" class="pdp-share-btn" id="pdpShareBtn" aria-label="Share product">
-                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="18" cy="5" r="3" stroke="#555555" stroke-width="1.6"/>
-                            <circle cx="6" cy="12" r="3" stroke="#555555" stroke-width="1.6"/>
-                            <circle cx="18" cy="19" r="3" stroke="#555555" stroke-width="1.6"/>
-                            <path d="M8.59 13.51L15.42 17.49M15.41 6.51L8.59 10.49" stroke="#555555" stroke-width="1.6" stroke-linecap="round"/>
-                        </svg>
+            <div class="pdp-grid">
+                <!-- Col 1: Available Grades -->
+                <div class="pdp-grades">
+                    <span class="pdp-section-label">AVAILABLE GRADES</span>
+                    <button type="button" class="pdp-grade-dropdown-btn" id="pdpGradeDropdownBtn" aria-expanded="false">
+                        <span>7&alpha; 10W-50 SP/MA2</span>
+                        <svg class="pdp-grade-chevron" width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="#EC1C24" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
                     </button>
-                </div>
-
-                <p class="pdp-desc">
-                    Veedol Swiftpower 7&beta; 15W-50 is a high-performance motorcycle engine oil designed for superior engine protection and smooth power delivery. Its advanced technology resists viscosity...
-                </p>
-
-                <div class="pdp-divider"></div>
-
-                <div class="pdp-pack-section">
-                    <span class="pdp-section-label">AVAILABLE IN</span>
-                    <div class="pdp-pack-list" role="radiogroup" aria-label="Available Pack Sizes">
-                        <button type="button" class="pdp-pack-btn is-active" data-size="2.5 Ltrs" aria-checked="true">2.5 Ltrs</button>
-                        <button type="button" class="pdp-pack-btn" data-size="5 Ltrs" aria-checked="false">5 Ltrs</button>
+                    <div class="pdp-grade-list" id="pdpGradeList" role="radiogroup" aria-label="Available Grades">
+                        <button type="button" class="pdp-grade-btn active" data-rel="grade-0" aria-checked="true">7&alpha; 10W-50 SP/MA2</button>
+                        <button type="button" class="pdp-grade-btn" data-rel="grade-1" aria-checked="false">7&beta; 15W-50 SP/MA2</button>
+                        <button type="button" class="pdp-grade-btn" data-rel="grade-2" aria-checked="false">7&alpha; 10W-40 SP/MA2</button>
+                        <button type="button" class="pdp-grade-btn" data-rel="grade-3" aria-checked="false">7&alpha; 20W-40 SP/MA2</button>
+                        <button type="button" class="pdp-grade-btn" data-rel="grade-4" aria-checked="false">7&alpha; 20W-50 SP/MA2</button>
                     </div>
                 </div>
 
-                <div class="pdp-actions">
-                    <a href="index.html#contact" class="pdp-btn pdp-btn-primary">REQUEST QUOTE</a>
-                    <a href="#download-pdf" class="pdp-btn pdp-btn-outline">DOWNLOAD PDF</a>
+                <!-- Right Content Panel (grade-0) -->
+                 <div class="pdp-content-wrapper">
+
+                 
+                <div class="pdp-content-panel active" data-content="grade-0">
+                <!-- Col 2: Product Image -->
+                <div class="pdp-main-media">
+                    <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 2.5 Ltrs" class="pdp-main-img active" data-content="2.5l">
+                    <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 5 Ltrs" class="pdp-main-img" data-content="5l">
                 </div>
 
-                <div class="pdp-divider"></div>
+                <!-- Col 3: Description + Available In -->
+                <div class="pdp-details">
+                    <p class="pdp-desc">
+                        Veedol Swiftpower 7&beta; 15W-50 is a high-performance motorcycle engine oil designed for superior engine protection and smooth power delivery. Its advanced technology resists viscosity...
+                    </p>
 
-                <div class="pdp-applications">
-                    <h2 class="pdp-section-label">APPLICATIONS</h2>
+                    <div class="pdp-pack-section">
+                        <span class="pdp-section-label">AVAILABLE IN</span>
+                        <div class="pdp-pack-list" role="radiogroup" aria-label="Available Pack Sizes">
+                            <button type="button" class="pdp-pack-btn active" data-size="2.5 Ltrs" data-rel="2.5l" data-img="assets/images/pdp/pdp-product-img.png" aria-checked="true">2.5 Ltrs</button>
+                            <button type="button" class="pdp-pack-btn" data-size="5 Ltrs" data-rel="5l" data-img="assets/images/pdp/pdp-product-img.png" aria-checked="false">5 Ltrs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 4: Applications + Download PDS -->
+                <div class="pdp-apps-col">
+                    <div class="pdp-applications is-open">
+                        <button type="button" class="pdp-apps-toggle" aria-expanded="true">
+                            <span class="pdp-section-label">APPLICATIONS</span>
+                            <svg  class="pdp-apps-chevron" width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.75 6.75L6.25 0.75L0.75 6.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+                            </svg>
+
+                        </button>
+                        <ul class="pdp-apps-list">
+                            <li>High-performance &amp; modern 4-stroke motorcycles of leading OEMs &ndash; Honda, Yamaha, KTM, Royal Enfield, TVS, etc.</li>
+                            <li>Suitable for motorcycles with or without integrated gearbox.</li>
+                            <li>For air- and water-cooled engines.</li>
+                            <li>Compatible with BS VI engines with catalytic converters.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pdp-divider"></div>
+
+                    <a href="#download-pdf" class="pdp-pds-btn" id="pdpPdsBtn">Download PDS</a>
+                </div>
+                </div>
+                <div class="pdp-content-panel" data-content="grade-1">
+                <!-- Col 2: Product Image -->
+                <div class="pdp-main-media">
+                    <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 2.5 Ltrs" class="pdp-main-img active" data-content="2.5l">
+                    <img src="assets/images/pdp/pdp-product-img.png" alt="SWIFTPOWER 7B 15W-50 SP/MA2 5 Ltrs" class="pdp-main-img" data-content="5l">
+                </div>
+
+                <!-- Col 3: Description + Available In -->
+                <div class="pdp-details">
+                    <p class="pdp-desc">
+                        Veedol Swiftpower 7&beta; 15W-50 is a high-performance motorcycle engine oil designed for superior engine protection and smooth power delivery. Its advanced technology resists viscosity...
+                    </p>
+
+                    <div class="pdp-pack-section">
+                        <span class="pdp-section-label">AVAILABLE IN</span>
+                        <div class="pdp-pack-list" role="radiogroup" aria-label="Available Pack Sizes">
+                            <button type="button" class="pdp-pack-btn active" data-size="2.5 Ltrs" data-rel="2.5l" data-img="assets/images/pdp/pdp-product-img.png" aria-checked="true">2.5 Ltrs</button>
+                            <button type="button" class="pdp-pack-btn" data-size="5 Ltrs" data-rel="5l" data-img="assets/images/pdp/pdp-product-img.png" aria-checked="false">5 Ltrs</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Col 4: Applications + Download PDS -->
+                <div class="pdp-apps-col">
+                    <div class="pdp-applications is-open">
+                        <button type="button" class="pdp-apps-toggle" aria-expanded="true">
+                            <span class="pdp-section-label">APPLICATIONS</span>
+                            <svg  class="pdp-apps-chevron" width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                <path d="M11.75 6.75L6.25 0.75L0.75 6.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+                            </svg>
+
+                        </button>
+                        <ul class="pdp-apps-list">
+                            <li>High-performance &amp; modern 4-stroke motorcycles of leading OEMs &ndash; Honda, Yamaha, KTM, Royal Enfield, TVS, etc.</li>
+                            <li>Suitable for motorcycles with or without integrated gearbox.</li>
+                            <li>For air- and water-cooled engines.</li>
+                            <li>Compatible with BS VI engines with catalytic converters.</li>
+                        </ul>
+                    </div>
+
+                    <div class="pdp-divider"></div>
+
+                    <a href="#download-pdf" class="pdp-pds-btn" id="pdpPdsBtn">Download PDS</a>
+                </div>
+                </div>
                 </div>
             </div>
         </div>
@@ -190,7 +268,7 @@
             <div class="pdp-specs-card">
                 <div class="pdp-specs-grid">
                     <article class="pdp-spec-item">
-                        <h3 class="pdp-spec-title">Features / Benefits EPR Engine Power Retention&trade;</h3>
+                        <h3 class="pdp-spec-title">Features / Benefits EPR <br> Engine Power Retention&trade;</h3>
                         <span class="pdp-spec-line" aria-hidden="true"></span>
                         <p class="pdp-spec-desc">Advanced EstoBioLides Technology&trade; Resists Viscosity Breakdown Under High RPM, Ensuring Consistent Performance Throughout The Drain Interval.</p>
                     </article>
@@ -198,7 +276,7 @@
                     <article class="pdp-spec-item">
                         <h3 class="pdp-spec-title">Acceleration<br>Performance</h3>
                         <span class="pdp-spec-line" aria-hidden="true"></span>
-                        <p class="pdp-spec-desc">Instant Throttle Response And Smooth Power Delivery Across Every Gear—Even Under Heavy Load And Stop-Go Traffic.</p>
+                        <p class="pdp-spec-desc">Instant Throttle Response And Smooth Power Delivery Across Every Gearâ€”Even Under Heavy Load And Stop-Go Traffic.</p>
                     </article>
 
                     <article class="pdp-spec-item">
@@ -231,9 +309,9 @@
 
     <!-- 7. Your Need. Our Solution / Lubricant Finder Section (Image takes natural height, content absolute) -->
     <section class="finder-section" id="find-lubricant">
-        <div class="finder-wave-bg" aria-hidden="true">
+        <!-- <div class="finder-wave-bg" aria-hidden="true">
             <img src="assets/images/homepage-wave-design.png" alt="" class="homepage-wave-img" width="226" height="278" loading="lazy">
-        </div>
+        </div> -->
         <div class="finder-bg-wrap">
             <picture class="finder-bg-picture">
                 <source media="(max-width: 767px)" srcset="assets/images/finder-bg-m.webp">
@@ -315,7 +393,7 @@
                             </span>
                         </button>
                         <div class="faq-answer-panel">
-                            <p>Consult your vehicle’s owner manual for the recommended SAE viscosity (e.g. 10W-40, 20W-50) and API/JASO performance rating. Alternatively, you can use our interactive Lubricant Finder above to view instant product matches tailored to your exact make and model.</p>
+                            <p>Consult your vehicleâ€™s owner manual for the recommended SAE viscosity (e.g. 10W-40, 20W-50) and API/JASO performance rating. Alternatively, you can use our interactive Lubricant Finder above to view instant product matches tailored to your exact make and model.</p>
                         </div>
                     </div>
 
@@ -542,6 +620,7 @@
     </footer>
 
     <!-- PDP Script -->
-    <script src="assets/js/pdp.js"></script>
+    <script src="assets/js/app.js"></script>
+<script src="assets/js/pdp.js"></script>
 </body>
 </html>
