@@ -171,7 +171,7 @@
             <div class="blog-detail-grid">
                 <!-- Left: Main Article -->
                 <article class="blog-detail-main">
-                    <h1 class="blog-detail-title">Lorem Ipsum Dolor Sit Amet Consectetur.</h1>
+                    <h1 class="section-heading blog-detail-title">Lorem Ipsum Dolor Sit Amet Consectetur.</h1>
 
                     <div class="blog-detail-meta-row">
                         <div class="blog-detail-meta">
@@ -182,30 +182,33 @@
                         <div class="blog-detail-share">
                             <span>Share this :</span>
                             <div class="blog-share-links">
-                                <a href="#share-fb" class="blog-share-btn" aria-label="Share on Facebook">f</a>
-                                <a href="#share-x" class="blog-share-btn" aria-label="Share on X">X</a>
-                                <a href="#share-yt" class="blog-share-btn" aria-label="Share on YouTube">&#9654;</a>
-                                <a href="#share-in" class="blog-share-btn" aria-label="Share on LinkedIn">in</a>
-                                <a href="#share-ig" class="blog-share-btn" aria-label="Share on Instagram">&#9675;</a>
+                                <a href="#share-fb" class="blog-share-btn" aria-label="Share on Facebook"><img src="assets/images/blog-detail/facebook-icon.svg" alt="Facebook" width="14" height="14" loading="lazy"></a>
+                                <a href="#share-x" class="blog-share-btn" aria-label="Share on X"><img src="assets/images/blog-detail/twitter-icon.svg" alt="X" width="14" height="14" loading="lazy"></a>
+                                <a href="#share-yt" class="blog-share-btn" aria-label="Share on YouTube"><img src="assets/images/blog-detail/youtube-icon.svg" alt="YouTube" width="14" height="14" loading="lazy"></a>
+                                <a href="#share-in" class="blog-share-btn" aria-label="Share on LinkedIn"><img src="assets/images/blog-detail/linkedin-icon.svg" alt="LinkedIn" width="14" height="14" loading="lazy"></a>
+                                <a href="#share-ig" class="blog-share-btn" aria-label="Share on Instagram"><img src="assets/images/blog-detail/instagram-icon.svg" alt="Instagram" width="14" height="14" loading="lazy"></a>
                             </div>
                         </div>
                     </div>
 
                     <div class="blog-detail-hero">
-                        <img src="assets/images/blog-listing/blog-img2.jpg" alt="Lorem Ipsum Dolor Sit Amet Consectetur." class="blog-detail-hero-img" width="780" height="440" loading="lazy">
+                        <picture>
+                            <source media="(max-width: 767px)" srcset="assets/images/blog-detail/blog-detail-img-m.jpg">
+                            <img src="assets/images/blog-detail/blog-detail-img.jpg" alt="Lorem Ipsum Dolor Sit Amet Consectetur." class="blog-detail-hero-img" width="838" height="402" loading="lazy">
+                        </picture>
                     </div>
 
                     <!-- Table of Content -->
                     <div class="blog-toc-card is-open" id="blogTocCard">
-                        <button type="button" class="blog-toc-toggle" id="blogTocToggle" aria-expanded="true">
+                        <button type="button" aria-expanded="true">
                             <span>Table Of Content</span>
-                            <svg class="blog-toc-chevron" width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="#222222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                            <svg width="12" height="7" viewBox="0 0 12 7" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M1 1L6 6L11 1" stroke="#222222" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
                         </button>
-                        <ol class="blog-toc-list">
-                            <li><a href="#toc-1"><span class="blog-toc-num">01</span><span>What is Automotive Coolant?</span></a></li>
-                            <li><a href="#toc-2"><span class="blog-toc-num">02</span><span>Where is Automotive Coolant Used in a Vehicle?</span></a></li>
-                            <li><a href="#toc-3"><span class="blog-toc-num">03</span><span>Why Do Vehicles Need Automotive Coolant?</span></a></li>
-                            <li><a href="#toc-4"><span class="blog-toc-num">04</span><span>Is Automotive Coolant Different from Engine Oil?</span></a></li>
+                        <ol>
+                            <li><a href="#toc-1"><span>01</span><span>What is Automotive Coolant?</span></a></li>
+                            <li><a href="#toc-2"><span>02</span><span>Where is Automotive Coolant Used in a Vehicle?</span></a></li>
+                            <li><a href="#toc-3"><span>03</span><span>Why Do Vehicles Need Automotive Coolant?</span></a></li>
+                            <li><a href="#toc-4"><span>04</span><span>Is Automotive Coolant Different from Engine Oil?</span></a></li>
                         </ol>
                     </div>
 
@@ -232,10 +235,11 @@
                 <aside class="blog-detail-sidebar">
                     <div class="blog-detail-search">
                         <input type="search" id="blogDetailSearch" class="blog-detail-search-input" placeholder="Search For Blogs" aria-label="Search For Blogs">
-                        <svg class="blog-detail-search-icon" width="16" height="16" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                            <path d="M16.5 8.5C16.5 12.9183 12.9183 16.5 8.5 16.5C4.08172 16.5 0.5 12.9183 0.5 8.5C0.5 4.08172 4.08172 0.5 8.5 0.5C12.9183 0.5 16.5 4.08172 16.5 8.5Z" stroke="#555555" stroke-linecap="round" stroke-linejoin="round"/>
-                            <path d="M18.0002 18L14.5 14.5002" stroke="#555555" stroke-linecap="round" stroke-linejoin="round"/>
+                        <svg class="blog-detail-search-icon" width="17" height="17" viewBox="0 0 17 17" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M14.3382 7.41909C14.3382 11.2404 11.2404 14.3382 7.41909 14.3382C3.59778 14.3382 0.5 11.2404 0.5 7.41909C0.5 3.59778 3.59778 0.5 7.41909 0.5C11.2404 0.5 14.3382 3.59778 14.3382 7.41909Z" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+                            <path d="M15.6328 15.6355L12.6055 12.6086" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
                         </svg>
+
                     </div>
 
                     <div class="blog-recent-card">
@@ -243,7 +247,7 @@
                         <div class="blog-recent-list">
                             <article class="blog-recent-item">
                                 <a href="blog-detail.html" class="blog-recent-thumb">
-                                    <img src="assets/images/blog-listing/blog-img1.jpg" alt="How To Choose The Best Engine Oil" width="84" height="84" loading="lazy">
+                                    <img src="assets/images/blog-detail/blog-detail-sideimg.jpg" alt="How To Choose The Best Engine Oil" width="138" height="138" loading="lazy">
                                 </a>
                                 <div class="blog-recent-info">
                                     <span class="blog-recent-date">02, Sep 2025</span>
@@ -253,7 +257,7 @@
                             </article>
                             <article class="blog-recent-item">
                                 <a href="blog-detail.html" class="blog-recent-thumb">
-                                    <img src="assets/images/blog-listing/blog-img1.jpg" alt="How To Choose The Best Engine Oil" width="84" height="84" loading="lazy">
+                                    <img src="assets/images/blog-detail/blog-detail-sideimg.jpg" alt="How To Choose The Best Engine Oil" width="138" height="138" loading="lazy">
                                 </a>
                                 <div class="blog-recent-info">
                                     <span class="blog-recent-date">02, Sep 2025</span>
@@ -263,7 +267,7 @@
                             </article>
                             <article class="blog-recent-item">
                                 <a href="blog-detail.html" class="blog-recent-thumb">
-                                    <img src="assets/images/blog-listing/blog-img1.jpg" alt="How To Choose The Best Engine Oil" width="84" height="84" loading="lazy">
+                                    <img src="assets/images/blog-detail/blog-detail-sideimg.jpg" alt="How To Choose The Best Engine Oil" width="138" height="138" loading="lazy">
                                 </a>
                                 <div class="blog-recent-info">
                                     <span class="blog-recent-date">02, Sep 2025</span>
@@ -273,7 +277,7 @@
                             </article>
                             <article class="blog-recent-item">
                                 <a href="blog-detail.html" class="blog-recent-thumb">
-                                    <img src="assets/images/blog-listing/blog-img1.jpg" alt="How To Choose The Best Engine Oil" width="84" height="84" loading="lazy">
+                                    <img src="assets/images/blog-detail/blog-detail-sideimg.jpg" alt="How To Choose The Best Engine Oil" width="138" height="138" loading="lazy">
                                 </a>
                                 <div class="blog-recent-info">
                                     <span class="blog-recent-date">02, Sep 2025</span>
@@ -283,7 +287,7 @@
                             </article>
                             <article class="blog-recent-item">
                                 <a href="blog-detail.html" class="blog-recent-thumb">
-                                    <img src="assets/images/blog-listing/blog-img1.jpg" alt="How To Choose The Best Engine Oil" width="84" height="84" loading="lazy">
+                                    <img src="assets/images/blog-detail/blog-detail-sideimg.jpg" alt="How To Choose The Best Engine Oil" width="138" height="138" loading="lazy">
                                 </a>
                                 <div class="blog-recent-info">
                                     <span class="blog-recent-date">02, Sep 2025</span>

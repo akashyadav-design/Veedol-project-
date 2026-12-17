@@ -36,7 +36,24 @@
     display: block;
     -webkit-line-clamp: unset;
     line-clamp: unset;
-    overflow: visible;
+    max-height: 320px;
+    overflow-y: auto;
+    padding-right: 6px;
+    scrollbar-width: thin;
+    scrollbar-color: var(--scrollbar-thumb) transparent;
+}
+
+.csr-skill-desc.is-expanded::-webkit-scrollbar {
+    width: 4px;
+}
+
+.csr-skill-desc.is-expanded::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+.csr-skill-desc.is-expanded::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbar-thumb);
+    border-radius: 999px;
 }
 
 .csr-skill-readmore {
@@ -120,6 +137,7 @@
 .csr-skill-media {
     border-radius: 16px;
     overflow: hidden;
+    aspect-ratio: 490/573;
     height: 100%;
 }
 
@@ -211,6 +229,7 @@
 .csr-community-content {
     padding: 45px 29px;
     display: flex;
+    max-width: 600px;
     flex-direction: column;
     justify-content: center;
 }
@@ -321,6 +340,7 @@
         order: -1;
         padding: 40px 20px 32px;
         min-width: 0;
+        max-width: max-content;
         width: 100%;
     }
 
@@ -459,6 +479,7 @@
 .csr-sustain-media {
     border-radius: 16px;
     overflow: hidden;
+    aspect-ratio: 372/446;
 }
 
 .csr-sustain-img {
@@ -576,7 +597,7 @@
 
     .csr-sustain-tab.active + .csr-sustain-tab-mobile {
         display: block;
-        padding-bottom: 24px;
+        /* padding-bottom: 24px; */
     }
 
     .csr-sustain-mobile-media {
@@ -664,188 +685,37 @@
 
 
 /* csr health section css starts here */
-/* 
-.csr-health-section {
-    background-color: var(--dark-bg-color);
-    overflow: hidden;
-}
-
-.csr-health-grid {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 48px;
-}
-
-.csr-health-info {
-    max-width: 420px;
-    padding-top: 24px;
-}
-
-.csr-health-info .section-heading {
-    margin-bottom: 24px;
-}
-
-.csr-health-desc {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    margin: 0 0 16px;
-}
-
-.csr-health-desc:last-child {
-    margin-bottom: 0;
-}
-
-.csr-health-slider-wrap {
-    min-width: 0;
-}
-
-.csr-health-swiper {
-    max-width: 380px;
-    margin: 0;
-    overflow: visible;
-    clip-path: inset(-20px -100vw -20px 0);
-}
-
-.csr-health-slide {
-    border-radius: 16px;
-    overflow: hidden;
-    height: 440px;
-}
-
-.csr-health-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
-
-.csr-health-slide {
-    opacity: 0.2;
-    transition: opacity 0.3s ease;
-}
-
-.csr-health-slide.swiper-slide-active {
-    opacity: 1;
-}
-
-.csr-health-slide.swiper-slide-next {
-    opacity: 0.45;
-}
-
-.csr-health-slide.swiper-slide-prev {
-    opacity: 0;
-    pointer-events: none;
-} 
-
-@media (max-width: 991px) {
-    .csr-health-grid {
-        flex-direction: column;
-        gap: 28px;
-    }
-
-    .csr-health-info,
-    .csr-health-slider-wrap {
-        max-width: 100%;
-    }
-
-    .csr-health-swiper {
-        max-width: none;
-    }
-
-    .csr-health-slide,
-    .csr-health-slide.swiper-slide-next,
-    .csr-health-slide.swiper-slide-prev {
-        height: 360px;
-        opacity: 1;
-        pointer-events: auto;
-    }
-}
-/* csr health section responsive css ends here */
-
-/* csr health section css starts here */
-.csr-health-section {
-    background-color: var(--dark-bg-color);
-    overflow: hidden;
-}
-
-.csr-health-grid {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 48px;
-}
-
-.csr-health-info {
-    max-width: 420px;
-    padding-top: 24px;
-}
-
-.csr-health-info .section-heading {
-    margin-bottom: 24px;
-}
-
-.csr-health-desc {
-    font-size: 16px;
-    font-weight: 400;
-    line-height: 1.5;
-    color: var(--text-secondary);
-    margin: 0 0 16px;
-}
-
-.csr-health-desc:last-child {
-    margin-bottom: 0;
-}
-
-.csr-health-slider-wrap {
-    flex: 0 0 380px;
-    width: 380px;
-    min-width: 0;
-}
-
-.csr-health-swiper {
-    width: 100%;
-    margin: 0;
-    overflow: visible;
-    /* left side clip, right side peek/stack visible */
-    clip-path: inset(-20px -100vw -20px 0);
-}
-
-.csr-health-slide {
-    border-radius: 16px;
-    overflow: hidden;
-    height: 440px;
-}
-
-.csr-health-slide img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-}
+.csr-health-section { background-color: var(--dark-bg-color); overflow: hidden; }
+.csr-health-grid { display: flex; justify-content: space-between; align-items: center; gap: 48px; }
+.csr-health-info { flex: 1 1 auto; max-width: 420px; }
+.csr-health-info .section-heading { margin-bottom: 24px; }
+.csr-health-desc { font-size: 16px; font-weight: 400; line-height: 1.5; color: var(--text-secondary); margin: 0 0 16px; }
+.csr-health-desc:last-child { margin-bottom: 0; }
+.csr-health-slider-wrap { --hs-w: clamp(220px, 26vw, 380px); flex: 0 0 auto; width: calc(var(--hs-w) * 1.7); min-width: 0; }
+.csr-health-swiper { position: relative; width: 100%; height: calc(var(--hs-w) * 1.2); overflow: visible; user-select: none; touch-action: pan-y; }
+.csr-health-swiper .swiper-wrapper { position: static; width: 100%; height: 100%; }
+.csr-health-slide { position: absolute; top: 0; left: 0; width: var(--hs-w); height: 100%; border-radius: 16px; overflow: hidden; opacity: 0; pointer-events: none; transform: translateX(calc(var(--hs-w) * .6)) scale(.5); transform-origin: center; transition: transform .5s ease, opacity .5s ease; cursor: grab; z-index: 0; }
+.csr-health-slide picture { display: block; width: 100%; height: 100%; }
+.csr-health-slide img { width: 100%; height: 100%; object-fit: cover; display: block; -webkit-user-drag: none; pointer-events: none; }
+.csr-health-slide::after { content: ""; position: absolute; inset: 0; background: var(--dark-bg-color); opacity: 0; pointer-events: none; transition: opacity .5s ease; }
+.csr-health-slide.is-pos-0 { opacity: 1; pointer-events: auto; transform: none; z-index: 3; cursor: default; }
+.csr-health-slide.is-pos-1::after { opacity: .5; }
+.csr-health-slide.is-pos-2::after { opacity: .75; }
+.csr-health-slide.is-pos-1 { opacity: 1; pointer-events: auto; transform: translateX(calc(var(--hs-w) * .586)) scale(.78); z-index: 2; }
+.csr-health-slide.is-pos-2 { opacity: 1; pointer-events: auto; transform: translateX(calc(var(--hs-w) * .9175)) scale(.565); z-index: 1; }
 /* csr health section css ends here */
 
 /* csr health section responsive css starts here */
 @media (max-width: 991px) {
-    .csr-health-grid {
-        flex-direction: column;
-        gap: 28px;
-    }
-
-    .csr-health-info {
-        max-width: 100%;
-    }
-
-    .csr-health-slider-wrap {
-        flex: 0 0 auto;
-        width: 100%;
-        max-width: 100%;
-    }
-
-    .csr-health-slide {
-        height: 360px;
-    }
+    .csr-health-grid { flex-direction: column; align-items: stretch; gap: 28px; }
+    .csr-health-info { max-width: 100%; }
+    .csr-health-info .section-heading { margin-bottom: 16px; }
+    .csr-health-slider-wrap { width: 100%; }
+    .csr-health-swiper { height: auto; clip-path: inset(0 -100vw 0 0); touch-action: auto; }
+    .csr-health-swiper .swiper-wrapper { position: relative; height: auto; }
+    .csr-health-slide { position: relative; flex-shrink: 0; width: 50%; height: auto; aspect-ratio: 283 / 340; opacity: 1; pointer-events: auto; transform: none; transition-property: none; z-index: auto; cursor: grab; }
+}
+@media (max-width: 767px) {
+    .csr-health-slide { width: 82%; }
 }
 /* csr health section responsive css ends here */

@@ -1,0 +1,230 @@
+/* ==========================================================================
+   Global Presence - Our Presence Statement & Counters
+   ========================================================================== */
+.gp-presence-section {
+    background-color: var(--white-color);
+}
+
+.gp-presence-grid {
+    display: grid;
+    grid-template-columns: 260px minmax(0, 1fr);
+    gap: 48px;
+    align-items: start;
+}
+
+.gp-reveal-text {
+    font-size: 32px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: rgba(34, 34, 34, 0.25);
+    margin: 0 0 35px;
+}
+
+.gp-reveal-char {
+    color: rgba(34, 34, 34, 0.25);
+    transition: color 0.18s ease;
+}
+
+.gp-reveal-char.is-revealed {
+    color: var(--text-secondary);
+}
+
+.gp-stats-row {
+    display: flex;
+    align-items: center;
+    gap: 56px;
+}
+
+.gp-stat-num {
+    font-size: 66px;
+    font-weight: 500;
+    line-height: 1.1;
+    color: var(--text-dark);
+    margin-bottom: 8px;
+}
+
+.gp-stat-plus {
+    color: var(--primary-red);
+}
+
+.gp-stat-label {
+    display: block;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    text-transform: uppercase;
+}
+
+.gp-stat-divider {
+    width: 1px;
+    height: 54px;
+    background-color: var(--border-light);
+    flex-shrink: 0;
+}
+
+@media (max-width: 991px) {
+    .gp-presence-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+    }
+
+    .gp-reveal-text {
+        font-size: 24px;
+        margin-bottom: 36px;
+    }
+
+    .gp-stats-row {
+        gap: 28px;
+    }
+
+    .gp-stat-num {
+        font-size: 40px;
+    }
+}
+
+/* ==========================================================================
+   Global Presence - Associate & Subsidiary Companies
+   ========================================================================== */
+.gp-network-section {
+    background-color: var(--white-color);
+}
+
+
+.gp-network-header {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    margin-bottom: 40px !important;
+}
+
+.gp-network-header-bottom {
+    width: 100%;
+    display: flex;
+    align-items: flex-end;
+    justify-content: start;
+    gap: 36px;
+}
+
+.gp-network-header-bottom .section-title-wrap {
+    max-width: 400px;
+}
+
+.gp-network-header-bottom .section-header-desc {
+    max-width: 420px;
+}
+
+@media (max-width: 991px) {
+    .gp-network-header-bottom {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+    }
+
+    .gp-network-header-bottom .section-title-wrap,
+    .gp-network-header-bottom .section-header-desc {
+        max-width: 100%;
+    }
+}
+
+.gp-network-grid-wrap {
+    border-top: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.gp-network-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-rows: 1fr;
+    border-left: 1px solid var(--border-light);
+    border-right: 1px solid var(--border-light);
+}
+
+.gp-network-card {
+    position: relative;
+    padding: 40px 30px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 66px;
+    border-right: 1px solid var(--border-light);
+    border-bottom: 1px solid var(--border-light);
+}
+
+.gp-network-title {
+    font-size: 24px;
+    font-weight: 400;
+    line-height: 1.4;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.gp-network-link {
+    display: inline-block;
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--primary-red);
+    text-decoration: underline;
+    letter-spacing: 0.4px;
+}
+
+@media (min-width: 992px) {
+    .gp-network-card:nth-child(3n) {
+        border-right: none;
+    }
+
+    .gp-network-card:nth-last-child(-n + 3) {
+        border-bottom: none;
+    }
+
+    .gp-network-card:not(:nth-child(3n)):not(:nth-last-child(-n + 3))::after {
+        content: "";
+        position: absolute;
+        right: -5px;
+        bottom: -5px;
+        width: 9px;
+        height: 9px;
+        background:
+            linear-gradient(var(--primary-red), var(--primary-red)) center / 100% 1px no-repeat,
+            linear-gradient(var(--primary-red), var(--primary-red)) center / 1px 100% no-repeat;
+        pointer-events: none;
+        z-index: 2;
+    }
+}
+
+@media (max-width: 991px) {
+    .gp-network-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .gp-network-card {
+        padding: 28px 20px;
+        gap: 28px;
+    }
+
+    .gp-network-card:nth-child(2n) {
+        border-right: none;
+    }
+
+    .gp-network-card:nth-last-child(-n + 2) {
+        border-bottom: none;
+    }
+
+    .gp-network-card:nth-child(odd):not(:nth-last-child(-n + 2))::after {
+        content: "";
+        position: absolute;
+        right: -4px;
+        bottom: -4px;
+        width: 8px;
+        height: 8px;
+        background:
+            linear-gradient(var(--primary-red), var(--primary-red)) center / 100% 1px no-repeat,
+            linear-gradient(var(--primary-red), var(--primary-red)) center / 1px 100% no-repeat;
+        pointer-events: none;
+        z-index: 2;
+    }
+
+    .gp-network-title {
+        font-size: 15px;
+    }
+}

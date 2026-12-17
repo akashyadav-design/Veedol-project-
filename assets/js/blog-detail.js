@@ -1,7 +1,7 @@
 document.addEventListener("DOMContentLoaded", function () {
     // Table of Content accordion toggle
     var tocCard = document.getElementById("blogTocCard");
-    var tocToggle = document.getElementById("blogTocToggle");
+    var tocToggle = tocCard ? tocCard.querySelector("button") : null;
 
     if (tocCard && tocToggle) {
         tocToggle.addEventListener("click", function () {

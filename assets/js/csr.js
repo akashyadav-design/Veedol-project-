@@ -1,4 +1,4 @@
-document.addEventListener("DOMContentLoaded", function () {
+﻿document.addEventListener("DOMContentLoaded", function () {
     // Read More / Read Less toggle for .csr-skill-desc
     var readMoreBtn = document.querySelector(".csr-skill-readmore");
     var skillDesc = document.querySelector(".csr-skill-desc");
@@ -107,99 +107,81 @@ document.addEventListener("DOMContentLoaded", function () {
     // }
 
 //     /* health and safety swiper starts here */
-// if (typeof Swiper !== "undefined" && document.querySelector(".csr-health-swiper")) {
-//     var healthSwiper = null;
-//     var healthMq = window.matchMedia("(min-width: 992px)");
+    var healthWrap = document.querySelector(".csr-health-swiper");
+    if (healthWrap) {
+        var healthSwiper = null;
+        var healthMq = window.matchMedia("(min-width: 992px)");
+        var healthSlides = Array.prototype.slice.call(healthWrap.querySelectorAll(".csr-health-slide"));
+        var activeIdx = 0;
+        var dragStartX = 0;
+        var isDragging = false;
 
-//     var initHealthSwiper = function () {
-//         if (healthSwiper) {
-//             healthSwiper.destroy(true, true);
-//             healthSwiper = null;
-//         }
-
-//         healthSwiper = new Swiper(".csr-health-swiper", healthMq.matches ? {
-//             effect: "creative",
-//             grabCursor: true,
-//             loop: true,
-//             loopAdditionalSlides: 2,
-//             watchSlidesProgress: true,
-//             speed: 600,
-//             creativeEffect: {
-//                 limitProgress: 3,
-//                 prev: {
-//                     translate: ["-100%", 0, 0],
-//                     opacity: 0,
-//                 },
-//                 next: {
-//                     translate: ["28%", 0, -1],
-//                     scale: 0.8,
-//                     opacity: 0.8
-//                 }
-//             }
-//         } : {
-//             slidesPerView: 1.15,
-//             spaceBetween: 16,
-//             grabCursor: true,
-//             loop: true
-//         });
-//     };
-
-//     initHealthSwiper();
-//     healthMq.addEventListener("change", initHealthSwiper);
-// }
-
-
-/* health and safety swiper starts here */
-if (typeof Swiper !== "undefined" && document.querySelector(".csr-health-swiper")) {
-    var healthSwiper = null;
-    var healthMq = window.matchMedia("(min-width: 992px)");
-
-    var toggleHealthSlides = function (swiper) {
-        swiper.slides.forEach(function (slide) {
-            slide.style.visibility = slide.progress > 3 ? "hidden" : "";
-        });
-    };
-
-    var initHealthSwiper = function () {
-        if (healthSwiper) {
-            healthSwiper.destroy(true, true);
-            healthSwiper = null;
+        function renderDesktopStack() {
+            var total = healthSlides.length;
+            healthSlides.forEach(function (slide, i) {
+                slide.classList.remove("is-pos-0", "is-pos-1", "is-pos-2");
+                var offset = (i - activeIdx + total) % total;
+                if (offset === 0) slide.classList.add("is-pos-0");
+                else if (offset === 1) slide.classList.add("is-pos-1");
+                else if (offset === 2) slide.classList.add("is-pos-2");
+            });
         }
 
-        healthSwiper = new Swiper(".csr-health-swiper", healthMq.matches ? {
-            effect: "creative",
-            slidesPerView: 1,
-            grabCursor: true,
-            loop: true,
-            loopAdditionalSlides: 2,
-            watchSlidesProgress: true,
-            speed: 600,
-            creativeEffect: {
-                limitProgress: 3,
-                prev: {
-                    translate: ["-100%", 0, 0],
-                    opacity: 0
-                },
-                next: {
-                    translate: ["28%", 0, -1],
-                    scale: 0.85,
-                    opacity: 0.6
-                }
-            },
-            on: {
-                init: toggleHealthSlides,
-                setTranslate: toggleHealthSlides
-            }
-        } : {
-            slidesPerView: 1.15,
-            spaceBetween: 16,
-            grabCursor: true,
-            loop: true
-        });
-    };
+        function stepStack(dir) {
+            var total = healthSlides.length;
+            if (total < 2) return;
+            activeIdx = (activeIdx + dir + total) % total;
+            renderDesktopStack();
+        }
 
-    initHealthSwiper();
-    healthMq.addEventListener("change", initHealthSwiper);
-}
-/* health and safety swiper ends here */
+        healthWrap.addEventListener("pointerdown", function (e) {
+            if (!healthMq.matches) return;
+            isDragging = true;
+            dragStartX = e.clientX;
+        });
+
+        window.addEventListener("pointerup", function (e) {
+            if (!isDragging || !healthMq.matches) return;
+            isDragging = false;
+            var dx = e.clientX - dragStartX;
+            if (Math.abs(dx) > 30) {
+                stepStack(dx < 0 ? 1 : -1);
+            }
+        });
+
+        healthSlides.forEach(function (slide) {
+            slide.addEventListener("click", function () {
+                if (!healthMq.matches) return;
+                if (slide.classList.contains("is-pos-1")) stepStack(1);
+                else if (slide.classList.contains("is-pos-2")) stepStack(2);
+            });
+        });
+
+        var initHealthSwiper = function () {
+            if (healthSwiper) {
+                healthSwiper.destroy(true, true);
+                healthSwiper = null;
+            }
+
+            if (healthMq.matches) {
+                renderDesktopStack();
+            } else {
+                healthSlides.forEach(function (slide) {
+                    slide.classList.remove("is-pos-0", "is-pos-1", "is-pos-2");
+                });
+                if (typeof Swiper !== "undefined") {
+                    healthSwiper = new Swiper(".csr-health-swiper", {
+                        slidesPerView: "auto",
+                        spaceBetween: 12,
+                        grabCursor: true,
+                        rewind: true
+                    });
+                }
+            }
+        };
+
+        initHealthSwiper();
+        healthMq.addEventListener("change", initHealthSwiper);
+    }
+    /* health and safety swiper ends here */
 });
