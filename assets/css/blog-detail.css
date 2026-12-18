@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    Blog Detail Page Styles
    ========================================================================== */
 .blog-detail-section {
@@ -182,7 +182,7 @@
     padding: 0 40px 0 12px;
     border: 1px solid var(--border-light);
     border-radius: 8px;
-    font-family: inherit;
+    font-family: var(--font-primary);
     font-size: 14px;
     font-weight: 500;
     color: var(--text-muted);

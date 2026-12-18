@@ -1,0 +1,474 @@
+﻿<!DOCTYPE html>
+<html lang="en" class="veedol-html">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="About Veedol - A legacy built on performance since 1913.">
+    <title>Veedol - Dealer Locater</title>
+
+    <!-- Swiper CSS -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.css">
+
+    <!-- Common & About Us Stylesheets -->
+    <link rel="stylesheet" href="assets/css/style.css">
+    <link rel='stylesheet' id='veedol-custom-css' href='assets/css/custom.css' media='all' />
+    <link rel="stylesheet" href="assets/css/dealer-locater.css">
+</head>
+
+<body class="veedol-body inner-page-body">
+
+    <!-- 1. Top Red Utility Bar -->
+    <div class="top-bar">
+        <div class="container top-bar-container">
+            <ul class="top-bar-list">
+                <li class="top-bar-item">
+                    <a href="index.html#find-lubricant" class="top-bar-link">
+                        <img src="assets/images/header-top-icon1.svg" alt="Find Lubricant" class="top-bar-icon"
+                            width="16" height="19" loading="lazy">
+                        <span>Find Lubricant</span>
+                    </a>
+                </li>
+                <li class="top-bar-item">
+                    <a href="index.html#dealer-locator" class="top-bar-link">
+                        <img src="assets/images/header-top-icon2.svg" alt="Dealer Locator" class="top-bar-icon"
+                            width="14" height="16" loading="lazy">
+                        <span>Dealer Locator</span>
+                    </a>
+                </li>
+                <li class="top-bar-item">
+                    <a href="index.html#pcr" class="top-bar-link">
+                        <img src="assets/images/header-top-icon3.svg" alt="PCR" class="top-bar-icon" width="15"
+                            height="16" loading="lazy">
+                        <span>PCR</span>
+                    </a>
+                </li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- 2. Main Header Section (Common Light Variant) -->
+    <header class="header-section header-section--light" id="header">
+        <div class="container header-container">
+            <button type="button" class="header-toggle" id="headerToggle" aria-label="Toggle navigation menu"
+                aria-expanded="false" aria-controls="headerNav">
+                <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M0.75 0.75H12.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="white" />
+                    <path d="M0.75 6.75H18.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="white" />
+                    <path d="M0.75 12.75H12.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"
+                        stroke="white" />
+                </svg>
+            </button>
+
+            <a href="index.html" class="header-logo-link" aria-label="Veedol Homepage">
+                <img src="assets/images/logo.svg" alt="Veedol" class="header-logo" width="124" height="32">
+            </a>
+
+            <nav class="header-nav" id="headerNav" aria-label="Primary Navigation">
+                <ul class="header-nav-list">
+                    <li class="header-nav-item"><a href="index.html" class="header-nav-link">Home</a></li>
+                    <li class="header-nav-item"><a href="plp.html" class="header-nav-link">Products</a></li>
+                    <li class="header-nav-item"><a href="about-us.html" class="header-nav-link active">About Us</a></li>
+                    <li class="header-nav-item"><a href="index.html#heritage" class="header-nav-link">Brand Heritage</a>
+                    </li>
+                    <li class="header-nav-item"><a href="index.html#global" class="header-nav-link">Global Presence</a>
+                    </li>
+                    <li class="header-nav-item"><a href="index.html#investor" class="header-nav-link">Investor</a></li>
+                </ul>
+                <div class="header-nav-mobile-action">
+                    <a href="index.html#contact" class="veedol-btn">
+                        <span class="veedol-btn-text">Contact Us</span>
+                        <span class="veedol-btn-icon">
+                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round"
+                                    stroke-linejoin="round" stroke="#EC1C24" />
+                            </svg>
+                        </span>
+                    </a>
+                </div>
+            </nav>
+
+            <div class="header-actions">
+                <button type="button" class="icon-box-btn" id="headerSearchBtn" aria-label="Search"
+                    aria-expanded="false">
+                    <svg width="19" height="19" viewBox="0 0 19 19" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path
+                            d="M16.5 8.5C16.5 12.9183 12.9183 16.5 8.5 16.5C4.08172 16.5 0.5 12.9183 0.5 8.5C0.5 4.08172 4.08172 0.5 8.5 0.5C12.9183 0.5 16.5 4.08172 16.5 8.5Z"
+                            stroke-linecap="round" stroke-linejoin="round" stroke="white" />
+                        <path d="M18.0002 18L14.5 14.5002" stroke-linecap="round" stroke-linejoin="round"
+                            stroke="white" />
+                    </svg>
+                </button>
+
+                <a href="index.html#contact" class="veedol-btn header-desktop-btn">
+                    <span class="veedol-btn-text">Contact Us</span>
+                    <span class="veedol-btn-icon">
+                        <svg width="11" height="11" viewBox="0 0 11 11" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round"
+                                stroke-linejoin="round" stroke="#EC1C24" />
+                        </svg>
+                    </span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Search panel: opens below the header (app.js, section 4) -->
+        <div class="header-search" id="headerSearch" aria-hidden="true">
+            <div class="container">
+                <form role="search" method="get" class="header-search-form" action="/">
+                    <label for="headerSearchInput" class="screen-reader-text">Search</label>
+                    <input type="search" id="headerSearchInput" class="header-search-input" name="s" value=""
+                        placeholder="Search products, grades or specifications..." autocomplete="off">
+                    <button type="submit" class="veedol-btn header-search-submit">
+                        <span class="veedol-btn-text">Search</span>
+                        <span class="veedol-btn-icon">
+                            <svg width="11" height="11" viewBox="0 0 11 11" fill="none"
+                                xmlns="http://www.w3.org/2000/svg">
+                                <path d="M9.625 0.5L0.5 9.625M2.02083 0.5L9.625 0.5V8.10417" stroke-linecap="round"
+                                    stroke-linejoin="round" stroke="#EC1C24" />
+                            </svg>
+                        </span>
+                    </button>
+                    <button type="button" class="icon-box-btn header-search-close" id="headerSearchClose"
+                        aria-label="Close search">
+                        <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M1 1L13 13M13 1L1 13" stroke="white" stroke-width="1.5" stroke-linecap="round" />
+                        </svg>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </header>
+
+    <!-- 3. Common Breadcrumb Bar -->
+    <nav class="inner-breadcrumb-bar" aria-label="Breadcrumb">
+        <div class="container">
+            <ol class="inner-breadcrumb-list">
+                <li class="inner-breadcrumb-item"><a href="index.html" class="inner-breadcrumb-link">Home</a></li>
+                <li class="inner-breadcrumb-sep" aria-hidden="true">/</li>
+                <li class="inner-breadcrumb-item inner-breadcrumb-current" aria-current="page">Dealer Locator</li>
+            </ol>
+        </div>
+    </nav>
+
+    <main>
+        <!-- 4. Common Inner Banner Section -->
+        <section class="inner-banner">
+            <picture class="inner-banner-picture">
+                <source media="(max-width: 767px)" srcset="assets/images/dealer-locater/banner-m.jpg">
+                <img src="assets/images/dealer-locater/banner.jpg" alt="About Us" class="inner-banner-img" loading="eager" width="1440" height="400">
+            </picture>
+            <!-- <div class="inner-banner-overlay" aria-hidden="true"></div> -->
+            <div class="container inner-banner-content">
+                <h1 class="section-heading inner-banner-title">Global Presence </h1>
+            </div>
+        </section>
+    </main>
+
+    <!-- 13. Footer Section -->
+    <!-- 5. Dealer Locator Filter Bar -->
+    <section class="dealer-filter-section">
+        <div class="container">
+            <form class="dealer-search-card" id="dealerSearchForm">
+                <div class="dealer-select-wrap">
+                    <select id="dealerStateSelect" class="dealer-select" aria-label="Select State">
+                        <option value="">Select State</option>
+                        <option value="maharashtra">Maharashtra</option>
+                        <option value="delhi">Delhi</option>
+                        <option value="karnataka">Karnataka</option>
+                        <option value="tamil-nadu">Tamil Nadu</option>
+                        <option value="west-bengal">West Bengal</option>
+                    </select>
+                    <svg class="dealer-select-arrow" width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M11.75 0.75L6.25 6.75L0.75 0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+                    </svg>
+                </div>
+
+                <div class="dealer-select-divider" aria-hidden="true"></div>
+
+                <div class="dealer-select-wrap">
+                    <select id="dealerCitySelect" class="dealer-select" aria-label="Select City">
+                        <option value="">Select City</option>
+                    </select>
+                    <svg class="dealer-select-arrow" width="13" height="8" viewBox="0 0 13 8" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <path d="M11.75 0.75L6.25 6.75L0.75 0.75" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" stroke="#333333"/>
+                    </svg>
+                </div>
+
+                <button type="submit" class="dealer-search-btn">Search</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- 6. All Distributors Grid Section -->
+    <section class="section-padding dealer-list-section">
+        <div class="container">
+            <div class="section-header-row dealer-list-header">
+                <span class="section-subtitle">FIND DEALERS</span>
+                <div class="section-header-bottom">
+                    <div class="section-title-wrap">
+                        <h2 class="section-heading">ALL DISTRIBUTORS</h2>
+                    </div>
+                </div>
+            </div>
+
+            <div class="dealer-cards-grid" id="dealerCardsGrid">
+                <article class="dealer-card" data-state="maharashtra" data-city="mumbai">
+                    <h3 class="dealer-card-title">SHREE RAJESHWAR AUTOMOBILES</h3>
+                    <div class="dealer-card-divider"></div>
+                    <div class="dealer-card-address">
+                        <img src="assets/images/dealer-locater/location-icon.svg" alt="" width="18" height="22" loading="lazy">
+                        <p>213,MARATHON MAX,JUNCTION OF LBS,&amp; GOREGAON LINK ROAD,MUMUND(W),..., MUMBAI,400080,MAHARASHTRA,India</p>
+                    </div>
+                    <div class="dealer-card-actions">
+                        <a href="tel:+910000000000" class="dealer-card-action">
+                            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5058 9.50677V11.3178C12.5065 11.4859 12.472 11.6523 12.4047 11.8063C12.3373 11.9604 12.2386 12.0987 12.1147 12.2123C11.9908 12.326 11.8445 12.4125 11.6853 12.4664C11.526 12.5202 11.3572 12.5402 11.1898 12.5251C9.33222 12.3233 7.54788 11.6885 5.98016 10.6718C4.52159 9.74501 3.28499 8.50841 2.35816 7.04984C1.33795 5.475 0.703049 3.68198 0.5049 1.81605C0.489814 1.64912 0.509654 1.48087 0.563154 1.32203C0.616654 1.16318 0.702643 1.01721 0.815647 0.893421C0.92865 0.769628 1.06619 0.670721 1.21951 0.602997C1.37284 0.535273 1.53858 0.500216 1.7062 0.500059H3.5172C3.81016 0.497175 4.09418 0.600918 4.31631 0.791951C4.53844 0.982984 4.68353 1.24827 4.72453 1.53837C4.80097 2.11793 4.94273 2.68698 5.1471 3.23467C5.22832 3.45074 5.24589 3.68556 5.19775 3.91131C5.1496 4.13706 5.03775 4.34428 4.87545 4.50841L4.10879 5.27506C4.96814 6.78637 6.21948 8.03771 7.73079 8.89706L8.49745 8.13041C8.66158 7.9681 8.8688 7.85625 9.09455 7.8081C9.3203 7.75996 9.55512 7.77754 9.77118 7.85876C10.3189 8.06313 10.8879 8.20488 11.4675 8.28132C11.7607 8.32269 12.0285 8.47039 12.22 8.69634C12.4114 8.92229 12.5131 9.21071 12.5058 9.50677Z" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            <span>CALL NOW</span>
+                        </a>
+                        <a href="#directions" class="dealer-card-action">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_999_14626" fill="white"><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674836 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z"/></mask><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674835 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z" stroke-width="2" stroke="#EC1C24" mask="url(#stroke0_999_14626)"/></svg>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dealer-card" data-state="maharashtra" data-city="pune">
+                    <h3 class="dealer-card-title">SHREE RAJESHWAR AUTOMOBILES</h3>
+                    <div class="dealer-card-divider"></div>
+                    <div class="dealer-card-address">
+                        <img src="assets/images/dealer-locater/location-icon.svg" alt="" width="18" height="22" loading="lazy">
+                        <p>213,MARATHON MAX,JUNCTION OF LBS,&amp; GOREGAON LINK ROAD,MUMUND(W),..., MUMBAI,400080,MAHARASHTRA,India</p>
+                    </div>
+                    <div class="dealer-card-actions">
+                        <a href="tel:+910000000000" class="dealer-card-action">
+                            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5058 9.50677V11.3178C12.5065 11.4859 12.472 11.6523 12.4047 11.8063C12.3373 11.9604 12.2386 12.0987 12.1147 12.2123C11.9908 12.326 11.8445 12.4125 11.6853 12.4664C11.526 12.5202 11.3572 12.5402 11.1898 12.5251C9.33222 12.3233 7.54788 11.6885 5.98016 10.6718C4.52159 9.74501 3.28499 8.50841 2.35816 7.04984C1.33795 5.475 0.703049 3.68198 0.5049 1.81605C0.489814 1.64912 0.509654 1.48087 0.563154 1.32203C0.616654 1.16318 0.702643 1.01721 0.815647 0.893421C0.92865 0.769628 1.06619 0.670721 1.21951 0.602997C1.37284 0.535273 1.53858 0.500216 1.7062 0.500059H3.5172C3.81016 0.497175 4.09418 0.600918 4.31631 0.791951C4.53844 0.982984 4.68353 1.24827 4.72453 1.53837C4.80097 2.11793 4.94273 2.68698 5.1471 3.23467C5.22832 3.45074 5.24589 3.68556 5.19775 3.91131C5.1496 4.13706 5.03775 4.34428 4.87545 4.50841L4.10879 5.27506C4.96814 6.78637 6.21948 8.03771 7.73079 8.89706L8.49745 8.13041C8.66158 7.9681 8.8688 7.85625 9.09455 7.8081C9.3203 7.75996 9.55512 7.77754 9.77118 7.85876C10.3189 8.06313 10.8879 8.20488 11.4675 8.28132C11.7607 8.32269 12.0285 8.47039 12.22 8.69634C12.4114 8.92229 12.5131 9.21071 12.5058 9.50677Z" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            <span>CALL NOW</span>
+                        </a>
+                        <a href="#directions" class="dealer-card-action">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_999_14626" fill="white"><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674836 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z"/></mask><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674835 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z" stroke-width="2" stroke="#EC1C24" mask="url(#stroke0_999_14626)"/></svg>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dealer-card" data-state="delhi" data-city="new-delhi">
+                    <h3 class="dealer-card-title">SHREE RAJESHWAR AUTOMOBILES</h3>
+                    <div class="dealer-card-divider"></div>
+                    <div class="dealer-card-address">
+                        <img src="assets/images/dealer-locater/location-icon.svg" alt="" width="18" height="22" loading="lazy">
+                        <p>213,MARATHON MAX,JUNCTION OF LBS,&amp; GOREGAON LINK ROAD,MUMUND(W),..., MUMBAI,400080,MAHARASHTRA,India</p>
+                    </div>
+                    <div class="dealer-card-actions">
+                        <a href="tel:+910000000000" class="dealer-card-action">
+                            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5058 9.50677V11.3178C12.5065 11.4859 12.472 11.6523 12.4047 11.8063C12.3373 11.9604 12.2386 12.0987 12.1147 12.2123C11.9908 12.326 11.8445 12.4125 11.6853 12.4664C11.526 12.5202 11.3572 12.5402 11.1898 12.5251C9.33222 12.3233 7.54788 11.6885 5.98016 10.6718C4.52159 9.74501 3.28499 8.50841 2.35816 7.04984C1.33795 5.475 0.703049 3.68198 0.5049 1.81605C0.489814 1.64912 0.509654 1.48087 0.563154 1.32203C0.616654 1.16318 0.702643 1.01721 0.815647 0.893421C0.92865 0.769628 1.06619 0.670721 1.21951 0.602997C1.37284 0.535273 1.53858 0.500216 1.7062 0.500059H3.5172C3.81016 0.497175 4.09418 0.600918 4.31631 0.791951C4.53844 0.982984 4.68353 1.24827 4.72453 1.53837C4.80097 2.11793 4.94273 2.68698 5.1471 3.23467C5.22832 3.45074 5.24589 3.68556 5.19775 3.91131C5.1496 4.13706 5.03775 4.34428 4.87545 4.50841L4.10879 5.27506C4.96814 6.78637 6.21948 8.03771 7.73079 8.89706L8.49745 8.13041C8.66158 7.9681 8.8688 7.85625 9.09455 7.8081C9.3203 7.75996 9.55512 7.77754 9.77118 7.85876C10.3189 8.06313 10.8879 8.20488 11.4675 8.28132C11.7607 8.32269 12.0285 8.47039 12.22 8.69634C12.4114 8.92229 12.5131 9.21071 12.5058 9.50677Z" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            <span>CALL NOW</span>
+                        </a>
+                        <a href="#directions" class="dealer-card-action">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_999_14626" fill="white"><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674836 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z"/></mask><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674835 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z" stroke-width="2" stroke="#EC1C24" mask="url(#stroke0_999_14626)"/></svg>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dealer-card" data-state="karnataka" data-city="bengaluru">
+                    <h3 class="dealer-card-title">SHREE RAJESHWAR AUTOMOBILES</h3>
+                    <div class="dealer-card-divider"></div>
+                    <div class="dealer-card-address">
+                        <img src="assets/images/dealer-locater/location-icon.svg" alt="" width="18" height="22" loading="lazy">
+                        <p>213,MARATHON MAX,JUNCTION OF LBS,&amp; GOREGAON LINK ROAD,MUMUND(W),..., MUMBAI,400080,MAHARASHTRA,India</p>
+                    </div>
+                    <div class="dealer-card-actions">
+                        <a href="tel:+910000000000" class="dealer-card-action">
+                            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5058 9.50677V11.3178C12.5065 11.4859 12.472 11.6523 12.4047 11.8063C12.3373 11.9604 12.2386 12.0987 12.1147 12.2123C11.9908 12.326 11.8445 12.4125 11.6853 12.4664C11.526 12.5202 11.3572 12.5402 11.1898 12.5251C9.33222 12.3233 7.54788 11.6885 5.98016 10.6718C4.52159 9.74501 3.28499 8.50841 2.35816 7.04984C1.33795 5.475 0.703049 3.68198 0.5049 1.81605C0.489814 1.64912 0.509654 1.48087 0.563154 1.32203C0.616654 1.16318 0.702643 1.01721 0.815647 0.893421C0.92865 0.769628 1.06619 0.670721 1.21951 0.602997C1.37284 0.535273 1.53858 0.500216 1.7062 0.500059H3.5172C3.81016 0.497175 4.09418 0.600918 4.31631 0.791951C4.53844 0.982984 4.68353 1.24827 4.72453 1.53837C4.80097 2.11793 4.94273 2.68698 5.1471 3.23467C5.22832 3.45074 5.24589 3.68556 5.19775 3.91131C5.1496 4.13706 5.03775 4.34428 4.87545 4.50841L4.10879 5.27506C4.96814 6.78637 6.21948 8.03771 7.73079 8.89706L8.49745 8.13041C8.66158 7.9681 8.8688 7.85625 9.09455 7.8081C9.3203 7.75996 9.55512 7.77754 9.77118 7.85876C10.3189 8.06313 10.8879 8.20488 11.4675 8.28132C11.7607 8.32269 12.0285 8.47039 12.22 8.69634C12.4114 8.92229 12.5131 9.21071 12.5058 9.50677Z" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            <span>CALL NOW</span>
+                        </a>
+                        <a href="#directions" class="dealer-card-action">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_999_14626" fill="white"><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674836 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z"/></mask><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674835 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z" stroke-width="2" stroke="#EC1C24" mask="url(#stroke0_999_14626)"/></svg>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dealer-card" data-state="tamil-nadu" data-city="chennai">
+                    <h3 class="dealer-card-title">SHREE RAJESHWAR AUTOMOBILES</h3>
+                    <div class="dealer-card-divider"></div>
+                    <div class="dealer-card-address">
+                        <img src="assets/images/dealer-locater/location-icon.svg" alt="" width="18" height="22" loading="lazy">
+                        <p>213,MARATHON MAX,JUNCTION OF LBS,&amp; GOREGAON LINK ROAD,MUMUND(W),..., MUMBAI,400080,MAHARASHTRA,India</p>
+                    </div>
+                    <div class="dealer-card-actions">
+                        <a href="tel:+910000000000" class="dealer-card-action">
+                            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5058 9.50677V11.3178C12.5065 11.4859 12.472 11.6523 12.4047 11.8063C12.3373 11.9604 12.2386 12.0987 12.1147 12.2123C11.9908 12.326 11.8445 12.4125 11.6853 12.4664C11.526 12.5202 11.3572 12.5402 11.1898 12.5251C9.33222 12.3233 7.54788 11.6885 5.98016 10.6718C4.52159 9.74501 3.28499 8.50841 2.35816 7.04984C1.33795 5.475 0.703049 3.68198 0.5049 1.81605C0.489814 1.64912 0.509654 1.48087 0.563154 1.32203C0.616654 1.16318 0.702643 1.01721 0.815647 0.893421C0.92865 0.769628 1.06619 0.670721 1.21951 0.602997C1.37284 0.535273 1.53858 0.500216 1.7062 0.500059H3.5172C3.81016 0.497175 4.09418 0.600918 4.31631 0.791951C4.53844 0.982984 4.68353 1.24827 4.72453 1.53837C4.80097 2.11793 4.94273 2.68698 5.1471 3.23467C5.22832 3.45074 5.24589 3.68556 5.19775 3.91131C5.1496 4.13706 5.03775 4.34428 4.87545 4.50841L4.10879 5.27506C4.96814 6.78637 6.21948 8.03771 7.73079 8.89706L8.49745 8.13041C8.66158 7.9681 8.8688 7.85625 9.09455 7.8081C9.3203 7.75996 9.55512 7.77754 9.77118 7.85876C10.3189 8.06313 10.8879 8.20488 11.4675 8.28132C11.7607 8.32269 12.0285 8.47039 12.22 8.69634C12.4114 8.92229 12.5131 9.21071 12.5058 9.50677Z" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            <span>CALL NOW</span>
+                        </a>
+                        <a href="#directions" class="dealer-card-action">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_999_14626" fill="white"><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674836 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z"/></mask><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674835 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z" stroke-width="2" stroke="#EC1C24" mask="url(#stroke0_999_14626)"/></svg>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </article>
+
+                <article class="dealer-card" data-state="west-bengal" data-city="kolkata">
+                    <h3 class="dealer-card-title">SHREE RAJESHWAR AUTOMOBILES</h3>
+                    <div class="dealer-card-divider"></div>
+                    <div class="dealer-card-address">
+                        <img src="assets/images/dealer-locater/location-icon.svg" alt="" width="18" height="22" loading="lazy">
+                        <p>213,MARATHON MAX,JUNCTION OF LBS,&amp; GOREGAON LINK ROAD,MUMUND(W),..., MUMBAI,400080,MAHARASHTRA,India</p>
+                    </div>
+                    <div class="dealer-card-actions">
+                        <a href="tel:+910000000000" class="dealer-card-action">
+                            <svg width="13" height="14" viewBox="0 0 13 14" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12.5058 9.50677V11.3178C12.5065 11.4859 12.472 11.6523 12.4047 11.8063C12.3373 11.9604 12.2386 12.0987 12.1147 12.2123C11.9908 12.326 11.8445 12.4125 11.6853 12.4664C11.526 12.5202 11.3572 12.5402 11.1898 12.5251C9.33222 12.3233 7.54788 11.6885 5.98016 10.6718C4.52159 9.74501 3.28499 8.50841 2.35816 7.04984C1.33795 5.475 0.703049 3.68198 0.5049 1.81605C0.489814 1.64912 0.509654 1.48087 0.563154 1.32203C0.616654 1.16318 0.702643 1.01721 0.815647 0.893421C0.92865 0.769628 1.06619 0.670721 1.21951 0.602997C1.37284 0.535273 1.53858 0.500216 1.7062 0.500059H3.5172C3.81016 0.497175 4.09418 0.600918 4.31631 0.791951C4.53844 0.982984 4.68353 1.24827 4.72453 1.53837C4.80097 2.11793 4.94273 2.68698 5.1471 3.23467C5.22832 3.45074 5.24589 3.68556 5.19775 3.91131C5.1496 4.13706 5.03775 4.34428 4.87545 4.50841L4.10879 5.27506C4.96814 6.78637 6.21948 8.03771 7.73079 8.89706L8.49745 8.13041C8.66158 7.9681 8.8688 7.85625 9.09455 7.8081C9.3203 7.75996 9.55512 7.77754 9.77118 7.85876C10.3189 8.06313 10.8879 8.20488 11.4675 8.28132C11.7607 8.32269 12.0285 8.47039 12.22 8.69634C12.4114 8.92229 12.5131 9.21071 12.5058 9.50677Z" stroke-linecap="round" stroke-linejoin="round" stroke="#EC1C24"/></svg>
+                            <span>CALL NOW</span>
+                        </a>
+                        <a href="#directions" class="dealer-card-action">
+                            <svg width="14" height="14" viewBox="0 0 14 14" fill="none" xmlns="http://www.w3.org/2000/svg"><mask id="stroke0_999_14626" fill="white"><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674836 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z"/></mask><path d="M6.80327e-05 5.20655C-0.00173013 5.32391 0.0321547 5.43905 0.0972369 5.53672C0.162319 5.6344 0.25553 5.71 0.36453 5.75354L5.92765 7.97913L8.15324 13.5428C8.19624 13.6504 8.27051 13.7427 8.36647 13.8077C8.46242 13.8726 8.57565 13.9073 8.69154 13.9073H8.70081C8.81816 13.9054 8.93219 13.868 9.02779 13.7999C9.1234 13.7318 9.19608 13.6363 9.2362 13.526L13.8717 0.778539C13.9096 0.674835 13.9171 0.562448 13.8933 0.454613C13.8695 0.346778 13.8154 0.247986 13.7374 0.169872C13.6593 0.0917569 13.5606 0.0375729 13.4528 0.0137011C13.3449 -0.0101707 13.2326 -0.00273633 13.1288 0.0351286L0.381334 4.67058C0.270945 4.71074 0.17537 4.7835 0.107279 4.87922C0.0391889 4.97494 0.00179944 5.0891 6.80327e-05 5.20655Z" stroke-width="2" stroke="#EC1C24" mask="url(#stroke0_999_14626)"/></svg>
+                            <span>GET DIRECTIONS</span>
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer-section">
+        <div class="container footer-container">
+            <div class="footer-top-grid">
+                <!-- Brand Column -->
+                <div class="footer-brand">
+                    <a href="index.html" class="footer-logo-link" aria-label="Veedol Homepage">
+                        <img src="assets/images/footer-logo.svg" alt="Veedol" class="footer-logo" width="163"
+                            height="41" loading="lazy">
+                    </a>
+                    <div class="footer-social-list">
+                        <a href="#facebook" class="footer-social-link" aria-label="Facebook">
+                            <img src="assets/images/footer-icon1.svg" alt="Facebook" width="40" height="40"
+                                loading="lazy">
+                        </a>
+                        <a href="#x" class="footer-social-link" aria-label="X (Twitter)">
+                            <img src="assets/images/footer-icon2.svg" alt="X" width="40" height="40" loading="lazy">
+                        </a>
+                        <a href="#youtube" class="footer-social-link" aria-label="YouTube">
+                            <img src="assets/images/footer-icon3.svg" alt="YouTube" width="40" height="40"
+                                loading="lazy">
+                        </a>
+                        <a href="#instagram" class="footer-social-link" aria-label="Instagram">
+                            <img src="assets/images/footer-icon4.svg" alt="Instagram" width="40" height="40"
+                                loading="lazy">
+                        </a>
+                    </div>
+                </div>
+                <div class="footer-accordion-wrapper">
+                    <!-- Products Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>Products</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#automotive" class="footer-nav-link">Automotive Lubricants</a></li>
+                                <li><a href="#industrial" class="footer-nav-link">Industrial Lubricants</a></li>
+                                <li><a href="#vehicle-care" class="footer-nav-link">Vehicle Care</a></li>
+                                <li><a href="#oem-oils" class="footer-nav-link">OEM Oils</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- About Us Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>About Us</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#company-profile" class="footer-nav-link">Company Profile</a></li>
+                                <li><a href="#technology" class="footer-nav-link">Technology</a></li>
+                                <li><a href="#csr" class="footer-nav-link">CSR</a></li>
+                                <li><a href="#snippets" class="footer-nav-link">Snippets</a></li>
+                                <li><a href="#video-gallery" class="footer-nav-link">Video Gallery</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Investor Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>Investor</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#financial" class="footer-nav-link">Financial And Filings</a></li>
+                                <li><a href="#shareholders" class="footer-nav-link">Shareholders Information</a></li>
+                                <li><a href="#policies" class="footer-nav-link">Policies</a></li>
+                                <li><a href="#disclosures" class="footer-nav-link">Disclosures Under Regulation 46 Of
+                                        The LODR</a></li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Help Center Column -->
+                    <div class="footer-accordion-item">
+                        <button type="button" class="footer-accordion-btn" aria-expanded="false">
+                            <span>Help Center</span>
+                            <span class="footer-arrow-badge">
+                                <svg width="9" height="6" viewBox="0 0 9 6" fill="none"
+                                    xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M8.05078 0.501953L4.3042 4.66482L0.557617 0.501953" stroke-width="1.5"
+                                        stroke-linejoin="round" stroke="#EC1C24" />
+                                </svg>
+                            </span>
+                        </button>
+                        <div class="footer-accordion-content">
+                            <ul class="footer-nav-list">
+                                <li><a href="#contact-us" class="footer-nav-link">Contact Us</a></li>
+                                <li><a href="#careers" class="footer-nav-link">Careers</a></li>
+                                <li><a href="#payments" class="footer-nav-link">Payments</a></li>
+                                <li><a href="#faqs" class="footer-nav-link">FAQs</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Legal Links -->
+            <div class="footer-bottom-bar">
+                <p class="footer-copy">&copy; Veedol Corporation Limited All Rights Reserved.</p>
+                <div class="footer-legal-links">
+                    <a href="#privacy-policy" class="footer-legal-link">Privacy Policy</a>
+                    <a href="#disclaimer" class="footer-legal-link">Disclaimer</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+
+
+    <script src="https://cdn.jsdelivr.net/npm/swiper@12/swiper-bundle.min.js"></script>
+    <script src="assets/js/app.js"></script>
+    <script src="assets/js/dealer-locater.js"></script>
+</body>
+
+</html>

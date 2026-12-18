@@ -1,4 +1,4 @@
-/* ==========================================================================
+﻿/* ==========================================================================
    CSR Skill Development & Livelihood Generation Section
    ========================================================================== */
 .csr-skill-section {
@@ -383,19 +383,7 @@
 }
 
 .csr-sustain-header {
-    display: flex;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1fr);
-    gap: 36px;
-    align-items: start;
     margin-bottom: 36px;
-}
-
-.csr-sustain-intro-p {
-    font-size: 14px;
-    line-height: 1.5;
-    font-weight: 400;
-    color: var(--text-secondary);
-    margin: 0;
 }
 
 .csr-sustain-card {
